@@ -60,27 +60,40 @@ img {
   max-width: 100%;
   height: auto;
 }
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
 
 button {
   cursor: pointer;
   border: none;
 }
-@media (min-width: 768px) {
-  :root {
-    --container-padding: 32px;
-  }
+button:disabled {
+  cursor: not-allowed;
+}
 
+.container {
+  width: 100%;
+  min-width: 320px;
+  max-width: 375px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+@media (min-width: 768px) {
   .container {
     max-width: 768px;
+    padding-left: 32px;
+    padding-right: 32px;
   }
 }
 
 @media (min-width: 1280px) {
-  :root {
-    --container-padding: 64px;
-  }
-
   .container {
-    max-width: var(--container-max-width);
+    max-width: 1280px;
+    padding-left: 32px;
+    padding-right: 32px;
   }
 }
