@@ -5,13 +5,18 @@ import Logo from "../Logo/Logo";
 export default function Hero() {
   return (
     <section className={css.hero}>
-      <Image
-        alt="dog"
-        src="/images/hero.jpg"
-        fill
-        priority
-        className={css.image}
-      />
+      <picture className={css.picture}>
+        <source media="(max-width: 767px)" srcSet="/images/hero-mob.jpg" />
+        <source media="(max-width: 1279px)" srcSet="/images/hero-tab.jpg" />
+        <Image
+          alt="Dog"
+          src="/images/hero.jpg"
+          sizes="(max-width: 768px) 100vw, 1440px"
+          fill
+          preload
+          className={css.image}
+        />
+      </picture>
       <div className={css.overlay} />
       <div className={css.content}>
         <div className="container">

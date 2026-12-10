@@ -81,6 +81,7 @@ button:disabled {
   max-width: 375px;
   padding-left: 20px;
   padding-right: 20px;
+  height: auto;
 }
 @media (min-width: 768px) {
   .container {

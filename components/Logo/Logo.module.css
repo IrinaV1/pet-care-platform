@@ -28,4 +28,31 @@
 .hero .heart {
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
+}
+@media (min-width: 768px) {
+  .logo {
+    font-size: 28px;
+
+    width: 105px;
+    height: 28px;
+  }
+  .heart {
+    width: 23px;
+    height: 23px;
+  }
+  .hero {
+    font-size: 100px;
+    width: auto;
+    height: auto;
+  }
+
+  .hero .heart {
+    width: 82px;
+    height: 82px;
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 1280px) {
 }
