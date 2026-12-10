@@ -14,6 +14,8 @@
   background-color: #f6b83d;
 }
 .image {
+  width: 109px;
+  height: 109px;
   background-color: rgba(255, 255, 255, 0.1);
   border-radius: 50%;
 }
@@ -61,4 +63,29 @@
   line-height: 1.28571;
   letter-spacing: -0.03em;
   color: #f6b83d;
+}
+@media (min-width: 768px) {
+  .wrapperText {
+    width: 640px;
+  }
+  .title {
+    font-size: 300px;
+    margin-bottom: 20px;
+    gap: 0;
+  }
+  .text {
+    font-size: 24px;
+    line-height: 1.16667;
+  }
+  .image {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .btn {
+    width: 162px;
+    height: 48px;
+  }
 }

@@ -15,8 +15,8 @@ export default function NotFound() {
               <Image
                 src="/images/notfound.png"
                 alt="Not found"
-                width={109}
-                height={109}
+                width={280}
+                height={280}
                 className={css.image}
               />
               <span>4</span>
