@@ -8,7 +8,7 @@ type LogoProps = {
 export default function Logo({ variant = "default" }: LogoProps) {
   return (
     <Link
-      href="/"
+      href="/home"
       className={`${css.logo} ${css[variant]}`}
       aria-label="Petlove — home"
     >
