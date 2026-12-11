@@ -1,3 +1,4 @@
+import AuthNavigation from "../AuthNavigation/AuthNavigation";
 import Logo from "../Logo/Logo";
 import css from "./Header.module.css";
 type HeaderProps = {
@@ -9,9 +10,15 @@ export default function Header({ variant = "default" }: HeaderProps) {
     <header className={`${css.header} ${css[variant]}`}>
       <div className={`${css.containerHeader} container`}>
         <Logo />
-        <svg className={css.burger} aria-hidden="true" width={32} height={32}>
-          <use href="/icons.svg#icon-menu" />
-        </svg>
+
+        <div className={css.headerActions}>
+          <div className={css.desktopAuth}>
+            <AuthNavigation />
+          </div>
+          <svg className={css.burger} aria-hidden="true">
+            <use href="/icons.svg#icon-menu" />
+          </svg>
+        </div>
       </div>
     </header>
   );
