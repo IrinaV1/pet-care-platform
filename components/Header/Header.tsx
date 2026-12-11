@@ -7,7 +7,12 @@ type HeaderProps = {
 export default function Header({ variant = "default" }: HeaderProps) {
   return (
     <header className={`${css.header} ${css[variant]}`}>
-      <Logo />
+      <div className={`${css.containerHeader} container`}>
+        <Logo />
+        <svg className={css.burger} aria-hidden="true" width={32} height={32}>
+          <use href="/icons.svg#icon-menu" />
+        </svg>
+      </div>
     </header>
   );
 }

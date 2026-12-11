@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={manrope.variable}>
       <body>
-        <Loader />
+        {/* <Loader /> */}
         {children}
       </body>
     </html>

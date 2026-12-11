@@ -17,6 +17,7 @@ export default function NotFound() {
                 alt="Not found"
                 width={280}
                 height={280}
+                loading="eager"
                 className={css.image}
               />
               <span>4</span>

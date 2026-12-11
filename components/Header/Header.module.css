@@ -1,0 +1,16 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 80px;
+  padding-top: 28px;
+  padding-bottom: 20px;
+}
+.containerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.burger {
+  stroke: #262626;
+}
