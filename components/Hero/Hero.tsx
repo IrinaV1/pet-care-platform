@@ -2,7 +2,12 @@ import Image from "next/image";
 import css from "./Hero.module.css";
 import Logo from "../Logo/Logo";
 
-export default function Hero() {
+type HeroProps = {
+  isLoading: boolean;
+  onLoaded: () => void;
+};
+
+export default function Hero({ isLoading, onLoaded }: HeroProps) {
   return (
     <section className={css.hero}>
       <picture className={css.picture}>
@@ -15,16 +20,19 @@ export default function Hero() {
           fill
           preload
           className={css.image}
+          onLoad={onLoaded}
         />
       </picture>
       <div className={css.overlay} />
-      <div className={css.content}>
-        <div className="container">
-          <div className={css.wrapperLogo}>
-            <Logo variant="hero" />
+      {!isLoading && (
+        <div className={css.content}>
+          <div className="container">
+            <div className={css.wrapperLogo}>
+              <Logo variant="hero" />
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

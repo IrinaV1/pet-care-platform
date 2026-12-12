@@ -65,5 +65,20 @@
 <path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="3" d="M4 8h24"></path>
 <path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="3" d="M4 24h24"></path>
 </symbol>
+
+<symbol id="icon-ellipse" viewBox="0 0 398 398">
+  <defs>
+    <linearGradient id="ellipse-gradient" x1="182.741" y1="396.331" x2="-15" y2="199" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path
+    opacity="0.3"
+    d="M1.66876 182.741C-1.75311 224.271 8.01509 265.822 29.5824 301.478C51.1498 337.133 83.4167 365.075 121.789 381.325C160.161 397.575 202.681 401.304 243.296 391.982C283.911 382.659 320.549 360.76 347.993 329.403C375.438 298.046 392.29 258.83 396.149 217.338C400.008 175.846 390.679 134.194 369.488 98.3137C348.298 62.4329 316.327 34.1523 278.129 17.499C239.93 0.84565 197.451 -3.33146 156.74 5.56245"
+    stroke-width="2"
+    stroke="url(#ellipse-gradient)"
+  />
+</symbol>
 </defs>
 </svg>
