@@ -29,6 +29,14 @@ export default function UserNavigation() {
   return (
     <div className={css.userNavigation}>
       <div className={css.userContainer}>
+        <Button
+          className={css.userBtn}
+          type="button"
+          //   onClick={handleLogout}
+          variant="primary"
+        >
+          Log out
+        </Button>
         <div className={css.userWrapper}>
           <svg className={css.userIcon} width="24" height="24">
             <use href="/icons.svg#icon-user" />
@@ -36,13 +44,6 @@ export default function UserNavigation() {
         </div>
         <p className={css.userName}>Name</p>
       </div>
-      <Button
-        type="button"
-        //   onClick={handleLogout}
-        variant="outline"
-      >
-        Log Out
-      </Button>
     </div>
   );
 }

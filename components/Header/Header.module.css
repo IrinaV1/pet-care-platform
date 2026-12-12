@@ -20,7 +20,7 @@
 .desktopAuth {
   display: none;
 }
-@media screen and (min-width: 768px) {
+@media (min-width: 768px) {
   .header {
     align-items: center;
     height: 114px;
@@ -37,5 +37,15 @@
   .burger {
     width: 36px;
     height: 36px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .containerHeader {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+  .burger {
+    display: none;
   }
 }
