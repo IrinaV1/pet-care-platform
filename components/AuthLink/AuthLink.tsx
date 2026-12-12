@@ -7,12 +7,12 @@ import Link from "next/link";
 interface AuthLinkProps {
   href: string;
   children: ReactNode;
-  variant: "dark" | "light";
+  variant: "dark" | "light" | "outline";
 }
 
 export default function AuthLink({ href, children, variant }: AuthLinkProps) {
   return (
-    <Link href={href} className={css[variant]}>
+    <Link href={href} className={`${css.link} ${css[variant]}`}>
       {children}
     </Link>
   );

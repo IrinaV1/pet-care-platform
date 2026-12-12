@@ -1,12 +1,16 @@
-.dark {
+.link {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 15px;
-
+  padding-top: 15px;
+  padding-bottom: 15px;
   border-radius: 30px;
-  width: 119px;
   height: 50px;
+  white-space: nowrap;
+}
+.dark {
+  width: 119px;
+
   background-color: #f6b83d;
 
   font-weight: 700;
@@ -17,13 +21,8 @@
   color: #fff;
 }
 .light {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 15px;
-  border-radius: 30px;
   width: 149px;
-  height: 50px;
+
   background-color: #fff4df;
 
   font-weight: 700;
@@ -32,4 +31,14 @@
   letter-spacing: -0.03em;
   text-transform: uppercase;
   color: #f6b83d;
+}
+.outline {
+  border: 1px solid rgba(38, 38, 38, 0.15);
+  padding-left: 20px;
+  padding-right: 20px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: #262626;
 }
