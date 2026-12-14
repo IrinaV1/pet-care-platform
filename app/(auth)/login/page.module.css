@@ -28,9 +28,13 @@
 }
 
 .formPanel {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
   max-width: 335px;
   min-height: 422px;
   background-color: #fff;
+  padding: 20px;
 }
 
 @media (min-width: 768px) {

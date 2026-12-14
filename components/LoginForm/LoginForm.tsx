@@ -22,46 +22,65 @@ export default function LoginForm() {
       <div className={css.formBlock}>
         <form className={css.form} onSubmit={handleSubmit}>
           <div className={css.fields}>
-            <label className={css.field}>
-              <span className={css.visuallyHidden}>Email</span>
-              <input
-                className={css.input}
-                type="email"
-                name="email"
-                placeholder="Email"
-                autoComplete="email"
-              />
-            </label>
-
-            <label className={`${css.field} ${css.passwordField}`}>
-              <span className={css.visuallyHidden}>Password</span>
-              <input
-                className={css.input}
-                type={isPasswordVisible ? "text" : "password"}
-                name="password"
-                placeholder="Password"
-                autoComplete="current-password"
-              />
-              <button
-                className={css.eyeButton}
-                type="button"
-                aria-label={
-                  isPasswordVisible ? "Hide password" : "Show password"
-                }
-                aria-pressed={isPasswordVisible}
-                onClick={() => setIsPasswordVisible((isVisible) => !isVisible)}
-              >
-                <svg aria-hidden="true">
-                  <use
-                    href={
-                      isPasswordVisible
-                        ? "/icons.svg#icon-eye"
-                        : "/icons.svg#icon-eye-off"
-                    }
-                  />
+            <div className={css.fieldGroup}>
+              <label className={`${css.field} ${css.error}`}>
+                <span className={css.visuallyHidden}>Email</span>
+                <input
+                  className={css.input}
+                  type="email"
+                  name="email"
+                  placeholder="Email"
+                  autoComplete="email"
+                />
+                <svg
+                  className={css.statusIcon}
+                  aria-hidden="true"
+                  width={18}
+                  hanging={18}
+                >
+                  <use href="/icons.svg#icon-cross-small" />
                 </svg>
-              </button>
-            </label>
+              </label>
+              <p className={css.errorMessage}>Enter a valid Email</p>
+            </div>
+            <div className={css.fieldGroup}>
+              <label
+                className={`${css.field} ${css.passwordField} ${css.success}`}
+              >
+                <span className={css.visuallyHidden}>Password</span>
+                <input
+                  className={css.input}
+                  type={isPasswordVisible ? "text" : "password"}
+                  name="password"
+                  placeholder="Password"
+                  autoComplete="current-password"
+                />
+                <svg className={css.passwordSuccess} aria-hidden="true">
+                  <use href="/icons.svg#icon-check" />
+                </svg>
+                <button
+                  className={css.eyeButton}
+                  type="button"
+                  aria-label={
+                    isPasswordVisible ? "Hide password" : "Show password"
+                  }
+                  aria-pressed={isPasswordVisible}
+                  onClick={() =>
+                    setIsPasswordVisible((isVisible) => !isVisible)
+                  }
+                >
+                  <svg aria-hidden="true">
+                    <use
+                      href={
+                        isPasswordVisible
+                          ? "/icons.svg#icon-eye"
+                          : "/icons.svg#icon-eye-off"
+                      }
+                    />
+                  </svg>
+                </button>
+              </label>
+            </div>
           </div>
 
           <Button className={css.submitButton} type="submit" variant="primary">
@@ -70,7 +89,7 @@ export default function LoginForm() {
         </form>
 
         <p className={css.registerPrompt}>
-          DonU+2019t have an account?{" "}
+          DonU+2019t have an account?
           <Link className={css.registerLink} href="/register">
             Register
           </Link>
