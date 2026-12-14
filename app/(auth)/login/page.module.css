@@ -1,0 +1,73 @@
+.login {
+  min-height: calc(100vh - 80px);
+  background-color: #f9f9f9;
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.imagePanel,
+.formPanel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 30px;
+  flex-shrink: 0;
+}
+
+.imagePanel {
+  max-width: 335px;
+  height: 280px;
+
+  background-color: #f6b83d;
+}
+
+.formPanel {
+  max-width: 335px;
+  min-height: 422px;
+  background-color: #fff;
+}
+
+@media (min-width: 768px) {
+  .login {
+    min-height: calc(100vh - 114px);
+  }
+
+  .frame {
+    gap: 16px;
+    align-items: center;
+  }
+
+  .imagePanel,
+  .formPanel {
+    max-width: 704px;
+    border-radius: 60px;
+  }
+
+  .imagePanel {
+    height: 302px;
+  }
+
+  .formPanel {
+    min-height: 560px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .frame {
+    flex-direction: row;
+    gap: 32px;
+  }
+
+  .imagePanel,
+  .formPanel {
+    width: calc((100% - 32px) / 2);
+    height: 654px;
+    min-height: 654px;
+  }
+}

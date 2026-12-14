@@ -12,11 +12,11 @@ export default function Header({ variant = "default" }: HeaderProps) {
     <header className={`${css.header} ${css[variant]}`}>
       <div className={`${css.containerHeader} container`}>
         <Logo />
-        <Navigation />
+        {/* <Navigation /> */}
         <div className={css.headerActions}>
           <div className={css.desktopAuth}>
-            {/* <AuthNavigation /> */}
-            <UserNavigation />
+            <AuthNavigation />
+            {/* <UserNavigation /> */}
           </div>
           <svg className={css.burger} aria-hidden="true">
             <use href="/icons.svg#icon-menu" />

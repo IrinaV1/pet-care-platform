@@ -1,0 +1,197 @@
+.imageBackground {
+  position: absolute;
+  inset: 0;
+  background-color: #f6b83d;
+  z-index: 0;
+  width: 100%;
+}
+.vector,
+.vectorMobile {
+  position: absolute;
+  fill: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.vectorMobile {
+  position: absolute;
+  top: 22px;
+  left: 13px;
+  width: 332px;
+  height: 414px;
+
+  z-index: 2;
+}
+
+.vector {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .vectorMobile {
+    display: none;
+  }
+
+  .vector {
+    display: block;
+    top: 22px;
+    right: 26px;
+    width: 572px;
+    height: 715px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .vector {
+    right: 4px;
+  }
+}
+.photo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+
+  height: 100%;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.photoImage {
+  position: absolute;
+  top: -10.48%;
+  left: -16.91%;
+  width: 134.6%;
+  height: 160.83%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.petCard {
+  display: none;
+  z-index: 3;
+}
+
+@media (min-width: 768px) {
+  .vector {
+    top: 22px;
+    left: 106px;
+    width: 572px;
+    height: 715px;
+    /* background-image: url("/images/login-vector.svg"); */
+  }
+
+  .photo {
+    top: 0;
+    left: 250px;
+    width: 364px;
+    height: 302px;
+  }
+
+  .photoImage {
+    top: -9.71%;
+    left: -11.99%;
+    width: 123.88%;
+    height: 149.12%;
+  }
+
+  .petCard {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    display: block;
+    width: 294px;
+    height: 121px;
+    border-radius: 20px;
+    padding: 16px;
+    background-color: #fff;
+  }
+
+  .petCardIcon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-color: #fff4df;
+    width: 60px;
+    height: 60px;
+  }
+
+  .petCardEmoji {
+    font-size: 32px;
+    line-height: 32px;
+  }
+
+  .petCardText {
+    position: absolute;
+    top: 19px;
+    left: 84px;
+    width: 194px;
+  }
+
+  .petCardHeader {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    white-space: nowrap;
+  }
+
+  .petCardName {
+    color: #f6b83d;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: -0.03em;
+  }
+
+  .petCardBirthday {
+    display: flex;
+    gap: 4px;
+    color: rgba(38, 38, 38, 0.5);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 14px;
+    letter-spacing: -0.02em;
+  }
+
+  .petCardBirthday strong {
+    color: #262626;
+    font-weight: 500;
+  }
+
+  .petCardDescription {
+    margin-top: 8px;
+    width: 194px;
+    color: rgba(38, 38, 38, 0.8);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 14px;
+    letter-spacing: -0.02em;
+  }
+}
+@media (min-width: 1280px) {
+  .vector {
+    top: 22px;
+    left: 16px;
+    width: 572px;
+    height: 715px;
+  }
+
+  .photo {
+    top: -6px;
+    left: 40px;
+    width: 512px;
+    height: 660px;
+  }
+
+  .photoImage {
+    top: 1.42%;
+    left: -26.87%;
+    width: 153.63%;
+    height: 119.08%;
+  }
+
+  .petCard {
+    top: 436px;
+    left: 61px;
+  }
+}

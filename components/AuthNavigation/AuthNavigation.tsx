@@ -5,10 +5,10 @@ import css from "./AuthNavigation.module.css";
 export default function AuthNavigation() {
   return (
     <div className={css.authNavigation}>
-      <AuthLink variant="dark" href="/sign-in">
+      <AuthLink variant="dark" href="/login">
         Log In
       </AuthLink>
-      <AuthLink variant="light" href="/sign-up">
+      <AuthLink variant="light" href="/register">
         Registration
       </AuthLink>
     </div>
