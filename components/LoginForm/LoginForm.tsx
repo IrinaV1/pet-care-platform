@@ -91,7 +91,7 @@ export default function LoginForm() {
         </form>
 
         <p className={css.registerPrompt}>
-          DonU+2019t have an account?
+          DonU+2019t have an account?{" "}
           <Link className={css.registerLink} href="/register">
             Register
           </Link>
