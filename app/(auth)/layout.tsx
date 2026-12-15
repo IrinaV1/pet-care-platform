@@ -7,7 +7,7 @@ export default function AuthLayout({
 }>) {
   return (
     <>
-      <Header variant="default" />
+      {/* <Header variant="default" /> */}
       {children}
     </>
   );

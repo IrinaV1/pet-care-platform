@@ -2,7 +2,7 @@ import css from "./Logo.module.css";
 import Link from "next/link";
 
 type LogoProps = {
-  variant?: "default" | "hero";
+  variant?: "default" | "hero" | "home";
 };
 
 export default function Logo({ variant = "default" }: LogoProps) {

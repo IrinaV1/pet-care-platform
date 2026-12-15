@@ -5,6 +5,7 @@ import "./globals.css";
 
 import { ReactNode } from "react";
 import Loader from "@/components/Loader/Loader";
+import Header from "@/components/Header/Header";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={manrope.variable} data-scroll-behavior="smooth">
       <body>
+        <Header />
         {/* <Loader /> */}
         {children}
       </body>

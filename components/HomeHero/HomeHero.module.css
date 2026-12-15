@@ -1,0 +1,35 @@
+.hero {
+  position: absolute;
+  top: -70px;
+
+  z-index: -1000;
+  /* height: 50%; */
+}
+.containerHero {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-radius: 30px;
+  background-color: #f6b83d;
+  padding: 118px 20px 50px 20px;
+
+  width: 100%;
+  max-width: 335px;
+}
+.title {
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.accent {
+  color: rgba(255, 255, 255, 0.4);
+}
+.description {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.28571;
+  letter-spacing: -0.02em;
+  color: #fff;
+}

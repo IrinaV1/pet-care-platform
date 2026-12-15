@@ -7,7 +7,7 @@ export default function HomeLayout({
 }>) {
   return (
     <>
-      <Header variant="home" />
+      {/* <Header variant="home" /> */}
       {children}
     </>
   );

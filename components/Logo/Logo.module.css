@@ -30,6 +30,13 @@
   height: 44px;
   flex-shrink: 0;
 }
+.home {
+  color: #fff;
+}
+
+.home .heart {
+  fill: #fff;
+}
 @media (min-width: 768px) {
   .logo {
     font-size: 28px;

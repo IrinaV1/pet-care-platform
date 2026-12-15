@@ -1,17 +1,25 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import AuthNavigation from "../AuthNavigation/AuthNavigation";
 import Logo from "../Logo/Logo";
 import Navigation from "../Navigation/Navigation";
 import UserNavigation from "../UserNavigation/UserNavigation";
 import css from "./Header.module.css";
-type HeaderProps = {
-  variant?: "main" | "default" | "home";
-};
+// type HeaderProps = {
+//   variant?: "main" | "default" | "home";
+// };
 
-export default function Header({ variant = "default" }: HeaderProps) {
+export default function Header() {
+  const pathname = usePathname();
+  if (pathname === "/") {
+    return null;
+  }
+  const variant = pathname === "/home" ? "home" : "default";
   return (
     <header className={`${css.header} ${css[variant]}`}>
       <div className={`${css.containerHeader} container`}>
-        <Logo />
+        <Logo variant={variant} />
         {/* <Navigation /> */}
         <div className={css.headerActions}>
           <div className={css.desktopAuth}>

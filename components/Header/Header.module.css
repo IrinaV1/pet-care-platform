@@ -6,6 +6,7 @@
   padding-top: 28px;
   padding-bottom: 20px;
 }
+
 .containerHeader {
   display: flex;
   justify-content: space-between;
@@ -16,7 +17,13 @@
   height: 32px;
   stroke: #262626;
 }
-
+.home .burger {
+  stroke: white;
+}
+.home .containerHeader {
+  padding-left: 40px;
+  padding-right: 40px;
+}
 .desktopAuth {
   display: none;
 }
