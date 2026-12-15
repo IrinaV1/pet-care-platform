@@ -1,0 +1,30 @@
+.hero {
+  width: 100%;
+}
+.containerHero {
+  width: 100%;
+  max-width: 335px;
+  height: 402px;
+  border-radius: 30px;
+  overflow: hidden;
+  max-width: 335px;
+}
+.homeImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  .containerHero {
+    max-width: 704px;
+    height: 496px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .containerHero {
+    max-width: 1216px;
+    height: 384px;
+  }
+}
