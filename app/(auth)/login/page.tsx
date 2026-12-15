@@ -1,5 +1,3 @@
-"use client";
-
 import css from "./page.module.css";
 import PetBlock from "@/components/PetBlock/PetBlock";
 import LoginForm from "@/components/LoginForm/LoginForm";
@@ -11,6 +9,7 @@ export default function Login() {
         <section className={css.imagePanel} aria-label="PetLove pet preview">
           <PetBlock
             image="/images/login-dog.png"
+            imageClassName={css.dogImage}
             pet={{
               name: "Rich",
               birthday: "21.09.2020",

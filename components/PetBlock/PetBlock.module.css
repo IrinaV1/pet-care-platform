@@ -26,25 +26,6 @@
   display: none;
 }
 
-@media (min-width: 768px) {
-  .vectorMobile {
-    display: none;
-  }
-
-  .vector {
-    display: block;
-    top: 22px;
-    right: 26px;
-    width: 572px;
-    height: 715px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .vector {
-    right: 4px;
-  }
-}
 .photo {
   position: absolute;
   bottom: 0;
@@ -72,12 +53,15 @@
 }
 
 @media (min-width: 768px) {
+  .vectorMobile {
+    display: none;
+  }
   .vector {
+    display: block;
     top: 22px;
     left: 106px;
     width: 572px;
     height: 715px;
-    /* background-image: url("/images/login-vector.svg"); */
   }
 
   .photo {

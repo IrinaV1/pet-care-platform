@@ -3,6 +3,7 @@ import css from "./PetBlock.module.css";
 
 type PetBlockProps = {
   image: string;
+  imageClassName?: string;
   alt?: string;
   pet: {
     name: string;
@@ -12,7 +13,12 @@ type PetBlockProps = {
   };
 };
 
-export default function PetBlock({ image, alt = "", pet }: PetBlockProps) {
+export default function PetBlock({
+  image,
+  imageClassName,
+  alt = "",
+  pet,
+}: PetBlockProps) {
   return (
     <>
       <div className={css.imageBackground} />
@@ -31,7 +37,7 @@ export default function PetBlock({ image, alt = "", pet }: PetBlockProps) {
           width={512}
           height={660}
           sizes="(max-width: 767px) 335px, (max-width: 1279px) 364px, 512px"
-          className={css.photoImage}
+          className={`${css.photoImage} ${imageClassName ?? ""}`}
           loading="eager"
         />
       </div>
