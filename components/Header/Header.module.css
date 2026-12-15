@@ -60,4 +60,8 @@
   .burger {
     display: none;
   }
+  .home .containerHeader {
+    padding-left: 96px;
+    padding-right: 96px;
+  }
 }

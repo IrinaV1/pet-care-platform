@@ -5,3 +5,13 @@
   align-items: center;
   position: relative;
 }
+.homeContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.homeContent > * {
+  min-width: 0;
+}
