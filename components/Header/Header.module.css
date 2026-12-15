@@ -46,6 +46,10 @@
     width: 36px;
     height: 36px;
   }
+  .home .containerHeader {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
 }
 
 @media (min-width: 1280px) {
