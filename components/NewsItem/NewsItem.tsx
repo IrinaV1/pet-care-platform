@@ -5,19 +5,21 @@ import Link from "next/link";
 export default function NewsItem() {
   return (
     <article className={css.card}>
-      <picture>
-        <source media="(min-width: 1280px)" srcSet="/images/news.jpg" />
-        <source media="(min-width: 768px)" srcSet="/images/news.jpg" />
-        <Image
-          src="/images/news.jpg"
-          alt="News"
-          width={670}
-          height={380}
-          sizes="(min-width: 1280px) 361px, (min-width: 768px) 340px, 335px"
-          loading="eager"
-          className={css.image}
-        />
-      </picture>
+      <div className={css.imageWrapper}>
+        <picture>
+          <source media="(min-width: 1280px)" srcSet="/images/news.jpg" />
+          <source media="(min-width: 768px)" srcSet="/images/news.jpg" />
+          <Image
+            src="/images/news.jpg"
+            alt="News"
+            width={670}
+            height={380}
+            sizes="(min-width: 1280px) 361px, (min-width: 768px) 340px, 335px"
+            loading="eager"
+            className={css.image}
+          />
+        </picture>
+      </div>
       <div className={css.wrapperText}>
         <h2 className={css.title}>On Pets, Moral Logic and Love</h2>
         <p className={css.text}>
