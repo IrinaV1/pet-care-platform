@@ -1,0 +1,34 @@
+.headerSection {
+  margin-top: 34px;
+}
+.headerContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .headerSection {
+    margin-top: 53px;
+  }
+  .headerContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .headerSection {
+    margin-top: 64px;
+  }
+  .headerContainer {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 20px;
+    padding-left: 64;
+    padding-right: 64px;
+  }
+}
