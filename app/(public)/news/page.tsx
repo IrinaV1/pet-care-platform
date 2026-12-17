@@ -2,6 +2,7 @@ import NewsList from "@/components/NewsList/NewsList";
 import SearchField from "@/components/SearchField/SearchField";
 import css from "./page.module.css";
 import Title from "@/components/Title/Title";
+import Pagination from "@/components/Pagination/Pagination";
 
 export default function NewsPage() {
   return (
@@ -14,6 +15,11 @@ export default function NewsPage() {
       </section>
 
       <NewsList />
+      <section className={css.paginationSection}>
+        <div className={`${css.paginationContainer} container`}>
+          <Pagination />
+        </div>
+      </section>
     </main>
   );
 }

@@ -7,7 +7,7 @@ type SubmitButtonProps = {
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
   onClick?: () => void;
-  variant?: "primary" | "outline";
+  variant?: "primary" | "outline" | "round";
 };
 
 export default function Button({

@@ -27,7 +27,17 @@
   background-color: transparent;
   transition: background-color 0.2s ease;
 }
-
+.round {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 1px solid rgba(38, 38, 38, 0.2);
+}
+.round:disabled {
+  border: 1px solid rgba(38, 38, 38, 0.5);
+  cursor: not-allowed;
+}
 .outline:hover {
   background-color: #f37113;
   color: #fbfbfb;
@@ -49,4 +59,10 @@
   background-color: #f37113;
   color: #fbfbfb;
   border: 1px solid #f37113;
+}
+@media (min-width: 768px) {
+  .round {
+    width: 44px;
+    height: 44px;
+  }
 }

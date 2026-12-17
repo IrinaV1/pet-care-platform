@@ -1,0 +1,83 @@
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.prevWrapperBtn,
+.nextWrapperBtn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  min-width: 80px;
+  max-width: 86px;
+  width: 100%;
+}
+.pagesList {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 140px;
+}
+.pagesItem {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.22222;
+  color: #262626;
+}
+.numPage {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.28571;
+  color: #262626;
+}
+.dots {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #262626;
+}
+.pageBtn {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.28571;
+  color: #262626;
+}
+.active {
+  color: #fff;
+  background-color: #f6b83d;
+  border: 1px solid #f6b83d;
+}
+.desktopPage {
+  display: none;
+}
+
+.icon {
+  stroke: #262626;
+  fill: none;
+}
+.left {
+  transform: rotate(90deg);
+}
+
+.right {
+  transform: rotate(-90deg);
+}
+@media (min-width: 768px) {
+  .pagination {
+    max-width: 446px;
+  }
+  .prevWrapperBtn,
+  .nextWrapperBtn {
+    min-width: 96px;
+    max-width: 96px;
+  }
+  .pagesList {
+    width: 206px;
+  }
+  .desktopPage {
+    display: block;
+  }
+}
