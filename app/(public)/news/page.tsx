@@ -1,11 +1,11 @@
-import NewsItem from "@/components/NewsItem/NewsItem";
+import NewsList from "@/components/NewsList/NewsList";
 import SearchField from "@/components/SearchField/SearchField";
 
 export default function NewsPage() {
   return (
     <main>
       <SearchField />
-      <NewsItem />
+      <NewsList />
     </main>
   );
 }
