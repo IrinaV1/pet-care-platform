@@ -1,32 +1,133 @@
-.header {
+.card {
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 335px;
+  height: 454px;
+  padding: 24px;
+  background-color: #fff;
+}
+.imageWrapper {
+  border-radius: 16px;
+  width: 287px;
+  height: 178px;
+  overflow: hidden;
+  /* margin-bottom: 24px; */
+}
+.images {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.headerWrapper {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  margin-bottom: 8px;
 }
 
 .title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #2b2b2a;
 }
 
 .popularity {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 1px;
   flex-shrink: 0;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.29;
+  color: #2b2b2a;
 }
-
+.ratingIcon {
+  fill: #ffc531;
+}
 .infoList {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
 .infoItem {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
+  width: calc(100% - 56px) / 5;
+}
+.infoLabel {
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: rgba(38, 38, 38, 0.5);
+}
+.infoValue {
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.16667;
+  letter-spacing: -0.02em;
+  color: #262626;
+}
+.comment {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.28571;
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #2b2b2a;
+  margin-bottom: 16px;
+}
+.price {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #2b2b2a;
+  margin-bottom: 16px;
+}
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+}
+.learnMoreBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px;
+  width: 100%;
+  max-width: 231px;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  line-height: 1.29 !important;
+  letter-spacing: -0.03em !important;
+  color: #fff;
+  text-transform: none !important;
+  border: none !important;
+}
+.favoriteBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 46px;
+  width: 46px;
+  background-color: #fff4df;
+  border-radius: 30px;
+}
+.favoriteIcon {
+  stroke: #f6b83d;
+  fill: none;
 }
