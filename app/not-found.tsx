@@ -6,7 +6,7 @@ import Header from "@/components/Header/Header";
 export default function NotFound() {
   return (
     <>
-      <Header variant="default" />
+      {/* <Header variant="default" /> */}
       <main className={`${css.wrapper} container`}>
         <div className={css.containerNotFound}>
           <div className={css.wrapperText}>
