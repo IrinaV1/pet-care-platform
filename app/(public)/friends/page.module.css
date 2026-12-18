@@ -1,0 +1,38 @@
+.main {
+  margin-bottom: 80px;
+}
+.headerSection {
+  margin-top: 34px;
+  margin-bottom: 40px;
+}
+.headerContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+  .headerSection {
+    margin-top: 53px;
+  }
+  .headerContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .headerSection {
+    margin-top: 64px;
+  }
+  .headerContainer {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 20px;
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+}

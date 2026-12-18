@@ -1,0 +1,93 @@
+.card {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 14px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 335px;
+  height: 184px;
+  background-color: #fff;
+  padding: 40px 27px 40px 20px;
+}
+
+.logoWrapper {
+  flex-shrink: 0;
+  width: 80px;
+
+  height: 80px;
+}
+.companyLogo {
+  display: block;
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+.wrapperContacts {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: start;
+  gap: 14px;
+  width: 196px;
+}
+.title {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #262626;
+}
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-style: normal;
+}
+
+.link {
+  display: flex;
+  align-items: start;
+  gap: 2px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+  color: #262626;
+  transition: color 250ms ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.link:hover {
+  color: #f6b83d;
+}
+.accent {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.28571;
+  letter-spacing: -0.02em;
+  color: rgba(38, 38, 38, 0.5);
+}
+
+.workHours {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: #fff4df;
+  border-radius: 30px;
+  padding: 8px;
+  width: 90px;
+  height: 32px;
+}
+.timeWork {
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33;
+  letter-spacing: -0.02em;
+  color: #f6b83d;
+}
