@@ -3,7 +3,8 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  width: 335px;
+  width: 100%;
+  max-width: 335px;
   height: 454px;
   padding: 24px;
   background-color: #fff;
@@ -13,7 +14,6 @@
   width: 287px;
   height: 178px;
   overflow: hidden;
-  /* margin-bottom: 24px; */
 }
 .images {
   display: block;
@@ -21,7 +21,9 @@
   height: auto;
   object-fit: cover;
 }
-
+.containerNotices {
+  width: 100%;
+}
 .headerWrapper {
   display: flex;
   justify-content: space-between;
@@ -51,7 +53,7 @@
 }
 .infoList {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: flex-start;
   gap: 14px;
   margin-bottom: 16px;
@@ -61,7 +63,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  width: calc(100% - 56px) / 5;
+  /* width: calc(100% - 56px) / 5; */
 }
 .infoLabel {
   font-weight: 500;
@@ -73,14 +75,14 @@
 .infoValue {
   font-weight: 500;
   font-size: 12px;
-  line-height: 1.16667;
+  line-height: 1.17;
   letter-spacing: -0.02em;
   color: #262626;
 }
 .comment {
   font-weight: 500;
   font-size: 14px;
-  line-height: 1.28571;
+  line-height: 1.29;
   letter-spacing: -0.02em;
   overflow: hidden;
   display: -webkit-box;
@@ -130,4 +132,81 @@
 .favoriteIcon {
   stroke: #f6b83d;
   fill: none;
+}
+@media (min-width: 768px) {
+  .card {
+    max-width: 342px;
+    height: 472px;
+  }
+  .imageWrapper {
+    width: 294px;
+  }
+  .title {
+    font-size: 18px;
+    line-height: 1.33;
+  }
+
+  .popularity {
+    gap: 2px;
+
+    font-size: 14px;
+    line-height: 1.43;
+  }
+  .infoList {
+    gap: 16px;
+  }
+  .infoItem {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    /* width: calc(100% - 64px) / 5; */
+  }
+
+  .comment {
+    margin-bottom: 24px;
+  }
+  .price {
+    font-size: 18px;
+    line-height: 1.33;
+
+    margin-bottom: 12px;
+  }
+  .actions {
+    height: 48px;
+  }
+  .learnMoreBtn {
+    max-width: 236px;
+
+    font-size: 16px !important;
+    line-height: 1.25 !important;
+  }
+  .favoriteBtn {
+    height: 48px;
+    width: 48px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .card {
+    max-width: 363px;
+  }
+
+  .imageWrapper {
+    width: 315px;
+  }
+
+  .popularity {
+    gap: 4px;
+  }
+
+  .infoList {
+    gap: 20px;
+  }
+  .infoItem {
+    /* width: calc(100% - 100px) / 5; */
+  }
+
+  .learnMoreBtn {
+    max-width: 257px;
+  }
 }
