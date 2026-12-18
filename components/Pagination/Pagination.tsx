@@ -19,15 +19,22 @@ export default function Pagination(
       <div className={css.prevWrapperBtn}>
         <Button variant="round" type="button" className={css.arrowBtn}>
           <svg
-            className={`${css.icon} ${css.left}`}
+            className={`${css.icon} ${css.left} ${css.leftIcon1}`}
             aria-hidden="true"
             width={20}
             height={20}
           >
-            <use href="/icons.svg#icon-chevron-down" />
+            <use href="/icons.svg#icon-small-left" />
+          </svg>
+          <svg
+            className={`${css.icon} ${css.left} ${css.leftIcon2}`}
+            aria-hidden="true"
+            width={20}
+            height={20}
+          >
+            <use href="/icons.svg#icon-small-left" />
           </svg>
         </Button>
-
         <Button variant="round" type="button" className={css.arrowBtn}>
           <svg
             className={`${css.icon} ${css.left}`}
@@ -35,15 +42,7 @@ export default function Pagination(
             width={20}
             height={20}
           >
-            <use href="/icons.svg#icon-chevron-down" />
-          </svg>
-          <svg
-            className={`${css.icon} ${css.left}`}
-            aria-hidden="true"
-            width={20}
-            height={20}
-          >
-            <use href="/icons.svg#icon-chevron-down" />
+            <use href="/icons.svg#icon-small-left" />
           </svg>
         </Button>
       </div>
@@ -80,26 +79,26 @@ export default function Pagination(
             width={20}
             height={20}
           >
-            <use href="/icons.svg#icon-chevron-down" />
-          </svg>
-          <svg
-            className={`${css.icon} ${css.right}`}
-            aria-hidden="true"
-            width={20}
-            height={20}
-          >
-            <use href="/icons.svg#icon-chevron-down" />
+            <use href="/icons.svg#icon-small-left" />
           </svg>
         </Button>
 
         <Button variant="round" type="button" className={css.arrowBtn}>
           <svg
-            className={`${css.icon} ${css.right}`}
+            className={`${css.icon} ${css.right} ${css.rightIcon1}`}
             aria-hidden="true"
             width={20}
             height={20}
           >
-            <use href="/icons.svg#icon-chevron-down" />
+            <use href="/icons.svg#icon-small-left" />
+          </svg>
+          <svg
+            className={`${css.icon} ${css.right} ${css.rightIcon2}`}
+            aria-hidden="true"
+            width={20}
+            height={20}
+          >
+            <use href="/icons.svg#icon-small-left" />
           </svg>
         </Button>
       </div>

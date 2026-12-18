@@ -6,7 +6,7 @@ import Pagination from "@/components/Pagination/Pagination";
 
 export default function NewsPage() {
   return (
-    <main>
+    <main className={css.main}>
       <section className={css.headerSection}>
         <div className={`${css.headerContainer} container`}>
           <Title>News</Title>
