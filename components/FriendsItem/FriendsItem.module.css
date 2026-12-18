@@ -5,11 +5,12 @@
   align-items: flex-start;
   gap: 14px;
   border-radius: 15px;
-  width: 100%;
+
   max-width: 335px;
+  width: 100%;
   height: 184px;
   background-color: #fff;
-  padding: 40px 27px 40px 20px;
+  padding: 40px 25px 40px 20px;
 }
 
 .logoWrapper {
@@ -30,7 +31,7 @@
   justify-content: flex-start;
   align-items: start;
   gap: 14px;
-  width: 196px;
+  max-width: 196px;
 }
 .title {
   font-weight: 700;
@@ -90,4 +91,25 @@
   line-height: 1.33;
   letter-spacing: -0.02em;
   color: #f6b83d;
+}
+@media (min-width: 768px) {
+  .card {
+    gap: 16px;
+    max-width: 342px;
+    height: 196px;
+    padding: 40px 20px 40px 20px;
+  }
+  .wrapperContacts {
+    gap: 20px;
+    width: 196px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .card {
+    gap: 20px;
+    max-width: 371px;
+
+    padding: 40px 20px 40px 20px;
+  }
 }

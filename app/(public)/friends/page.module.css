@@ -15,23 +15,16 @@
 @media (min-width: 768px) {
   .headerSection {
     margin-top: 53px;
-  }
-  .headerContainer {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 20px;
+    margin-bottom: 44px;
   }
 }
 
 @media (min-width: 1280px) {
   .headerSection {
     margin-top: 64px;
+    margin-bottom: 60px;
   }
   .headerContainer {
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 20px;
     padding-left: 64px;
     padding-right: 64px;
   }

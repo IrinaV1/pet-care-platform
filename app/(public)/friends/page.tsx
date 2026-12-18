@@ -1,6 +1,7 @@
 import Title from "@/components/Title/Title";
 import css from "./page.module.css";
-import FriendsItem from "@/components/FriendsItem/FriendsItem";
+
+import FriendsList from "@/components/FriendsList/FriendsList";
 
 export default function Friends() {
   return (
@@ -10,7 +11,7 @@ export default function Friends() {
           <Title>Our friends</Title>
         </div>
       </section>
-      <FriendsItem />
+      <FriendsList />
     </main>
   );
 }

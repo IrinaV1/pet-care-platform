@@ -1,0 +1,43 @@
+/* .friendsListSection {
+  margin-top: 24px;
+  margin-bottom: 24px;
+} */
+/* .containerFriendsList {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+} */
+.friendsList {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: start;
+  align-items: center;
+  gap: 20px;
+}
+.friendsItem {
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .friendsList {
+    flex-direction: row;
+  }
+  .friendsItem {
+    width: calc((100% - 20px) / 2);
+  }
+}
+
+@media (min-width: 1280px) {
+  .containerFriendsList {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+
+  .friendsList {
+    gap: 28px 20px;
+  }
+  .friendsItem {
+    width: calc((100% - 40px) / 3);
+  }
+}
