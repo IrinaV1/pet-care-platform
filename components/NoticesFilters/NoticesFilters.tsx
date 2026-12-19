@@ -3,61 +3,35 @@
 import { Controller, useForm } from "react-hook-form";
 import SearchField from "../SearchField/SearchField";
 import css from "./NoticesFilters.module.css";
-import Select, {
-  components,
-  type IndicatorsContainerProps,
-} from "react-select";
 
-type NoticesFiltersValues = {
-  search: string;
-  category: string;
-  sex: string;
-  species: string;
-  location: string;
-  sortBy: "popular" | "unpopular" | "cheap" | "expensive";
-};
-type LocationOption = {
-  value: string;
-  label: string;
-};
+import { yupResolver } from "@hookform/resolvers/yup";
+import {
+  noticesFiltersSchema,
+  NoticesFiltersValues,
+} from "./NoticesFilters.schema";
+import LocationIndicators from "./LocationIndicators";
+import Select from "react-select";
+import type { LocationOption } from "./LocationIndicators";
+import LocationOptionComponent from "./LocationOption";
 
+const categoryOptions = [
+  { value: "dog", label: "Dog" },
+  { value: "cat", label: "Cat" },
+];
+
+const sexOptions = [
+  { value: "male", label: "Male" },
+  { value: "female", label: "Female" },
+];
+const speciesOptions = [
+  { value: "dog", label: "Dog" },
+  { value: "cat", label: "Cat" },
+];
 const locationOptions: LocationOption[] = [];
 
-function LocationIndicators(
-  props: IndicatorsContainerProps<LocationOption, false>,
-) {
-  const hasInput = Boolean(props.selectProps.inputValue);
-
-  return (
-    <components.IndicatorsContainer {...props}>
-      {hasInput && (
-        <button
-          type="button"
-          className={css.locationClearButton}
-          onClick={() =>
-            props.selectProps.onInputChange("", {
-              action: "input-change",
-              prevInputValue: props.selectProps.inputValue,
-            })
-          }
-          aria-label="Clear search"
-        >
-          <svg className={css.locationClearIcon} width={18} height={18}>
-            <use href="/icons.svg#icon-cross-small" />
-          </svg>
-        </button>
-      )}
-
-      <svg className={css.locationSearchIcon} width={18} height={18}>
-        <use href="/icons.svg#icon-search" />
-      </svg>
-
-      {props.children}
-    </components.IndicatorsContainer>
-  );
-}
 export default function NoticesFilters() {
   const { control, register, handleSubmit } = useForm<NoticesFiltersValues>({
+    resolver: yupResolver(noticesFiltersSchema),
     defaultValues: {
       search: "",
       category: "",
@@ -91,19 +65,72 @@ export default function NoticesFilters() {
 
           {/* Category and gender */}
           <div className={css.selectsRow}>
-            <select {...register("category")} className={css.select}>
-              <option value="">Category</option>
-            </select>
+            <Controller
+              name="category"
+              control={control}
+              render={({ field }) => (
+                <Select
+                  instanceId="category-select"
+                  className={css.select}
+                  classNamePrefix="filter"
+                  placeholder="Category"
+                  options={categoryOptions}
+                  value={
+                    categoryOptions.find(
+                      (option) => option.value === field.value,
+                    ) ?? null
+                  }
+                  onChange={(option) => field.onChange(option?.value ?? "")}
+                  onBlur={field.onBlur}
+                  isSearchable={false}
+                />
+              )}
+            />
 
-            <select {...register("sex")} className={css.select}>
-              <option value="">By gender</option>
-            </select>
+            <Controller
+              name="sex"
+              control={control}
+              render={({ field }) => (
+                <Select
+                  instanceId="sex-select"
+                  className={css.select}
+                  classNamePrefix="filter"
+                  placeholder="By gender"
+                  options={sexOptions}
+                  value={
+                    sexOptions.find((option) => option.value === field.value) ??
+                    null
+                  }
+                  onChange={(option) => field.onChange(option?.value ?? "")}
+                  onBlur={field.onBlur}
+                  isSearchable={false}
+                />
+              )}
+            />
           </div>
 
           {/* Pet type */}
-          <select {...register("species")} className={css.select}>
-            <option value="">By type</option>
-          </select>
+          <Controller
+            name="species"
+            control={control}
+            render={({ field }) => (
+              <Select
+                instanceId="species-select"
+                className={css.select}
+                classNamePrefix="filter"
+                placeholder="By type"
+                options={speciesOptions}
+                value={
+                  speciesOptions.find(
+                    (option) => option.value === field.value,
+                  ) ?? null
+                }
+                onChange={(option) => field.onChange(option?.value ?? "")}
+                onBlur={field.onBlur}
+                isSearchable={false}
+              />
+            )}
+          />
 
           {/* Location */}
           <Controller
@@ -126,6 +153,7 @@ export default function NoticesFilters() {
                 isSearchable
                 components={{
                   IndicatorsContainer: LocationIndicators,
+                  Option: LocationOptionComponent,
                 }}
               />
             )}
@@ -139,23 +167,34 @@ export default function NoticesFilters() {
             <label className={css.sortItem}>
               <input type="radio" value="popular" {...register("sortBy")} />
               <span>Popular</span>
+              <svg className={css.sortIcon} width={18} height={18}>
+                <use href="/icons.svg#icon-cross-small" />
+              </svg>
             </label>
 
             <label className={css.sortItem}>
               <input type="radio" value="unpopular" {...register("sortBy")} />
               <span>Unpopular</span>
+              <svg className={css.sortIcon} width={18} height={18}>
+                <use href="/icons.svg#icon-cross-small" />
+              </svg>
             </label>
 
             <label className={css.sortItem}>
               <input type="radio" value="cheap" {...register("sortBy")} />
               <span>Cheap</span>
+              <svg className={css.sortIcon} width={18} height={18}>
+                <use href="/icons.svg#icon-cross-small" />
+              </svg>
             </label>
 
             <label className={css.sortItem}>
               <input type="radio" value="expensive" {...register("sortBy")} />
               <span>Expensive</span>
+              <svg className={css.sortIcon} width={18} height={18}>
+                <use href="/icons.svg#icon-cross-small" />
+              </svg>
             </label>
-            {/* </div> */}
           </div>
         </form>
       </div>

@@ -9,25 +9,7 @@
   border-radius: 30px;
   padding: 20px;
 }
-.selectsRow {
-  display: flex;
-  width: 100%;
-  gap: 8px;
-}
-.select {
-  width: 100%;
-  height: 42px;
-  background-color: #fff;
-  padding: 12px;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 1.29;
-  letter-spacing: -0.03em;
-  color: #262626;
-  border-radius: 30px;
-  border: none;
-  outline: none;
-}
+
 .filterInput {
   border-color: #fff;
 }
@@ -36,6 +18,100 @@
   line-height: 1.29;
   letter-spacing: -0.03em;
   color: #262626;
+}
+.selectsRow {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+
+.select {
+  width: 100%;
+}
+.select :global(.filter__control) {
+  width: 100%;
+  min-height: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 30px;
+  box-shadow: none;
+  background-color: #fff;
+  cursor: pointer;
+}
+.select :global(.filter__control--is-focused) {
+  border: none;
+  box-shadow: none;
+}
+.select :global(.filter__value-container) {
+  padding: 0 12px;
+}
+
+.select :global(.filter__placeholder),
+.select :global(.filter__single-value) {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.29;
+  letter-spacing: -0.03em;
+  color: #262626;
+}
+
+.select :global(.filter__indicator-separator) {
+  display: none;
+}
+.select :global(.filter__dropdown-indicator) {
+  padding: 0 14px 0 0;
+  color: #262626;
+}
+
+.select :global(.filter__dropdown-indicator:hover) {
+  color: #262626;
+}
+
+.select :global(.filter__menu) {
+  width: 100%;
+  margin-top: 4px;
+  left: 0;
+  border: none;
+  border-radius: 15px;
+  background-color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  z-index: 10;
+}
+
+.select :global(.filter__menu-list) {
+  max-height: 200px;
+  padding: 8px;
+}
+.select :global(.filter__option) {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: -0.03em;
+  color: #262626;
+  background-color: #fff;
+  cursor: pointer;
+}
+.select
+  :global(.filter__menu-list:not(:has(.filter__option--is-selected)))
+  :global(.filter__option:first-child) {
+  color: #f6b83d !important;
+}
+
+.select :global(.filter__option--is-selected) {
+  color: #f6b83d !important;
+  background-color: #fff !important;
+}
+
+.chevronIcon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  fill: none;
+  stroke: #262626;
 }
 
 .locationSelect {
@@ -48,33 +124,52 @@
   min-height: 42px;
   padding: 0 12px;
   background-color: #fff;
-  border: none;
+  border: 1px solid transparent;
   border-radius: 30px;
   box-shadow: none;
   cursor: text;
 }
-
+.locationSelect :global(.location__control) {
+  border: 1px solid #fff !important;
+  box-shadow: none !important;
+}
 .locationSelect :global(.location__control--is-focused) {
-  border: none;
-  box-shadow: none;
+  border: 1px solid #f6b83d !important;
+  box-shadow: none !important;
 }
 
 .locationSelect :global(.location__value-container) {
   padding: 0;
 }
-
-.locationSelect :global(.location__placeholder) {
+.locationSelect :global(.location__input-container) {
   margin: 0;
+  padding: 0;
+
   font-weight: 500;
   font-size: 14px;
   line-height: 1.29;
   letter-spacing: -0.03em;
   color: #262626;
 }
-
+.locationSelect :global(.location__input-container),
+.locationSelect :global(.location__input-container input),
+.locationSelect :global(.location__input-container input:focus) {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.locationSelect :global(.location__input-container input) {
+  color: #262626 !important;
+  -webkit-text-fill-color: #262626;
+  caret-color: #262626;
+}
+.locationSelect :global(.location__placeholder),
 .locationSelect :global(.location__single-value) {
   margin: 0;
+  font-weight: 500;
   font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: -0.03em;
   color: #262626;
 }
 
@@ -89,11 +184,63 @@
   display: none;
 }
 .locationSelect :global(.location__clear-indicator) {
-  padding: 4px;
   display: flex;
+  padding: 4px;
 
   color: #262626;
   cursor: pointer;
+}
+.locationSelect :global(.location__menu) {
+  width: 100%;
+  margin-top: 4px;
+  left: 0;
+  border: none;
+  border-radius: 15px;
+  background-color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  z-index: 10;
+}
+
+.locationSelect :global(.location__menu-list) {
+  max-height: 200px;
+  padding: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(38, 38, 38, 0.08) transparent;
+}
+.locationSelect :global(.location__menu-list)::-webkit-scrollbar {
+  width: 8px;
+}
+.locationSelect :global(.location__menu-list)::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.locationSelect :global(.location__menu-list)::-webkit-scrollbar-thumb {
+  background: rgba(38, 38, 38, 0.08);
+  border-radius: 13px;
+}
+.locationSelect :global(.location__option) {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #fff;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: -0.03em;
+  color: #262626;
+  cursor: pointer;
+}
+
+.locationSelect :global(.location__option--is-focused) {
+  background-color: #fff4df;
+}
+
+.locationSelect :global(.location__option--is-selected) {
+  background-color: #fff;
+  color: #f6b83d;
+}
+.locationOptionMuted {
+  color: rgba(38, 38, 38, 0.4);
 }
 
 .locationSearchIcon,
@@ -105,7 +252,6 @@
 
 .locationSearchIcon {
   margin-left: auto;
-  flex-shrink: 0;
 }
 
 .locationClearButton {
@@ -118,6 +264,7 @@
   cursor: pointer;
   flex-shrink: 0;
 }
+
 .line {
   width: 100%;
   margin-top: 8px;
@@ -133,11 +280,37 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   background-color: #fff;
   border-radius: 30px;
-  padding: 12px;
+  padding: 0 12px;
+  height: 42px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: -0.03em;
+  color: #262626;
+  cursor: pointer;
+  transition: background-color 250ms ease;
 }
 .sortItem input {
-  appearance: none;
-  -webkit-appearance: none;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.sortItem:has(input:checked) {
+  background-color: #f6b83d;
+  color: #fff;
+}
+.sortIcon {
+  display: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #fff;
+  flex-shrink: 0;
+}
+
+.sortItem:has(input:checked) .sortIcon {
+  display: block;
 }
