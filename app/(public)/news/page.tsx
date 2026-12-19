@@ -1,8 +1,9 @@
 import NewsList from "@/components/NewsList/NewsList";
-import SearchField from "@/components/SearchField/SearchField";
+
 import css from "./page.module.css";
 import Title from "@/components/Title/Title";
 import Pagination from "@/components/Pagination/Pagination";
+import NewsSearch from "@/components/NewsSearch/NewsSearch";
 
 export default function NewsPage() {
   return (
@@ -10,7 +11,7 @@ export default function NewsPage() {
       <section className={css.headerSection}>
         <div className={`${css.headerContainer} container`}>
           <Title>News</Title>
-          <SearchField />
+          <NewsSearch />
         </div>
       </section>
 

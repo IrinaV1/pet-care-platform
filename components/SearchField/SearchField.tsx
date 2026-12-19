@@ -1,27 +1,67 @@
+"use client";
+
+import { useState } from "react";
 import Button from "../Button/Button";
 import css from "./SearchField.module.css";
 
-export default function SearchField() {
+interface SearchFieldProps {
+  placeholder?: string;
+  name?: string;
+  value?: string;
+  onChange?: (value: string) => void;
+  onSearch?: (value: string) => void;
+}
+
+export default function SearchField({
+  placeholder = "Search",
+  name = "search",
+  value: controlledValue,
+  onChange,
+  onSearch,
+}: SearchFieldProps) {
+  const [localValue, setLocalValue] = useState("");
+
+  const value = controlledValue ?? localValue;
+
+  const handleChange = (newValue: string) => {
+    if (onChange) {
+      onChange(newValue);
+    } else {
+      setLocalValue(newValue);
+    }
+  };
+
+  const handleClear = () => {
+    handleChange("");
+  };
+
+  const handleSearch = () => {
+    onSearch?.(value.trim());
+  };
+
   return (
-    <form className={css.form}>
+    <div className={css.form}>
       <input
         type="text"
-        name="search"
-        placeholder="Search"
+        name={name}
+        value={value}
+        onChange={(e) => handleChange(e.target.value)}
+        placeholder={placeholder}
         className={css.input}
       />
+      {value.length > 12 && (
+        <Button type="button" className={css.closeBtn} onClick={handleClear}>
+          <svg className={css.closeIcon} width={18} height={18}>
+            <use href="/icons.svg#icon-cross-small" />
+          </svg>
+        </Button>
+      )}
 
-      <Button type="button" className={css.closeBtn}>
-        <svg className={css.closeIcon} width={18} height={18}>
-          <use href="/icons.svg#icon-cross-small" />
-        </svg>
-      </Button>
-
-      <Button type="submit" className={css.searchBtn}>
+      <Button type="submit" className={css.searchBtn} onClick={handleSearch}>
         <svg className={css.searchIcon} width={18} height={18}>
           <use href="/icons.svg#icon-search" />
         </svg>
       </Button>
-    </form>
+    </div>
   );
 }

@@ -3,6 +3,7 @@ import css from "./page.module.css";
 
 import NoticesList from "@/components/NoticesList/NoticesList";
 import Pagination from "@/components/Pagination/Pagination";
+import NoticesFilters from "@/components/NoticesFilters/NoticesFilters";
 
 export default function Notices() {
   return (
@@ -12,6 +13,7 @@ export default function Notices() {
           <Title>Find your favorite pet</Title>
         </div>
       </section>
+      <NoticesFilters />
       <NoticesList />
       <section className={css.paginationSection}>
         <div className={`${css.paginationContainer} container`}>
