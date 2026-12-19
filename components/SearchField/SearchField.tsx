@@ -10,6 +10,8 @@ interface SearchFieldProps {
   value?: string;
   onChange?: (value: string) => void;
   onSearch?: (value: string) => void;
+
+  className?: string;
 }
 
 export default function SearchField({
@@ -18,6 +20,7 @@ export default function SearchField({
   value: controlledValue,
   onChange,
   onSearch,
+  className = "",
 }: SearchFieldProps) {
   const [localValue, setLocalValue] = useState("");
 
@@ -46,10 +49,16 @@ export default function SearchField({
         name={name}
         value={value}
         onChange={(e) => handleChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            handleSearch();
+          }
+        }}
         placeholder={placeholder}
-        className={css.input}
+        className={`${css.input} ${className}`}
       />
-      {value.length > 12 && (
+      {value.length > 0 && (
         <Button type="button" className={css.closeBtn} onClick={handleClear}>
           <svg className={css.closeIcon} width={18} height={18}>
             <use href="/icons.svg#icon-cross-small" />

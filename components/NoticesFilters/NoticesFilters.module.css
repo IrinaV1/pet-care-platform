@@ -1,0 +1,143 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 378px;
+  background-color: #fff4df;
+  border-radius: 30px;
+  padding: 20px;
+}
+.selectsRow {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+.select {
+  width: 100%;
+  height: 42px;
+  background-color: #fff;
+  padding: 12px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: -0.03em;
+  color: #262626;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+}
+.filterInput {
+  border-color: #fff;
+}
+.filterInput::placeholder {
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: -0.03em;
+  color: #262626;
+}
+
+.locationSelect {
+  width: 100%;
+}
+
+.locationSelect :global(.location__control) {
+  width: 100%;
+  height: 42px;
+  min-height: 42px;
+  padding: 0 12px;
+  background-color: #fff;
+  border: none;
+  border-radius: 30px;
+  box-shadow: none;
+  cursor: text;
+}
+
+.locationSelect :global(.location__control--is-focused) {
+  border: none;
+  box-shadow: none;
+}
+
+.locationSelect :global(.location__value-container) {
+  padding: 0;
+}
+
+.locationSelect :global(.location__placeholder) {
+  margin: 0;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: -0.03em;
+  color: #262626;
+}
+
+.locationSelect :global(.location__single-value) {
+  margin: 0;
+  font-size: 14px;
+  color: #262626;
+}
+
+.locationSelect :global(.location__indicators) {
+  display: flex;
+  align-items: center;
+  height: 40px;
+}
+
+.locationSelect :global(.location__indicator-separator),
+.locationSelect :global(.location__dropdown-indicator) {
+  display: none;
+}
+.locationSelect :global(.location__clear-indicator) {
+  padding: 4px;
+  display: flex;
+
+  color: #262626;
+  cursor: pointer;
+}
+
+.locationSearchIcon,
+.locationClearIcon {
+  stroke: #262626;
+  fill: none;
+  flex-shrink: 0;
+}
+
+.locationSearchIcon {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.locationClearButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.line {
+  width: 100%;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  border-top: 1px solid rgba(38, 38, 38, 0.1);
+}
+.sortSection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sortItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  border-radius: 30px;
+  padding: 12px;
+}
+.sortItem input {
+  appearance: none;
+  -webkit-appearance: none;
+}
