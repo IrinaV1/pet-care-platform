@@ -18,13 +18,20 @@ export const metadata: Metadata = {
   description:
     "A responsive platform for pet lovers to discover pets, browse adoption notices, find veterinary partners, and manage their pet profiles.",
 };
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children,
+  modal,
+}: {
+  children: ReactNode;
+  modal: ReactNode;
+}) {
   return (
     <html lang="en" className={manrope.variable} data-scroll-behavior="smooth">
       <body>
         <Header />
         {/* <Loader /> */}
         {children}
+        {modal}
       </body>
     </html>
   );
