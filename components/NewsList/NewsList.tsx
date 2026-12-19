@@ -1,3 +1,4 @@
+"use client";
 import NewsItem from "../NewsItem/NewsItem";
 import css from "./NewsList.module.css";
 

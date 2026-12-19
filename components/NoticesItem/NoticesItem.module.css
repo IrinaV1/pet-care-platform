@@ -11,14 +11,16 @@
 }
 .imageWrapper {
   border-radius: 16px;
-  width: 287px;
+  max-width: 287px;
+  width: 100%;
   height: 178px;
+  flex-shrink: 0;
   overflow: hidden;
 }
 .images {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
 }
 .containerNotices {
@@ -55,7 +57,7 @@
   display: flex;
   justify-content: flex-start;
   align-items: flex-start;
-  gap: 14px;
+  gap: 4px;
   margin-bottom: 16px;
 }
 
@@ -63,7 +65,6 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  /* width: calc(100% - 56px) / 5; */
 }
 .infoLabel {
   font-weight: 500;
@@ -133,6 +134,11 @@
   stroke: #f6b83d;
   fill: none;
 }
+@media (min-width: 375px) {
+  .infoList {
+    gap: 14px;
+  }
+}
 @media (min-width: 768px) {
   .card {
     max-width: 342px;
@@ -159,7 +165,6 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    /* width: calc(100% - 64px) / 5; */
   }
 
   .comment {
@@ -202,10 +207,6 @@
   .infoList {
     gap: 20px;
   }
-  .infoItem {
-    /* width: calc(100% - 100px) / 5; */
-  }
-
   .learnMoreBtn {
     max-width: 257px;
   }

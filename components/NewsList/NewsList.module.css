@@ -1,6 +1,6 @@
 .newsListSection {
   margin-top: 24px;
-  margin-bottom: 24px;
+  margin-bottom: 44px;
 }
 .newsList {
   display: flex;
@@ -16,7 +16,7 @@
 @media (min-width: 768px) {
   .newsListSection {
     margin-top: 44px;
-    margin-bottom: 44px;
+    margin-bottom: 60px;
   }
   .newsList {
     flex-direction: row;
@@ -31,7 +31,6 @@
 @media (min-width: 1280px) {
   .newsListSection {
     margin-top: 60px;
-    margin-bottom: 60px;
   }
   .containerNewsList {
     padding-left: 64px;

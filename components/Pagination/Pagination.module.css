@@ -3,18 +3,21 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
+  min-width: 0;
 }
 .prevWrapperBtn,
 .nextWrapperBtn {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 7px;
+  gap: clamp(1px, calc(9.09vw - 28.09px), 6px);
+  width: 86px;
   min-width: 80px;
-  max-width: 86px;
-  width: 100%;
+  width: auto;
+  flex-shrink: 0;
 }
 .arrowBtn {
+  flex-shrink: 0;
   position: relative;
 }
 .leftIcon1 {
@@ -45,7 +48,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-
+  min-width: 0;
+  flex-shrink: 1;
   width: 140px;
 }
 .pagesItem {
@@ -67,6 +71,7 @@
   color: #262626;
 }
 .pageBtn {
+  flex-shrink: 0;
   font-weight: 700;
   font-size: 14px;
   line-height: 1.28571;
@@ -96,7 +101,9 @@
   .nextWrapperBtn {
     min-width: 96px;
     max-width: 96px;
+    gap: 8px;
   }
+
   .pagesList {
     width: 206px;
   }

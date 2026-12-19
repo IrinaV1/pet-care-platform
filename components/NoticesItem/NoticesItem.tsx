@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import css from "./NoticesItem.module.css";
 import Button from "../Button/Button";
@@ -12,6 +14,7 @@ export default function NoticesItem() {
           alt="Pet"
           width={287}
           height={178}
+          loading="eager"
         />
       </div>
 

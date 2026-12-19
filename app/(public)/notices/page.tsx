@@ -1,6 +1,8 @@
 import Title from "@/components/Title/Title";
 import css from "./page.module.css";
-import NoticesItem from "@/components/NoticesItem/NoticesItem";
+
+import NoticesList from "@/components/NoticesList/NoticesList";
+import Pagination from "@/components/Pagination/Pagination";
 
 export default function Notices() {
   return (
@@ -10,7 +12,12 @@ export default function Notices() {
           <Title>Find your favorite pet</Title>
         </div>
       </section>
-      <NoticesItem />
+      <NoticesList />
+      <section className={css.paginationSection}>
+        <div className={`${css.paginationContainer} container`}>
+          <Pagination />
+        </div>
+      </section>
     </main>
   );
 }

@@ -1,6 +1,3 @@
-.main {
-  margin-bottom: 80px;
-}
 .headerSection {
   margin-top: 34px;
   margin-bottom: 40px;
@@ -11,7 +8,14 @@
   justify-content: flex-start;
   align-items: flex-start;
 }
-
+.paginationSection {
+  margin-bottom: 88px;
+}
+.paginationContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 @media (min-width: 768px) {
   .headerSection {
     margin-top: 53px;
@@ -27,5 +31,8 @@
   .headerContainer {
     padding-left: 64px;
     padding-right: 64px;
+  }
+  .paginationSection {
+    margin-bottom: 80px;
   }
 }
