@@ -58,6 +58,7 @@ export default function NoticesFilters() {
                 name={field.name}
                 value={field.value}
                 onChange={field.onChange}
+                containerClassName={css.searchField}
                 className={css.filterInput}
               />
             )}
@@ -116,7 +117,7 @@ export default function NoticesFilters() {
             render={({ field }) => (
               <Select
                 instanceId="species-select"
-                className={css.select}
+                className={`${css.select} ${css.speciesSelect}`}
                 classNamePrefix="filter"
                 placeholder="By type"
                 options={speciesOptions}

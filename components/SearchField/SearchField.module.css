@@ -10,12 +10,16 @@
   height: 42px;
   outline: none;
   color: #262626;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: -0.03em;
 }
 
 .input::placeholder {
   font-weight: 500;
-  font-size: 16px;
-  line-height: 1.25;
+  font-size: 14px;
+  line-height: 1.29;
   letter-spacing: -0.03em;
   color: rgba(38, 38, 38, 0.5);
 }
@@ -58,9 +62,18 @@
 }
 @media (min-width: 768px) {
   .form {
-    max-width: 230px;
+    width: 230px;
   }
   .input {
     height: 48px;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .input::placeholder {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .searchField {
+    width: 260px;
   }
 }

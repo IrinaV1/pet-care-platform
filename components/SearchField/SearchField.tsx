@@ -10,7 +10,7 @@ interface SearchFieldProps {
   value?: string;
   onChange?: (value: string) => void;
   onSearch?: (value: string) => void;
-
+  containerClassName?: string;
   className?: string;
 }
 
@@ -20,6 +20,7 @@ export default function SearchField({
   value: controlledValue,
   onChange,
   onSearch,
+  containerClassName = "",
   className = "",
 }: SearchFieldProps) {
   const [localValue, setLocalValue] = useState("");
@@ -43,7 +44,7 @@ export default function SearchField({
   };
 
   return (
-    <div className={css.form}>
+    <div className={`${css.form} ${containerClassName}`}>
       <input
         type="text"
         name={name}

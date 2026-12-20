@@ -314,3 +314,109 @@
 .sortItem:has(input:checked) .sortIcon {
   display: block;
 }
+
+@media (min-width: 768px) {
+  .form {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    height: 280px;
+
+    padding: 40px 32px;
+  }
+  .filterInput {
+    width: 265px;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .filterInput::placeholder {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .searchField {
+    width: 260px;
+    flex-shrink: 0;
+  }
+  .selectsRow {
+    width: 356px;
+    gap: 16px;
+  }
+  .select {
+    height: 48px;
+  }
+  .select :global(.filter__control) {
+    min-height: 48px;
+    height: 48px;
+  }
+  .select :global(.filter__value-container) {
+    padding: 0 14px;
+  }
+
+  .select :global(.filter__placeholder),
+  .select :global(.filter__single-value) {
+    font-size: 16px;
+
+    line-height: 1.25;
+  }
+
+  .speciesSelect {
+    width: 190px;
+    flex-shrink: 0;
+  }
+  .locationSelect {
+    width: 227px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+  .locationSelect :global(.location__control) {
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+  }
+  .locationSelect :global(.location__control) {
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 15px 0 14px;
+  }
+  .locationSelect :global(.location__placeholder),
+  .locationSelect :global(.location__single-value),
+  .locationSelect :global(.location__input-container),
+  .locationSelect :global(.location__input-container input) {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .locationSelect :global(.location__indicators) {
+    display: flex;
+    align-items: center;
+    height: 46px;
+  }
+
+  .locationSearchIcon {
+    margin-left: auto;
+    width: 18px;
+    height: 18px;
+  }
+
+  .line {
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+  .sortSection {
+    gap: 8px;
+  }
+  .sortItem {
+    gap: 8px;
+    background-color: #fff;
+
+    padding: 0 14px;
+    height: 48px;
+
+    font-size: 16px;
+    line-height: 1.25;
+  }
+}
+
+@media (min-width: 1280px) {
+}
