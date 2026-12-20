@@ -9,7 +9,6 @@
   width: 120px;
   height: 120px;
   margin-bottom: 20px;
-  border-radius: 50%;
 }
 .categoryLabel {
   position: absolute;
@@ -17,7 +16,7 @@
   left: 0;
   font-weight: 500;
   font-size: 12px;
-  line-height: 1.33333;
+  line-height: 1.33;
   letter-spacing: -0.02em;
   color: #f6b83d;
   padding: 8px 14px;
@@ -157,70 +156,37 @@
   }
 }
 @media (min-width: 768px) {
-  .card {
-    max-width: 342px;
-    height: 472px;
+  .noticeContainer {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 26px;
   }
-  .imageWrapper {
-    width: 294px;
+  .categoryLabel {
+    font-size: 14px;
+    line-height: 1.29;
   }
   .title {
     font-size: 18px;
     line-height: 1.33;
   }
-
-  .popularity {
-    gap: 2px;
-
-    font-size: 14px;
-    line-height: 1.43;
-  }
-  .infoList {
-    gap: 16px;
-  }
-  .infoItem {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .comment {
-    margin-bottom: 24px;
-  }
   .price {
     font-size: 18px;
     line-height: 1.33;
-
-    margin-bottom: 12px;
   }
   .actions {
     height: 48px;
+    width: 330px;
   }
-  .learnMoreBtn {
-    max-width: 236px;
-
-    font-size: 16px !important;
-    line-height: 1.25 !important;
+  .addToBtn {
+    padding: 14px;
+    width: 160px;
   }
-  .favoriteBtn {
+  .contactBtn {
+    padding: 14px;
     height: 48px;
-    width: 48px;
+    width: 160px;
   }
 }
 
 @media (min-width: 1280px) {
-  .imageWrapper {
-    width: 315px;
-  }
-
-  .popularity {
-    gap: 4px;
-  }
-
-  .infoList {
-    gap: 20px;
-  }
-  .learnMoreBtn {
-    max-width: 257px;
-  }
 }

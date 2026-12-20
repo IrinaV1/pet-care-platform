@@ -5,7 +5,7 @@
   z-index: 9999;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: rgba(38, 38, 38, 0.3);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -13,16 +13,22 @@
 
 .modal {
   position: relative;
-  max-width: 90vw;
-  max-height: 90vh;
-  min-height: 335px;
+
+  max-height: calc(100vh - 40px);
   border-radius: 30px;
   background-color: #fff;
   padding: 40px 28px;
-  width: 100%;
+
   position: relative;
   scrollbar-width: none;
   overflow-y: auto;
+}
+.notice {
+  width: 335px;
+}
+.default {
+  width: calc(100vw - 40px);
+  max-width: 335px;
 }
 /* Modal.module.css */
 .modal::-webkit-scrollbar {
@@ -41,14 +47,27 @@
   justify-content: center;
   align-items: center;
   color: #262626;
+  transition: opacity 250ms ease;
 }
 .menuClose {
   stroke: #262626;
 }
 .closeButton:hover {
-  background: #f2f2f2;
+  opacity: 0.6;
 }
 
 .closeButton:focus {
-  outline: 2px solid #007bff;
+  opacity: 0.6;
+}
+
+@media screen and (min-width: 768px) {
+  .notice {
+    width: 473px;
+  }
+  .default {
+    width: 600px;
+  }
+}
+
+@media screen and (min-width: 1280px) {
 }

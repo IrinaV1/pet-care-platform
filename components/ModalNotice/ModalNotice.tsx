@@ -72,7 +72,11 @@ export default function ModalNotice() {
             <use href="/icons.svg#icon-heart" />
           </svg>
         </Button>
-        <LinkButton href="mailto:example@email.com" variant="primary">
+        <LinkButton
+          className={css.contactBtn}
+          href="mailto:example@email.com"
+          variant="primary"
+        >
           Contact
         </LinkButton>
       </div>

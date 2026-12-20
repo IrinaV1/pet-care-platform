@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 export default function NoticeModalPage() {
   const router = useRouter();
   return (
-    <Modal onClose={() => router.back()}>
+    <Modal onClose={() => router.back()} size="notice">
       <ModalNotice />
     </Modal>
   );

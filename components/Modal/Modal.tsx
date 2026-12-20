@@ -7,9 +7,14 @@ import css from "./Modal.module.css";
 interface ModalProps {
   onClose: () => void;
   children: ReactNode;
+  size?: "notice" | "default";
 }
 
-export default function Modal({ onClose, children }: ModalProps) {
+export default function Modal({
+  onClose,
+  children,
+  size = "default",
+}: ModalProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -38,7 +43,7 @@ export default function Modal({ onClose, children }: ModalProps) {
       role="dialog"
       aria-modal="true"
     >
-      <div className={css.modal}>
+      <div className={`${css.modal} ${css[size]}`}>
         <button
           type="button"
           className={css.closeButton}
