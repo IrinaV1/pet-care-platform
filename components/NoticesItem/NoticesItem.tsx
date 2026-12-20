@@ -3,8 +3,10 @@
 import Image from "next/image";
 import css from "./NoticesItem.module.css";
 import Button from "../Button/Button";
+import { useRouter } from "next/navigation";
 
 export default function NoticesItem() {
+  const router = useRouter();
   return (
     <article className={css.card}>
       <div className={css.imageWrapper}>
@@ -57,7 +59,12 @@ export default function NoticesItem() {
         </p>
         <p className={css.price}>$81.99</p>
         <div className={css.actions}>
-          <Button type="button" variant="primary" className={css.learnMoreBtn}>
+          <Button
+            onClick={() => router.push(`/notices/test`)}
+            type="button"
+            variant="primary"
+            className={css.learnMoreBtn}
+          >
             Learn more
           </Button>
           <button

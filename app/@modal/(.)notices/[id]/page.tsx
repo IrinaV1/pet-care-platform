@@ -1,6 +1,7 @@
+"use client";
 import Modal from "@/components/Modal/Modal";
 import ModalNotice from "@/components/ModalNotice/ModalNotice";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 
 export default function NoticeModalPage() {
   const router = useRouter();

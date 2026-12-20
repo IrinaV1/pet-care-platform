@@ -1,3 +1,4 @@
+"use client";
 import type React from "react";
 import { ReactNode, useEffect } from "react";
 import { createPortal } from "react-dom";
@@ -45,7 +46,7 @@ export default function Modal({ onClose, children }: ModalProps) {
           aria-label="Close modal"
         >
           <svg className={css.menuClose} width="32" height="32">
-            <use href="/icons.svg#icon-close" />
+            <use href="/icons.svg#icon-cross-small" />
           </svg>
         </button>
         {children}
