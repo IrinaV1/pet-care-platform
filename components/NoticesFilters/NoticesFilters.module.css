@@ -335,7 +335,7 @@
     line-height: 1.25;
   }
   .searchField {
-    width: 260px;
+    width: 265px;
     flex-shrink: 0;
   }
   .selectsRow {
@@ -419,4 +419,16 @@
 }
 
 @media (min-width: 1280px) {
+  .form {
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    height: 216px;
+
+    padding: 40px 40px;
+  }
+  .selectsRow {
+    width: 406px;
+    gap: 16px;
+  }
 }
