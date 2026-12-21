@@ -2,7 +2,9 @@ import Image from "next/image";
 import css from "./ModalNotice.module.css";
 import Button from "../Button/Button";
 import LinkButton from "../LinkButton/LinkButton";
-
+// interface ModalNoticeProps {
+//   notice: Notice;
+// }
 export default function ModalNotice() {
   const rating = 3;
   return (

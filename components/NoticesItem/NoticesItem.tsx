@@ -3,13 +3,14 @@
 import Image from "next/image";
 import css from "./NoticesItem.module.css";
 import Button from "../Button/Button";
-import { useRouter } from "next/navigation";
+
 import { useState } from "react";
 import Modal from "../Modal/Modal";
 import ModalAttention from "../ModalAttention/ModalAttention";
+import ModalNotice from "../ModalNotice/ModalNotice";
 
 export default function NoticesItem() {
-  const router = useRouter();
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAttentionOpen, setIsAttentionOpen] = useState(false);
 
   const isAuthenticated = false;
@@ -75,7 +76,7 @@ export default function NoticesItem() {
           <p className={css.price}>$81.99</p>
           <div className={css.actions}>
             <Button
-              onClick={() => router.push(`/notices/test`)}
+              onClick={() => setIsModalOpen(true)}
               type="button"
               variant="primary"
               className={css.learnMoreBtn}
@@ -101,6 +102,11 @@ export default function NoticesItem() {
       {isAttentionOpen && (
         <Modal onClose={() => setIsAttentionOpen(false)} size="attention">
           <ModalAttention />
+        </Modal>
+      )}
+      {isModalOpen && (
+        <Modal onClose={() => setIsModalOpen(false)} size="notice">
+          <ModalNotice />
         </Modal>
       )}
     </>
