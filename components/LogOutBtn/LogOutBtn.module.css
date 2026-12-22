@@ -1,0 +1,29 @@
+.logOutBtn {
+  border-radius: 30px;
+  padding: 12px;
+
+  width: 114px;
+  height: 42px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #f6b83d;
+
+  background-color: #fff4df;
+}
+@media screen and (min-width: 768px) {
+  .logOutBtn {
+    padding: 15px;
+
+    width: 136px;
+    height: 50px;
+
+    font-size: 16px;
+    line-height: 1.25;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+}

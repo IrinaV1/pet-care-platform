@@ -1,0 +1,28 @@
+"use client";
+
+import { useState } from "react";
+import css from "./LogOutBtn.module.css";
+import Modal from "../Modal/Modal";
+import ModalApproveAction from "../ModalApproveAction/ModalApproveAction";
+
+export default function LogOutBtn() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  return (
+    <>
+      <button
+        type="button"
+        className={css.logOutBtn}
+        onClick={() => setIsModalOpen(true)}
+      >
+        Log out
+      </button>
+
+      {isModalOpen && (
+        <Modal onClose={() => setIsModalOpen(false)}>
+          <ModalApproveAction onClose={() => setIsModalOpen(false)} />
+        </Modal>
+      )}
+    </>
+  );
+}
