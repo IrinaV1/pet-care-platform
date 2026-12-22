@@ -1,6 +1,6 @@
 "use client";
 import PetsItem, { type Pet } from "../PetsItem/PetsItem";
-
+import css from "./PetsList.module.css";
 const pets: Pet[] = [
   {
     id: "1",
@@ -9,7 +9,6 @@ const pets: Pet[] = [
     birthday: "12.05.2022",
     sex: "Female",
     species: "Dog",
-    category: "Lost",
   },
   {
     id: "2",
@@ -18,7 +17,6 @@ const pets: Pet[] = [
     birthday: "10.03.2021",
     sex: "Male",
     species: "Cat",
-    category: "Lost",
   },
 ];
 
@@ -27,7 +25,7 @@ export default function PetsList() {
     console.log("Delete pet:", id);
   };
   return (
-    <ul>
+    <ul className={css.petsList}>
       {pets.map((pet) => (
         <PetsItem key={pet.id} pet={pet} onDelete={handleDelete} />
       ))}

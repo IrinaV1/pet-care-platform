@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import css from "./PetsItem.module.css";
 
@@ -8,7 +10,6 @@ export type Pet = {
   birthday: string;
   sex: string;
   species: string;
-  category: string;
 };
 
 type PetsItemProps = {
@@ -23,8 +24,8 @@ export default function PetsItem({ pet, onDelete }: PetsItemProps) {
         <Image
           src={pet.imgURL}
           alt={pet.name}
-          width={66}
-          height={66}
+          width={90}
+          height={90}
           className={css.image}
         />
       </div>

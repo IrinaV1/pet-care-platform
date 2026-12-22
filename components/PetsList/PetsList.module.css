@@ -1,0 +1,14 @@
+.petsList {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+@media (min-width: 1280px) {
+  .petsList {
+    margin-bottom: 40px;
+  }
+}
