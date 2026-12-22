@@ -24,10 +24,12 @@
   overflow-y: auto;
 }
 .attention {
-  width: 335px;
+  width: calc(100vw - 40px);
+  max-width: 335px;
 }
 .notice {
-  width: 335px;
+  width: calc(100vw - 40px);
+  max-width: 335px;
 }
 .default {
   width: calc(100vw - 40px);
@@ -36,6 +38,10 @@
 .edit {
   width: calc(100vw - 40px);
   padding: 40px 20px;
+}
+.approve {
+  width: calc(100vw - 40px);
+  max-width: 335px;
 }
 /* Modal.module.css */
 .modal::-webkit-scrollbar {
@@ -69,17 +75,24 @@
 
 @media screen and (min-width: 768px) {
   .notice {
-    width: 473px;
+    max-width: 473px;
   }
   .default {
-    width: 600px;
+    max-width: 600px;
   }
   .attention {
-    width: 466px;
+    max-width: 466px;
   }
   .edit {
-    width: 480px;
+    max-width: 480px;
     padding: 50px;
+  }
+  .approve {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 448px;
+    height: 364px;
   }
 }
 

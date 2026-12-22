@@ -19,7 +19,7 @@ export default function LogOutBtn() {
       </button>
 
       {isModalOpen && (
-        <Modal onClose={() => setIsModalOpen(false)}>
+        <Modal size="approve" onClose={() => setIsModalOpen(false)}>
           <ModalApproveAction onClose={() => setIsModalOpen(false)} />
         </Modal>
       )}
