@@ -8,7 +8,8 @@ type NoticesTab = "favorites" | "viewed";
 
 export default function MyNotices() {
   const [activeTab, setActiveTab] = useState<NoticesTab>("favorites");
-
+  const favoriteNotices = [];
+  const viewedNotices = [];
   return (
     <section className={`${css.myNotices} myNoticesSection`}>
       <div className={css.tabs}>
@@ -30,35 +31,49 @@ export default function MyNotices() {
       </div>
       <div className={css.noticesList}>
         {activeTab === "favorites" ? (
+          favoriteNotices.length > 0 ? (
+            <>
+              <NoticesItem
+                variant="profile"
+                isFavorite
+                onDelete={() => console.log("Delete favorite")}
+              />
+              <NoticesItem
+                variant="profile"
+                isFavorite
+                onDelete={() => console.log("Delete favorite 2")}
+              />
+              <NoticesItem
+                variant="profile"
+                isFavorite
+                onDelete={() => console.log("Delete favorite 3")}
+              />
+              <NoticesItem
+                variant="profile"
+                isFavorite
+                onDelete={() => console.log("Delete favorite 4")}
+              />
+            </>
+          ) : (
+            <p className={css.emptyMessage}>
+              Oops, looks like there aren&apos;t any furries on our adorable
+              page yet. Do not worry! View your pets on the &quot;find your
+              favorite pet&quot; page and add them to your favorites.
+            </p>
+          )
+        ) : viewedNotices.length > 0 ? (
           <>
-            <NoticesItem
-              variant="profile"
-              isFavorite
-              onDelete={() => console.log("Delete favorite")}
-            />
-            <NoticesItem
-              variant="profile"
-              isFavorite
-              onDelete={() => console.log("Delete favorite 2")}
-            />
-            <NoticesItem
-              variant="profile"
-              isFavorite
-              onDelete={() => console.log("Delete favorite 3")}
-            />
-            <NoticesItem
-              variant="profile"
-              isFavorite
-              onDelete={() => console.log("Delete favorite 4")}
-            />
+            <NoticesItem isViewed variant="profile" />
+            <NoticesItem isViewed variant="profile" />
+            <NoticesItem isViewed variant="profile" />
+            <NoticesItem isViewed variant="profile" />
           </>
         ) : (
-          <>
-            <NoticesItem isViewed variant="profile" />
-            <NoticesItem isViewed variant="profile" />
-            <NoticesItem isViewed variant="profile" />
-            <NoticesItem isViewed variant="profile" />
-          </>
+          <p className={css.emptyMessage}>
+            Oops, looks like there aren&apos;t any furries on our adorable page
+            yet. Do not worry! View your pets on the &quot;find your favorite
+            pet&quot; page and add them to your favorites.
+          </p>
         )}
       </div>
     </section>
