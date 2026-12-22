@@ -65,7 +65,7 @@
   align-items: center;
   gap: 10px;
   height: 44px;
-  width: 275px;
+  width: 100%;
 }
 
 .loginLink {

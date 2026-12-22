@@ -28,6 +28,6 @@
 }
 @media (min-width: 1280px) {
   .userCard {
-    width: 520px;
+    max-width: 520px;
   }
 }

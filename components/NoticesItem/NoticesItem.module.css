@@ -106,6 +106,9 @@
   gap: 10px;
   height: 46px;
 }
+.fullWidthBtn {
+  max-width: 100%;
+}
 .learnMoreBtn {
   display: flex;
   justify-content: center;
@@ -129,6 +132,7 @@
   width: 46px;
   background-color: #fff4df;
   border-radius: 30px;
+  flex-shrink: 0;
 }
 .favoriteIcon {
   stroke: #f6b83d;
@@ -145,7 +149,7 @@
     height: 472px;
   }
   .imageWrapper {
-    width: 294px;
+    max-width: 294px;
   }
   .title {
     font-size: 18px;
@@ -189,15 +193,20 @@
     height: 48px;
     width: 48px;
   }
+  .fullWidthBtn {
+    max-width: 100%;
+  }
 }
 
 @media (min-width: 1280px) {
   .card {
     max-width: 363px;
   }
-
+  .profileCard {
+    max-width: 320px;
+  }
   .imageWrapper {
-    width: 315px;
+    max-width: 315px;
   }
 
   .popularity {
@@ -209,5 +218,8 @@
   }
   .learnMoreBtn {
     max-width: 257px;
+  }
+  .fullWidthBtn {
+    max-width: 100%;
   }
 }

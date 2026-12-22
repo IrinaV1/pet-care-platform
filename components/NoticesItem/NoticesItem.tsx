@@ -9,7 +9,18 @@ import Modal from "../Modal/Modal";
 import ModalAttention from "../ModalAttention/ModalAttention";
 import ModalNotice from "../ModalNotice/ModalNotice";
 
-export default function NoticesItem() {
+type NoticesItemProps = {
+  isFavorite?: boolean;
+  isViewed?: boolean;
+  onDelete?: () => void;
+  variant?: "default" | "profile";
+};
+export default function NoticesItem({
+  isFavorite = false,
+  isViewed = false,
+  onDelete,
+  variant = "default",
+}: NoticesItemProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAttentionOpen, setIsAttentionOpen] = useState(false);
 
@@ -24,7 +35,11 @@ export default function NoticesItem() {
   };
   return (
     <>
-      <article className={css.card}>
+      <article
+        className={`${css.card} ${
+          variant === "profile" ? css.profileCard : ""
+        }`}
+      >
         <div className={css.imageWrapper}>
           <Image
             className={css.images}
@@ -79,22 +94,32 @@ export default function NoticesItem() {
               onClick={() => setIsModalOpen(true)}
               type="button"
               variant="primary"
-              className={css.learnMoreBtn}
+              className={`${css.learnMoreBtn} ${
+                !isFavorite ? css.fullWidthBtn : ""
+              }`}
             >
               Learn more
             </Button>
-            <button
-              className={css.favoriteBtn}
-              type="button"
-              aria-label="Add to favorites"
-              onClick={() => {
-                setIsAttentionOpen(true);
-              }}
-            >
-              <svg className={css.favoriteIcon} width={18} height={18}>
-                <use href="/icons.svg#icon-heart" />
-              </svg>
-            </button>
+            {!isViewed && (
+              <button
+                className={css.favoriteBtn}
+                type="button"
+                aria-label={
+                  isFavorite ? "Remove from favorites" : "Add to favorites"
+                }
+                onClick={isFavorite ? onDelete : () => setIsAttentionOpen(true)}
+              >
+                <svg className={css.favoriteIcon} width={18} height={18}>
+                  <use
+                    href={
+                      isFavorite
+                        ? "/icons.svg#icon-trash"
+                        : "/icons.svg#icon-heart"
+                    }
+                  />
+                </svg>
+              </button>
+            )}
           </div>
         </div>
       </article>
