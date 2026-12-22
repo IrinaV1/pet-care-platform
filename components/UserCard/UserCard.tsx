@@ -1,3 +1,5 @@
+import EditUserBtn from "../EditUserBtn/EditUserBtn";
+import PetsBlock from "../PetsBlock/PetsBlock";
 import UserBlock from "../UserBlock/UserBlock";
 import css from "./UserCard.module.css";
 
@@ -12,7 +14,11 @@ const user = {
 export default function UserCard() {
   return (
     <div className={css.userCard}>
+      <div className={css.editWrapper}>
+        <EditUserBtn user={user} variant="edit" />
+      </div>
       <UserBlock user={user} />
+      <PetsBlock />
     </div>
   );
 }

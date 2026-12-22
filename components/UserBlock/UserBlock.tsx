@@ -15,6 +15,12 @@ type UserBlockProps = {
 export default function UserBlock({ user }: UserBlockProps) {
   return (
     <div className={css.containerUserBlock}>
+      <div className={css.userBlockAccent}>
+        <p>User</p>
+        <svg width="18" height="18">
+          <use href="/icons.svg#icon-user" />
+        </svg>
+      </div>
       <div className={css.avatarWrapper}>
         <div className={css.avatarContainer}>
           {user.avatar && user.avatar.trim() !== "" ? (
@@ -26,7 +32,7 @@ export default function UserBlock({ user }: UserBlockProps) {
               className={css.avatar}
             />
           ) : (
-            <svg width="40" height="40">
+            <svg className={css.avatarIcon} width="40" height="40">
               <use href="/icons.svg#icon-user" />
             </svg>
           )}

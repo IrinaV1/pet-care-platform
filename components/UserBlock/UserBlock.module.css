@@ -1,10 +1,34 @@
 .containerUserBlock {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: start;
   align-items: center;
   width: 100%;
   margin-bottom: 40px;
+}
+.userBlockAccent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  background-color: #f6b83d;
+  border-radius: 30px;
+
+  width: 80px;
+  height: 38px;
+  margin-right: auto;
+}
+.userBlockAccent p {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.userBlockAccent svg {
+  stroke: #fff;
+  fill: #fff;
 }
 .avatarWrapper {
   display: flex;
@@ -22,7 +46,10 @@
   height: 94px;
   background-color: #fff4df;
 }
-
+.avatarIcon {
+  stroke: #f6b83d;
+  fill: #f6b83d;
+}
 .avatar {
   display: block;
   width: 100%;

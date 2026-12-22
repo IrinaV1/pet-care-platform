@@ -1,0 +1,34 @@
+.addPet {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 103px;
+  height: 38px;
+  padding: 10px;
+  border-radius: 30px;
+  background-color: #f6b83d;
+  color: #fff;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.29;
+  text-decoration: none;
+  transition: background-color 250ms ease;
+}
+
+.addPet:hover,
+.addPet:focus {
+  background-color: #f9b020;
+}
+
+.addPet:active {
+  background-color: #e9a10b;
+}
+
+.iconAddPet {
+  width: 18px;
+  height: 18px;
+  stroke: white;
+  fill: #fff;
+  flex-shrink: 0;
+}

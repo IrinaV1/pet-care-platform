@@ -18,6 +18,36 @@
 .editUserBtn:active {
   color: #f9b020;
 }
+
+.edit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 30px;
+  padding: 10px;
+  width: 38px;
+  height: 38px;
+  background-color: #fff4df;
+  color: #f6b83d;
+  text-decoration: none;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+.iconEdit {
+  stroke: #f6b83d;
+  fill: none;
+}
+.edit:hover,
+.edit:focus {
+  background-color: #ffebc2;
+  color: #f9b020;
+}
+
+.edit:active {
+  background-color: #ffe3a3;
+}
 @media (min-width: 768px) {
   .editUserBtn {
     font-size: 14px;
