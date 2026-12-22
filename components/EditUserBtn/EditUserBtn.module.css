@@ -1,0 +1,26 @@
+.editUserBtn {
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  color: #262626;
+  background-color: transparent;
+  transition: color 250ms ease;
+}
+
+.editUserBtn:hover,
+.editUserBtn:focus {
+  color: #f6b83d;
+}
+
+.editUserBtn:active {
+  color: #f9b020;
+}
+@media (min-width: 768px) {
+  .editUserBtn {
+    font-size: 14px;
+    line-height: 1.29;
+  }
+}

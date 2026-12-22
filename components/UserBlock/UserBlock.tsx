@@ -16,17 +16,22 @@ export default function UserBlock({ user }: UserBlockProps) {
   return (
     <div className={css.containerUserBlock}>
       <div className={css.avatarWrapper}>
-        {user.avatar && user.avatar.trim() !== "" ? (
-          <Image
-            src={user.avatar}
-            alt="User avatar"
-            width={94}
-            height={94}
-            className={css.avatar}
-          />
-        ) : (
-          <EditUserBtn />
-        )}
+        <div className={css.avatarContainer}>
+          {user.avatar && user.avatar.trim() !== "" ? (
+            <Image
+              src={user.avatar}
+              alt="User avatar"
+              width={94}
+              height={94}
+              className={css.avatar}
+            />
+          ) : (
+            <svg width="40" height="40">
+              <use href="/icons.svg#icon-user" />
+            </svg>
+          )}
+        </div>
+        {!user.avatar?.trim() && <EditUserBtn />}
       </div>
 
       <h1 className={css.title}>My information</h1>
