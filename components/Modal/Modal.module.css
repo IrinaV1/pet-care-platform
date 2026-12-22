@@ -33,6 +33,10 @@
   width: calc(100vw - 40px);
   max-width: 335px;
 }
+.edit {
+  width: calc(100vw - 40px);
+  padding: 40px 20px;
+}
 /* Modal.module.css */
 .modal::-webkit-scrollbar {
   display: none;
@@ -72,6 +76,10 @@
   }
   .attention {
     width: 466px;
+  }
+  .edit {
+    width: 480px;
+    padding: 50px;
   }
 }
 

@@ -31,7 +31,7 @@ export default function UserBlock({ user }: UserBlockProps) {
             </svg>
           )}
         </div>
-        {!user.avatar?.trim() && <EditUserBtn />}
+        {!user.avatar?.trim() && <EditUserBtn user={user} />}
       </div>
 
       <h1 className={css.title}>My information</h1>

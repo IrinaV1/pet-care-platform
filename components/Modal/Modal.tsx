@@ -7,7 +7,7 @@ import css from "./Modal.module.css";
 interface ModalProps {
   onClose: () => void;
   children: ReactNode;
-  size?: "notice" | "default" | "attention";
+  size?: "notice" | "default" | "attention" | "edit";
 }
 
 export default function Modal({

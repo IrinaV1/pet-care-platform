@@ -3,8 +3,15 @@ import { useState } from "react";
 import css from "./EditUserBtn.module.css";
 import Modal from "../Modal/Modal";
 import ModalEditUser from "../ModalEditUser/ModalEditUser";
-
-export default function EditUserBtn() {
+type EditUserBtnProps = {
+  user: {
+    name: string;
+    email: string;
+    avatar: string | null;
+    phone: string;
+  };
+};
+export default function EditUserBtn({ user }: EditUserBtnProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   return (
     <>
@@ -16,8 +23,8 @@ export default function EditUserBtn() {
         Upload photo
       </button>
       {isModalOpen && (
-        <Modal onClose={() => setIsModalOpen(false)}>
-          <ModalEditUser />
+        <Modal onClose={() => setIsModalOpen(false)} size="edit">
+          <ModalEditUser user={user} />
         </Modal>
       )}
     </>

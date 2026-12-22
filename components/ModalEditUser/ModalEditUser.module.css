@@ -3,4 +3,178 @@
   font-size: 20px;
   line-height: 1;
   color: #2b2b2a;
+  margin-bottom: 20px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.noticeContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+
+.avatarField {
+  display: flex;
+
+  width: 100%;
+}
+.avatarInputWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.iconUpload {
+  stroke: #f6b83d;
+  fill: none;
+}
+.fieldGroup {
+  width: 100%;
+}
+.input {
+  width: 100%;
+  border: 1px solid #f6b83d;
+  border-radius: 30px;
+
+  padding: 12px;
+  height: 42px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: -0.03em;
+  color: #262626;
+  outline: none;
+}
+.inputAvatar {
+  color: #262626;
+  width: 100%;
+  max-width: 161px;
+  font-size: 12px;
+  line-height: 1.33;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  border: 1px solid #f6b83d;
+  border-radius: 30px;
+
+  padding: 12px;
+  height: 42px;
+  font-weight: 500;
+
+  letter-spacing: -0.03em;
+  outline: none;
+}
+.inputAvatar::placeholder {
+  color: #262626;
+}
+.uploadBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+
+  border-radius: 30px;
+  padding: 12px;
+  width: 126px;
+  height: 42px;
+  background-color: #fff4df;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33;
+  letter-spacing: -0.02em;
+  color: #262626;
+}
+.fileInput {
+  display: none;
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  white-space: nowrap;
+  clip-path: inset(100%);
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
+.submitBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f6b83d;
+  border-radius: 30px;
+  padding-block: 12px;
+
+  width: 100%;
+  height: 42px;
+
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.29;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-top: 11px;
+}
+@media (min-width: 768px) {
+  .title {
+    font-size: 18px;
+    line-height: 1.33;
+  }
+  .form {
+    gap: 14px;
+  }
+  .avatarField {
+    margin-bottom: 6px;
+  }
+  .avatarInputWrapper {
+    margin-bottom: 6px;
+  }
+  .input {
+    padding: 16px;
+    height: 52px;
+
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .inputAvatar {
+    max-width: 226px;
+    font-size: 14px;
+    line-height: 1.28;
+    height: 42px;
+    padding: 12px;
+  }
+
+  .uploadBtn {
+    padding: 12px 16px;
+    width: 146px;
+
+    font-size: 14px;
+    line-height: 1.29;
+  }
+  .submitBtn {
+    margin-top: 26px;
+    height: 52px;
+    padding: 16px;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+}
+
+@media (min-width: 1280px) {
 }
