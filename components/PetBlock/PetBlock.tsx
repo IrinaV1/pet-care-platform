@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import css from "./PetBlock.module.css";
 
@@ -42,6 +44,7 @@ export default function PetBlock({
         }`}
       >
         <Image
+          unoptimized
           alt={alt}
           aria-hidden={!alt}
           src={image}

@@ -1,0 +1,13 @@
+.addPetFormCard {
+  width: 100%;
+  height: 489px;
+  background-color: #fff;
+  border-radius: 30px;
+  padding: 28px 20px 20px 20px;
+}
+@media (min-width: 1280px) {
+  .addPetFormCard {
+    width: 592px;
+    height: 654px;
+  }
+}
