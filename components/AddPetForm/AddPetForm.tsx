@@ -7,6 +7,7 @@ import Select from "react-select";
 
 import css from "./AddPetForm.module.css";
 import { addPetFormSchema, type AddPetFormValues } from "./AddPetForm.schema";
+import Button from "../Button/Button";
 export default function AddPetForm() {
   const router = useRouter();
 
@@ -21,6 +22,7 @@ export default function AddPetForm() {
     register,
     control,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm<AddPetFormValues>({
     resolver: yupResolver(addPetFormSchema),
@@ -42,7 +44,7 @@ export default function AddPetForm() {
   const handleBack = () => {
     router.push("/profile");
   };
-
+  const birthday = watch("birthday");
   return (
     <div className={css.addPetFormCard}>
       <div className={css.wrapperTitle}>
@@ -81,78 +83,141 @@ export default function AddPetForm() {
           </svg>
         </li>
       </ul>
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <div>
-          <label htmlFor="title">Title</label>
-          <input id="title" type="text" {...register("title")} />
+      <div className={css.wrapperPetPhoto}>
+        <svg className={css.petIcon} aria-hidden="true" width={34} hanging={34}>
+          <use href="/icons.svg#icon-footprint" />
+        </svg>
+      </div>
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className={css.form}>
+        <div className={css.avatarField}>
+          <label htmlFor="avatar" className={css.visuallyHidden}>
+            Avatar
+          </label>
+
+          <div className={css.avatarInputWrapper}>
+            <input
+              className={css.inputAvatar}
+              id="avatar"
+              type="text"
+              placeholder="Enter URL"
+              {...register("imgUrl")}
+            />
+
+            <label htmlFor="avatarUpload" className={css.uploadBtn}>
+              Upload photo
+              <svg className={css.iconUpload} width="18" height="18">
+                <use href="/icons.svg#icon-upload-cloud" />
+              </svg>
+            </label>
+
+            <input
+              id="avatarUpload"
+              type="file"
+              accept="image/*"
+              className={css.fileInput}
+            />
+          </div>
+
+          {/* {errors.avatar && (
+            <p className={css.error}>{errors.avatar.message}</p>
+          )} */}
+        </div>
+
+        <div className={css.fieldGroup}>
+          <label className={css.visuallyHidden} htmlFor="title">
+            Title
+          </label>
+          <input
+            className={css.input}
+            id="title"
+            type="text"
+            placeholder="Title"
+            {...register("title")}
+          />
           {errors.title && <p>{errors.title.message}</p>}
         </div>
 
-        <div>
-          <label htmlFor="name">Pet name</label>
-          <input id="name" type="text" {...register("name")} />
+        <div className={css.fieldGroup}>
+          <label className={css.visuallyHidden} htmlFor="name">
+            Pet name
+          </label>
+          <input
+            className={css.input}
+            id="name"
+            type="text"
+            placeholder="Pet's Name"
+            {...register("name")}
+          />
           {errors.name && <p>{errors.name.message}</p>}
         </div>
 
-        <div>
-          <label htmlFor="imgUrl">Photo URL</label>
-          <input id="imgUrl" type="url" {...register("imgUrl")} />
-          {errors.imgUrl && <p>{errors.imgUrl.message}</p>}
-        </div>
-
-        <div>
-          <label htmlFor="birthday">Birthday</label>
-          <input id="birthday" type="date" {...register("birthday")} />
-          {errors.birthday && <p>{errors.birthday.message}</p>}
-        </div>
-
-        <div>
-          <label htmlFor="species">Species</label>
-
-          <Controller
-            name="species"
-            control={control}
-            render={({ field }) => (
-              <Select
-                inputId="species"
-                options={speciesOptions}
-                placeholder="Select species"
-                value={
-                  speciesOptions.find(
-                    (option) => option.value === field.value,
-                  ) ?? null
-                }
-                onChange={(option) => field.onChange(option?.value ?? "")}
-                onBlur={field.onBlur}
-                ref={field.ref}
+        <div className={css.rowFields}>
+          <div className={css.fieldGroup}>
+            <label className={css.visuallyHidden} htmlFor="birthday">
+              Birthday
+            </label>
+            <div className={css.dateInputWrapper}>
+              <input
+                className={`${css.input} ${css.dateInput}`}
+                id="birthday"
+                type="date"
+                {...register("birthday")}
               />
-            )}
-          />
+              {!birthday && (
+                <span className={css.datePlaceholder}>00.00.0000</span>
+              )}
+              <svg
+                className={css.calendarIcon}
+                width="18"
+                height="18"
+                aria-hidden="true"
+              >
+                <use href="/icons.svg#icon-calendar" />
+              </svg>
+            </div>
+            {errors.birthday && <p>{errors.birthday.message}</p>}
+          </div>
+          <div className={css.fieldGroup}>
+            <label className={css.visuallyHidden} htmlFor="species">
+              Species
+            </label>
 
-          {errors.species && <p>{errors.species.message}</p>}
+            <Controller
+              name="species"
+              control={control}
+              render={({ field }) => (
+                <Select
+                  instanceId="species-select"
+                  inputId="species"
+                  className={css.select}
+                  classNamePrefix="filter"
+                  placeholder="Type of pet"
+                  options={speciesOptions}
+                  value={
+                    speciesOptions.find(
+                      (option) => option.value === field.value,
+                    ) ?? null
+                  }
+                  onChange={(option) => field.onChange(option?.value ?? "")}
+                  onBlur={field.onBlur}
+                  isSearchable={false}
+                />
+              )}
+            />
+
+            {errors.species && <p>{errors.species.message}</p>}
+          </div>
         </div>
 
-        <fieldset>
-          <legend>Sex</legend>
+        <div className={css.wrapperBtn}>
+          <Button className={css.backBtn} type="button" onClick={handleBack}>
+            Back
+          </Button>
 
-          <label>
-            <input type="radio" value="male" {...register("sex")} />
-            Male
-          </label>
-
-          <label>
-            <input type="radio" value="female" {...register("sex")} />
-            Female
-          </label>
-
-          {errors.sex && <p>{errors.sex.message}</p>}
-        </fieldset>
-
-        <button type="button" onClick={handleBack}>
-          Back
-        </button>
-
-        <button type="submit">Submit</button>
+          <Button className={css.submitBtn} type="submit">
+            Submit
+          </Button>
+        </div>
       </form>
     </div>
   );
