@@ -5,6 +5,67 @@
   border-radius: 30px;
   padding: 28px 20px 20px 20px;
 }
+
+.wrapperTitle {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.title {
+  font-weight: 700;
+  font-size: clamp(24px, 7vw, 28px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #262626;
+}
+.text {
+  font-weight: 700;
+  font-size: clamp(12px, 3.5vw, 14px);
+  line-height: 1.28571;
+  color: rgba(43, 43, 42, 0.4);
+}
+
+.listIcons {
+  display: flex;
+  gap: 8px;
+  width: 112px;
+  height: 32px;
+  margin-bottom: 8px;
+}
+.item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 30px;
+}
+.itemFemale {
+  background-color: rgba(244, 63, 94, 0.1);
+}
+.itemMale {
+  background-color: rgba(84, 173, 255, 0.1);
+}
+.itemOther {
+  background-color: #fff4df;
+}
+.statusIcon {
+  width: 20px;
+  height: 20px;
+}
+.iconFemale {
+  stroke: #f43f5e;
+  fill: none;
+}
+.iconMale {
+  stroke: #54adff;
+  fill: none;
+}
+.iconOther {
+  fill: #f6b83d;
+}
 @media (min-width: 1280px) {
   .addPetFormCard {
     width: 592px;
