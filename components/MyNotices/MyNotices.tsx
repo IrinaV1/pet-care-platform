@@ -8,8 +8,8 @@ type NoticesTab = "favorites" | "viewed";
 
 export default function MyNotices() {
   const [activeTab, setActiveTab] = useState<NoticesTab>("favorites");
-  const favoriteNotices = [];
-  const viewedNotices = [];
+  const favoriteNotices = [1];
+  const viewedNotices = [1];
   return (
     <section className={`${css.myNotices} myNoticesSection`}>
       <div className={css.tabs}>

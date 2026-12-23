@@ -1,0 +1,42 @@
+.addPet {
+  min-height: calc(100vh - 80px);
+  background-color: #f9f9f9;
+}
+
+.frame {
+  width: 100%;
+}
+
+.imagePanel {
+  position: relative;
+  width: 100%;
+  height: 213px;
+  overflow: hidden;
+  border-radius: 30px;
+  background-color: #f6b83d;
+}
+@media (min-width: 768px) {
+  .addPet {
+    min-height: calc(100vh - 114px);
+    background-color: #f9f9f9;
+  }
+
+  .frame {
+    width: 100%;
+  }
+
+  .imagePanel {
+    height: 248px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .frame {
+    display: flex;
+    gap: 32px;
+  }
+  .imagePanel {
+    height: 654px;
+    width: 592px;
+  }
+}
