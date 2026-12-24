@@ -4,6 +4,7 @@
   background-color: #fff;
   border-radius: 30px;
   padding: 28px 20px 20px 20px;
+  overflow: visible;
 }
 
 .wrapperTitle {
@@ -23,7 +24,7 @@
 .text {
   font-weight: 700;
   font-size: clamp(12px, 3.5vw, 14px);
-  line-height: 1.28571;
+  line-height: 1.29;
   color: rgba(43, 43, 42, 0.4);
 }
 
@@ -41,6 +42,8 @@
   width: 32px;
   height: 32px;
   border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 250ms ease;
 }
 .itemFemale {
   background-color: rgba(244, 63, 94, 0.1);
@@ -54,10 +57,44 @@
 .statusIcon {
   width: 20px;
   height: 20px;
+  transition:
+    stroke 250ms ease,
+    fill 250ms ease;
 }
 .iconFemale {
   stroke: #f43f5e;
   fill: none;
+}
+.itemFemale:focus,
+.itemFemale:hover,
+.itemFemale:active {
+  background-color: #f43f5e;
+}
+.itemMale:hover,
+.itemMale:focus,
+.itemMale:active {
+  background-color: #54adff;
+}
+.itemOther:hover,
+.itemOther:focus,
+.itemOther:active {
+  background-color: #f6b83d;
+}
+.iconFemale:hover,
+.iconFemale:focus,
+.iconFemale:active,
+.iconMale:hover,
+.iconMale:focus,
+.iconMale:active,
+.iconOther:hover,
+.iconOther:focus,
+.iconOther:active {
+  stroke: #fff;
+}
+.iconOther:hover,
+.iconOther:focus,
+.iconOther:active {
+  fill: #fff;
 }
 .iconMale {
   stroke: #54adff;
@@ -80,6 +117,12 @@
   background-color: #fff4df;
   border-radius: 50%;
   margin: 0 auto 16px;
+  overflow: hidden;
+}
+.petPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .petIcon {
   fill: #f6b83d;
@@ -194,12 +237,41 @@
   width: 100%;
 }
 
-.dateInput:valid + .datePlaceholder {
-  display: none;
-}
 .dateInput {
+  position: relative;
+
+  width: 100%;
+  height: 42px;
   padding: 12px;
-  color: #262626;
+  padding-right: 40px;
+  border: 1px solid rgba(38, 38, 38, 0.15);
+  color: transparent;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+/* Скрываем встроенное отображение даты */
+.dateInput::-webkit-datetime-edit,
+.dateInput::-webkit-datetime-edit-fields-wrapper,
+.dateInput::-webkit-datetime-edit-text,
+.dateInput::-webkit-datetime-edit-month-field,
+.dateInput::-webkit-datetime-edit-day-field,
+.dateInput::-webkit-datetime-edit-year-field {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Скрываем встроенную иконку календаря */
+.dateInput::-webkit-calendar-picker-indicator {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 42px;
+  height: 100%;
+  opacity: 0;
   cursor: pointer;
 }
 .dateInput:focus,
@@ -219,55 +291,52 @@
   letter-spacing: -0.03em;
   pointer-events: none;
 }
-.dateInput::-webkit-calendar-picker-indicator {
-  opacity: 0;
+
+.dateText {
   position: absolute;
-  right: 0;
-  width: 40px;
-  height: 100%;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: #262626;
+  z-index: 2;
+}
+.dateTextPlaceholder {
+  color: rgba(38, 38, 38, 0.5);
+}
+.calendarIcon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  fill: none;
+  stroke: #262626;
+  pointer-events: none;
   cursor: pointer;
 }
 
-.calendarIcon {
-  position: absolute;
-  top: 50%;
-  right: 12px;
-  transform: translateY(-50%);
-  pointer-events: none;
-  fill: none;
-  stroke: #262626;
-}
-.rowFields {
-  display: flex;
-  gap: 8px;
-}
-
-.rowFields .fieldGroup {
-  flex: 1;
-  min-width: 0;
-}
 .rowFields {
   display: flex;
   width: 100%;
   gap: 8px;
 }
 
-.rowFields > .fieldGroup:first-child {
-  flex: 1;
+.rowFields > .fieldGroup {
+  flex: 1 1 0;
   min-width: 0;
 }
 
-.rowFields > .fieldGroup:last-child {
-  flex: 0 0 143px;
-  width: 143px;
-}
-
 .select {
-  width: 143px;
+  width: 100%;
 }
 
 .select :global(.filter__control) {
-  width: 143px;
+  width: 100%;
   min-height: 42px;
   height: 42px;
   border: 1px solid rgba(38, 38, 38, 0.15);
@@ -341,9 +410,24 @@
 .select :global(.filter__menu-list) {
   height: 76px;
   max-height: 76px;
-  padding: 4px 8px;
+  padding: 6px 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(38, 38, 38, 0.08) transparent;
+  scroll-behavior: smooth;
+}
+.select :global(.filter__menu-list::-webkit-scrollbar) {
+  width: 6px;
 }
 
+.select :global(.filter__menu-list::-webkit-scrollbar-thumb) {
+  background-color: #f6b83d;
+
+  border-radius: 10px;
+}
+.select :global(.filter__menu-list::-webkit-scrollbar-track) {
+  background: transparent;
+}
 .select :global(.filter__option) {
   padding: 6px 8px;
   border-radius: 8px;
@@ -357,7 +441,7 @@
 }
 
 .select :global(.filter__option--is-focused) {
-  background-color: #fff4df;
+  background-color: #fff;
 }
 
 .select :global(.filter__option--is-selected) {
@@ -387,6 +471,139 @@
   line-height: 1.29;
   letter-spacing: -0.03em;
   color: #262626 !important;
+}
+
+@media (min-width: 768px) {
+  .addPetFormCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    height: 614px;
+
+    border-radius: 60px;
+    padding: 40px 136px;
+  }
+
+  .wrapperTitle {
+    margin-bottom: 58px;
+  }
+  .title {
+    font-size: 32px;
+  }
+  .text {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .listIcons {
+    position: absolute;
+    top: 112px;
+    left: 136px;
+    width: 136px;
+    height: 40px;
+    margin-bottom: 8px;
+  }
+  .item {
+    width: 40px;
+    height: 40px;
+  }
+
+  .wrapperPetPhoto {
+    width: 86px;
+    height: 86px;
+    background-color: #fff4df;
+    border-radius: 50%;
+    margin-bottom: 12px;
+  }
+
+  .petIcon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form {
+    gap: 18px;
+    width: 432px;
+  }
+
+  .inputAvatar {
+    max-width: 278px;
+
+    padding: 12px;
+    height: 42px;
+  }
+  .inputAvatar:focus,
+  .inputAvatar:active {
+    border: 1px solid #f6b83d;
+    outline: none;
+  }
+
+  .uploadBtn {
+    gap: 8px;
+
+    padding: 12px 16px;
+    width: 146px;
+    height: 42px;
+
+    font-size: 14px;
+    line-height: 1.29;
+  }
+
+  .input {
+    font-size: 16px;
+    line-height: 1.25;
+
+    padding: 16px;
+    height: 52px;
+  }
+  .input::placeholder {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .dateInput {
+    padding: 16px;
+    padding-right: 40px;
+  }
+
+  .select :global(.filter__control) {
+    height: 52px;
+    min-height: 52px;
+  }
+
+  .rowFields > .fieldGroup {
+    flex: 0 0 210px;
+    width: 210px;
+  }
+
+  .select {
+    width: 210px;
+  }
+
+  .select :global(.filter__control) {
+    width: 210px;
+  }
+
+  .select :global(.filter__menu) {
+    width: 210px;
+  }
+
+  .select :global(.filter__placeholder) {
+    font-size: 16px;
+
+    line-height: 1.25;
+  }
+
+  .select :global(.filter__option) {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .select :global(.filter__menu-list) {
+    height: 120px;
+    max-height: 120px;
+    padding: 12px;
+    margin: 0;
+  }
 }
 @media (min-width: 1280px) {
   .addPetFormCard {

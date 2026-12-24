@@ -8,6 +8,7 @@ import Select from "react-select";
 import css from "./AddPetForm.module.css";
 import { addPetFormSchema, type AddPetFormValues } from "./AddPetForm.schema";
 import Button from "../Button/Button";
+import Image from "next/image";
 export default function AddPetForm() {
   const router = useRouter();
 
@@ -40,7 +41,7 @@ export default function AddPetForm() {
     console.log(data);
     // Здесь позже подключим отправку данных на backend.
   };
-
+  const hasPhoto = true;
   const handleBack = () => {
     router.push("/profile");
   };
@@ -84,9 +85,25 @@ export default function AddPetForm() {
         </li>
       </ul>
       <div className={css.wrapperPetPhoto}>
-        <svg className={css.petIcon} aria-hidden="true" width={34} hanging={34}>
-          <use href="/icons.svg#icon-footprint" />
-        </svg>
+        {hasPhoto ? (
+          <Image
+            src="/images/notices.jpg"
+            alt="Pet photo preview"
+            width={86}
+            height={86}
+            unoptimized
+            className={css.petPhoto}
+          />
+        ) : (
+          <svg
+            className={css.petIcon}
+            aria-hidden="true"
+            width={34}
+            height={34}
+          >
+            <use href="/icons.svg#icon-footprint" />
+          </svg>
+        )}
       </div>
       <form onSubmit={handleSubmit(onSubmit)} noValidate className={css.form}>
         <div className={css.avatarField}>
@@ -163,9 +180,15 @@ export default function AddPetForm() {
                 type="date"
                 {...register("birthday")}
               />
-              {!birthday && (
-                <span className={css.datePlaceholder}>00.00.0000</span>
-              )}
+
+              <span
+                className={`${css.dateText} ${
+                  !birthday ? css.dateTextPlaceholder : ""
+                }`}
+              >
+                {birthday || "00.00.0000"}
+              </span>
+
               <svg
                 className={css.calendarIcon}
                 width="18"
@@ -177,6 +200,7 @@ export default function AddPetForm() {
             </div>
             {errors.birthday && <p>{errors.birthday.message}</p>}
           </div>
+
           <div className={css.fieldGroup}>
             <label className={css.visuallyHidden} htmlFor="species">
               Species
