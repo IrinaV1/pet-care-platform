@@ -4,7 +4,11 @@
 }
 
 .frame {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   width: 100%;
+  margin-bottom: 20px;
 }
 
 .imagePanel {
@@ -23,6 +27,8 @@
 
   .frame {
     width: 100%;
+    gap: 16px;
+    margin-bottom: 32px;
   }
 
   .imagePanel {
@@ -32,7 +38,7 @@
 
 @media (min-width: 1280px) {
   .frame {
-    display: flex;
+    flex-direction: row;
     gap: 32px;
   }
   .imagePanel {
