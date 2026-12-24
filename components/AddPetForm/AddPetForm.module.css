@@ -163,6 +163,12 @@
   text-overflow: ellipsis;
   color: rgba(38, 38, 38, 0.5);
 }
+.inputAvatar:focus,
+.inputAvatar:active {
+  border: 1px solid #f6b83d;
+  outline: none;
+}
+
 .uploadBtn {
   display: flex;
   justify-content: center;
@@ -533,11 +539,6 @@
     padding: 12px;
     height: 42px;
   }
-  .inputAvatar:focus,
-  .inputAvatar:active {
-    border: 1px solid #f6b83d;
-    outline: none;
-  }
 
   .uploadBtn {
     gap: 8px;
@@ -604,10 +605,38 @@
     padding: 12px;
     margin: 0;
   }
+  .wrapperBtn {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+    margin-top: 22px;
+  }
+  .submitBtn {
+    padding: 14px;
+    width: 170px;
+    font-size: 16px !important;
+  }
+  .backBtn {
+    padding: 14px;
+    width: 170px;
+
+    font-size: 16px !important;
+    line-height: 1.25;
+  }
 }
 @media (min-width: 1280px) {
   .addPetFormCard {
     width: 592px;
     height: 654px;
+    padding: 60px 80px;
+  }
+  .wrapperTitle {
+    margin-bottom: 64px;
+  }
+
+  .listIcons {
+    position: absolute;
+    top: 132px;
+    left: 80px;
   }
 }
