@@ -11,6 +11,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.20",
     "axios": "^1.22.0",
+    "cookie": "^2.0.2",
     "modern-normalize": "^3.0.1",
     "next": "16.5.1",
     "react": "19.3.1",

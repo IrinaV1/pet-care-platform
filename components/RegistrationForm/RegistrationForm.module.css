@@ -1,6 +1,8 @@
 .formContent {
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
   gap: 24px;
   max-width: 335px;
   width: 100%;
@@ -181,10 +183,7 @@
 
 @media (min-width: 768px) {
   .formContent {
-    top: 71px;
-    left: 140px;
-    gap: 32px;
-    width: 424px;
+    max-width: 424px;
   }
 
   .copy {
@@ -206,10 +205,12 @@
 
   .formBlock {
     gap: 16px;
+    max-width: 424px;
   }
 
   .form {
     gap: 64px;
+    width: 424px;
   }
 
   .fields {
@@ -256,7 +257,15 @@
 
 @media (min-width: 1280px) {
   .formContent {
-    top: 118px;
-    left: 84px;
+    max-width: 424px;
+  }
+  .formBlock {
+    gap: 16px;
+    max-width: 424px;
+  }
+
+  .form {
+    gap: 64px;
+    width: 424px;
   }
 }

@@ -5,6 +5,10 @@ import Button from "../Button/Button";
 import css from "./RegistrationForm.module.css";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
+
+import { RegisterRequest, registerUser } from "@/lib/api/clientApi";
+import { ApiError } from "@/lib/api/api";
 
 type RegistrationFormData = {
   name: string;
@@ -14,14 +18,33 @@ type RegistrationFormData = {
 
 export default function RegistrationForm() {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [serverError, setServerError] = useState("");
+  const router = useRouter();
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
-  } = useForm<RegistrationFormData>();
-  const onSubmit = (data: RegistrationFormData) => {
-    console.log(data);
+    formState: { errors, isSubmitting, dirtyFields },
+  } = useForm<RegistrationFormData>({
+    mode: "onChange",
+  });
+
+  const onSubmit = async (data: RegisterRequest) => {
+    setServerError("");
+    try {
+      const res = await registerUser(data);
+      if (res) {
+        router.push("/profile");
+      }
+    } catch (err) {
+      const error = err as ApiError;
+      setServerError(
+        error.response?.data?.message ??
+          error.response?.data?.error ??
+          error.message ??
+          "Oops... some error",
+      );
+    }
   };
 
   return (
@@ -41,7 +64,7 @@ export default function RegistrationForm() {
                 <span className={css.visuallyHidden}>Name</span>
                 <input
                   className={css.input}
-                  type="name"
+                  type="text"
                   placeholder="Name"
                   autoComplete="name"
                   {...register("name", { required: "Name is required" })}
@@ -53,7 +76,15 @@ export default function RegistrationForm() {
             </div>
 
             <div className={css.fieldGroup}>
-              <label className={`${css.field} ${css.error}`}>
+              <label
+                className={`${css.field} ${
+                  errors.email
+                    ? css.error
+                    : dirtyFields.email
+                      ? css.success
+                      : ""
+                }`}
+              >
                 <span className={css.visuallyHidden}>Email</span>
                 <input
                   className={css.input}
@@ -62,14 +93,16 @@ export default function RegistrationForm() {
                   autoComplete="email"
                   {...register("email", { required: "Email is required" })}
                 />
-                <svg
-                  className={css.statusIcon}
-                  aria-hidden="true"
-                  width={18}
-                  hanging={18}
-                >
-                  <use href="/icons.svg#icon-cross-small" />
-                </svg>
+                {errors.email && (
+                  <svg
+                    className={css.statusIcon}
+                    aria-hidden="true"
+                    width={18}
+                    height={18}
+                  >
+                    <use href="/icons.svg#icon-cross-small" />
+                  </svg>
+                )}
               </label>
               {errors.email && (
                 <p className={css.errorMessage}>{errors.email.message}</p>
@@ -120,6 +153,7 @@ export default function RegistrationForm() {
             </div>
           </div>
 
+          {serverError && <p className={css.errorMessage}>{serverError}</p>}
           <Button className={css.submitButton} type="submit" variant="primary">
             Registration
           </Button>
