@@ -15,7 +15,21 @@
 .burger {
   width: 32px;
   height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.burger svg {
   stroke: #262626;
+}
+
+.home .burger svg {
+  stroke: white;
 }
 .home .burger {
   stroke: white;

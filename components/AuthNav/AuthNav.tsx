@@ -1,8 +1,8 @@
 "use client";
 import AuthLink from "../AuthLink/AuthLink";
-import css from "./AuthNavigation.module.css";
+import css from "./AuthNav.module.css";
 
-export default function AuthNavigation() {
+export default function AuthNav() {
   return (
     <div className={css.authNavigation}>
       <AuthLink variant="dark" href="/login">

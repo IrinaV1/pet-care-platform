@@ -1,6 +1,6 @@
 import AuthLink from "../AuthLink/AuthLink";
-import css from "./Navigation.module.css";
-export default function Navigation() {
+import css from "./Nav.module.css";
+export default function Nav() {
   return (
     <nav className={css.nav}>
       <AuthLink href="/news" variant="outline">

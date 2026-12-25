@@ -1,7 +1,7 @@
 "use client";
 import Button from "../Button/Button";
 // import { User } from "@/types/user";
-import css from "./UserNavigation.module.css";
+import css from "./UserNav.module.css";
 // import { useAuthStore } from "@/lib/store/authStore";
 // import { useRouter } from "next/navigation";
 // import { logoutUser } from "@/lib/firebase/auth";
@@ -10,7 +10,7 @@ import css from "./UserNavigation.module.css";
 //   userName: User;
 // }
 
-export default function UserNavigation() {
+export default function UserNav() {
   // { userName }: UserNavigationProps
   //   const clearUser = useAuthStore((state) => state.clearUser);
 
