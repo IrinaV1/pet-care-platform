@@ -4,7 +4,7 @@ import "modern-normalize/modern-normalize.css";
 import "./globals.css";
 
 import { ReactNode } from "react";
-import Loader from "@/components/Loader/Loader";
+
 import Header from "@/components/Header/Header";
 
 const manrope = Manrope({
@@ -29,7 +29,7 @@ export default function RootLayout({
     <html lang="en" className={manrope.variable} data-scroll-behavior="smooth">
       <body>
         <Header />
-        {/* <Loader /> */}
+
         {children}
         {modal}
       </body>

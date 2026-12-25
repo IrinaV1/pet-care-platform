@@ -1,13 +1,12 @@
+"use client";
 import Image from "next/image";
 import css from "./Hero.module.css";
 import Logo from "../Logo/Logo";
+import { useState } from "react";
+import Loader from "../Loader/Loader";
 
-type HeroProps = {
-  isLoading: boolean;
-  onLoaded: () => void;
-};
-
-export default function Hero({ isLoading, onLoaded }: HeroProps) {
+export default function Hero() {
+  const [isLoaded, setIsLoaded] = useState(false);
   return (
     <section className={css.hero}>
       <picture className={css.picture}>
@@ -20,11 +19,12 @@ export default function Hero({ isLoading, onLoaded }: HeroProps) {
           fill
           preload
           className={css.image}
-          onLoad={onLoaded}
+          onLoad={() => setIsLoaded(true)}
         />
       </picture>
       <div className={css.overlay} />
-      {!isLoading && (
+      {!isLoaded && <Loader variant="home" progress={85} />}
+      {isLoaded && (
         <div className={css.content}>
           <div className="container">
             <div className={css.wrapperLogo}>

@@ -16,8 +16,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 398px;
-  height: 398px;
+  width: 272px;
+  height: 272px;
 }
 
 .circle {
@@ -26,18 +26,33 @@
   height: 100%;
   fill: none;
   animation: rotate 2s linear infinite;
+  /* stroke: #fff; */
 }
 
 .progress {
   position: relative;
   font-weight: 700;
-  font-size: 80px;
+  font-size: 50px;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: #fff;
+  /* color: #fff; */
 }
 .ellipse {
   fill: none;
+}
+
+.home .circle {
+  stroke: #fff;
+}
+.home .progress {
+  color: #fff !important;
+}
+.default .progress {
+  color: #f6b83d !important;
+}
+
+.default .circle {
+  stroke: #f6b83d;
 }
 
 @keyframes rotate {
@@ -48,4 +63,13 @@
   to {
     transform: rotate(360deg);
   }
+}
+@media (min-width: 768px) {
+  .wrapper {
+    width: 396px;
+    height: 396px;
+  }
+}
+
+@media (min-width: 1280px) {
 }
