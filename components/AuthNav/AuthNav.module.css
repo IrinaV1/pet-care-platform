@@ -1,5 +1,27 @@
 .authNavigation {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 8px;
-  max-width: 276px;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .authNavigation {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 276px;
+  }
+}
+
+/* Ноутбук */
+@media (min-width: 1280px) {
+  .authNavigation {
+    display: flex;
+
+    gap: 8px;
+    width: 100%;
+  }
 }

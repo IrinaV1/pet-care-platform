@@ -13,7 +13,7 @@
   right: 0;
   width: 218px;
   height: 100vh;
-  padding: 20px 40px;
+  padding: 40px 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -62,14 +62,15 @@
 }
 .menuActions {
   display: flex;
-  flex-direction: column;
+
   align-items: center;
-  width: 100%;
+  width: 178px;
   margin-top: auto;
 }
 @media (min-width: 768px) {
   .menu {
     width: 374px;
+    padding: 40px 49px;
   }
   .closeButton {
     top: 39px;
@@ -81,6 +82,13 @@
   .closeButton svg {
     width: 36px;
     height: 36px;
+  }
+  .menuActions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 276px;
+    margin-top: auto;
   }
 }
 
