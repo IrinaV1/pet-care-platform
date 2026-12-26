@@ -4,7 +4,7 @@
   justify-content: flex-start;
   align-items: center;
   gap: 24px;
-  max-width: 335px;
+  max-width: 382px;
   width: 100%;
 }
 
@@ -13,6 +13,7 @@
   flex-direction: column;
   gap: 12px;
   color: #262626;
+  width: 100%;
 }
 
 .title {
@@ -34,14 +35,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 295px;
+  max-width: 382px;
   gap: 12px;
+  width: 100%;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 24px;
   width: 100%;
 }
 
@@ -82,15 +84,24 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  fill: #ef2447;
+
+  stroke: #ef2447;
 }
 
 .passwordSuccess {
   position: absolute;
-  right: 48px;
+  right: 38px;
   width: 16px;
   height: 16px;
-  fill: #08aa83;
+  fill: none;
+  stroke: #08aa83;
+}
+.successMessage {
+  margin-left: 12px;
+  color: #08aa83;
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.2;
 }
 .field {
   position: relative;
@@ -100,6 +111,7 @@
   height: 42px;
   border: 1px solid rgba(38, 38, 38, 0.15);
   border-radius: 30px;
+  padding: 0;
 }
 
 .passwordField {
@@ -118,6 +130,7 @@
   line-height: 1.29;
   letter-spacing: -0.03em;
   padding: 12px;
+  height: 100%;
 }
 
 .input::placeholder {
@@ -209,7 +222,7 @@
   }
 
   .form {
-    gap: 64px;
+    gap: 32px;
     width: 424px;
   }
 
@@ -219,7 +232,6 @@
 
   .field {
     height: 52px;
-    padding: 0 16px;
   }
 
   .passwordField {
@@ -230,8 +242,19 @@
     font-size: 16px;
     line-height: 20px;
     letter-spacing: -0.03em;
+    padding: 16px;
   }
-
+  .statusIcon {
+    top: 15px;
+    right: 16px;
+    width: 22px;
+    height: 22px;
+  }
+  .passwordSuccess {
+    right: 50px;
+    width: 22px;
+    height: 22px;
+  }
   .eyeButton {
     right: 16px;
     width: 22px;
@@ -265,7 +288,6 @@
   }
 
   .form {
-    gap: 64px;
     width: 424px;
   }
 }

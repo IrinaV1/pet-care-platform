@@ -1,6 +1,7 @@
 .login {
   min-height: calc(100vh - 80px);
   background-color: #f9f9f9;
+  margin-bottom: 20px;
 }
 
 .frame {
@@ -39,7 +40,7 @@
   max-width: 335px;
   min-height: 422px;
   background-color: #fff;
-  padding: 20px;
+  padding: 27px 20px;
 }
 
 @media (min-width: 768px) {
@@ -69,7 +70,7 @@
   }
   .formPanel {
     min-height: 560px;
-    padding: 30px;
+    padding: 27px;
   }
 }
 

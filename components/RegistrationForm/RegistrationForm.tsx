@@ -3,46 +3,58 @@
 import Link from "next/link";
 import Button from "../Button/Button";
 import css from "./RegistrationForm.module.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
-import { RegisterRequest, registerUser } from "@/lib/api/clientApi";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { registrationSchema } from "./RegistrationForm.schema";
+import { registerUser } from "@/lib/api/clientApi";
 import { ApiError } from "@/lib/api/api";
+import { InferType } from "yup";
+import toast from "react-hot-toast";
 
-type RegistrationFormData = {
-  name: string;
-  email: string;
-  password: string;
-};
-
+type RegistrationFormData = InferType<typeof registrationSchema>;
 export default function RegistrationForm() {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-  const [serverError, setServerError] = useState("");
+
   const router = useRouter();
 
   const {
     register,
     handleSubmit,
+    watch,
+    trigger,
     formState: { errors, isSubmitting, dirtyFields },
   } = useForm<RegistrationFormData>({
+    resolver: yupResolver(registrationSchema),
     mode: "onChange",
   });
+  const password = watch("password");
 
-  const onSubmit = async (data: RegisterRequest) => {
-    setServerError("");
+  useEffect(() => {
+    if (dirtyFields.confirmPassword) {
+      trigger("confirmPassword");
+    }
+  }, [password, dirtyFields.confirmPassword, trigger]);
+  const onSubmit = async (data: RegistrationFormData) => {
     try {
-      const res = await registerUser(data);
+      const { confirmPassword, ...registerData } = data;
+      const res = await registerUser(registerData);
       if (res) {
         router.push("/profile");
       }
-    } catch (err) {
-      const error = err as ApiError;
-      setServerError(
-        error.response?.data?.message ??
-          error.response?.data?.error ??
-          error.message ??
-          "Oops... some error",
+    } catch (error) {
+      const apiError = error as ApiError;
+
+      if (apiError.response?.status === 409) {
+        toast.error("This email is already registered. Please log in.");
+        return;
+      }
+
+      toast.error(
+        apiError.response?.data?.message ??
+          "Registration failed. Please try again.",
       );
     }
   };
@@ -60,7 +72,7 @@ export default function RegistrationForm() {
         <form className={css.form} onSubmit={handleSubmit(onSubmit)}>
           <div className={css.fields}>
             <div className={css.fieldGroup}>
-              <label className={`${css.field} ${css.error}`}>
+              <label className={`${css.field} ${errors.name ? css.error : ""}`}>
                 <span className={css.visuallyHidden}>Name</span>
                 <input
                   className={css.input}
@@ -78,12 +90,8 @@ export default function RegistrationForm() {
             <div className={css.fieldGroup}>
               <label
                 className={`${css.field} ${
-                  errors.email
-                    ? css.error
-                    : dirtyFields.email
-                      ? css.success
-                      : ""
-                }`}
+                  errors.email && dirtyFields.email ? css.error : ""
+                } ${dirtyFields.email && !errors.email ? css.success : ""}`}
               >
                 <span className={css.visuallyHidden}>Email</span>
                 <input
@@ -91,7 +99,7 @@ export default function RegistrationForm() {
                   type="email"
                   placeholder="Email"
                   autoComplete="email"
-                  {...register("email", { required: "Email is required" })}
+                  {...register("email")}
                 />
                 {errors.email && (
                   <svg
@@ -108,9 +116,12 @@ export default function RegistrationForm() {
                 <p className={css.errorMessage}>{errors.email.message}</p>
               )}
             </div>
+
             <div className={css.fieldGroup}>
               <label
-                className={`${css.field} ${css.passwordField} ${css.success}`}
+                className={`${css.field} ${css.passwordField} ${
+                  dirtyFields.password && !errors.password ? css.success : ""
+                } ${errors.password ? css.error : ""}`}
               >
                 <span className={css.visuallyHidden}>Password</span>
                 <input
@@ -118,13 +129,13 @@ export default function RegistrationForm() {
                   type={isPasswordVisible ? "text" : "password"}
                   placeholder="Password"
                   autoComplete="new-password"
-                  {...register("password", {
-                    required: "Password is required",
-                  })}
+                  {...register("password")}
                 />
-                <svg className={css.passwordSuccess} aria-hidden="true">
-                  <use href="/icons.svg#icon-check" />
-                </svg>
+                {dirtyFields.password && !errors.password && (
+                  <svg className={css.passwordSuccess} aria-hidden="true">
+                    <use href="/icons.svg#icon-check" />
+                  </svg>
+                )}
                 <button
                   className={css.eyeButton}
                   type="button"
@@ -147,13 +158,64 @@ export default function RegistrationForm() {
                   </svg>
                 </button>
               </label>
+              {dirtyFields.password && !errors.password && (
+                <p className={css.successMessage}>Password is secure</p>
+              )}
               {errors.password && (
                 <p className={css.errorMessage}>{errors.password.message}</p>
               )}
             </div>
+            <div className={css.fieldGroup}>
+              <label
+                className={`${css.field} ${css.passwordField} ${
+                  dirtyFields.confirmPassword && !errors.confirmPassword
+                    ? css.success
+                    : ""
+                } ${errors.confirmPassword ? css.error : ""}`}
+              >
+                <span className={css.visuallyHidden}>Confirm password</span>
+                <input
+                  className={css.input}
+                  type={isPasswordVisible ? "text" : "password"}
+                  placeholder="Confirm password"
+                  autoComplete="new-password"
+                  {...register("confirmPassword")}
+                />
+                {dirtyFields.confirmPassword && !errors.confirmPassword && (
+                  <svg className={css.passwordSuccess} aria-hidden="true">
+                    <use href="/icons.svg#icon-check" />
+                  </svg>
+                )}
+                <button
+                  className={css.eyeButton}
+                  type="button"
+                  aria-label={
+                    isPasswordVisible ? "Hide password" : "Show password"
+                  }
+                  aria-pressed={isPasswordVisible}
+                  onClick={() =>
+                    setIsPasswordVisible((isVisible) => !isVisible)
+                  }
+                >
+                  <svg aria-hidden="true">
+                    <use
+                      href={
+                        isPasswordVisible
+                          ? "/icons.svg#icon-eye"
+                          : "/icons.svg#icon-eye-off"
+                      }
+                    />
+                  </svg>
+                </button>
+              </label>
+              {errors.confirmPassword && (
+                <p className={css.errorMessage}>
+                  {errors.confirmPassword.message}
+                </p>
+              )}
+            </div>
           </div>
 
-          {serverError && <p className={css.errorMessage}>{serverError}</p>}
           <Button className={css.submitButton} type="submit" variant="primary">
             Registration
           </Button>

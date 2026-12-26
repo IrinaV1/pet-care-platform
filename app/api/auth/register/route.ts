@@ -1,48 +1,38 @@
 import { NextRequest, NextResponse } from "next/server";
 import { api, ApiError } from "../../api";
-import { parseSetCookie } from "cookie";
+
 import { cookies } from "next/headers";
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
   try {
-    // Запит до бекенду
-    const apiRes = await api.post("auth/register", body);
+    const apiRes = await api.post("users/signup", body);
 
-    // Отримуємо інстанс для роботи з cookies
     const cookieStore = await cookies();
-    // Отримуємо значення set-cookie з хедерів
-    const setCookie = apiRes.headers["set-cookie"];
 
-    // Додаємо перевірку існування setCookie
-    if (setCookie) {
-      // Примусово робимо масив
-      const cookieArray = Array.isArray(setCookie) ? setCookie : [setCookie];
+    cookieStore.set("token", apiRes.data.token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24,
+    });
 
-      // Проходимось по масиву та парсимо кожне значення
-      // щоб отримати результат у вигляді обʼєкту
-      for (const cookieStr of cookieArray) {
-        const parsed = parseSetCookie(cookieStr);
+    const user = { ...apiRes.data };
+    delete user.token;
 
-        // Методом cookieStore.set додаємо кукі до нашого запиту
-        if (parsed.value) {
-          // cookieStore.set('імʼя ключа',  'значення токену',  додаткові налаштування)
-          cookieStore.set(parsed.name, parsed.value, parsed);
-        }
-      }
-
-      // Тільки якщо є setCookie повертаємо результат
-      return NextResponse.json(apiRes.data);
-    }
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json(user);
   } catch (error) {
+    const apiError = error as ApiError;
+
     return NextResponse.json(
       {
         error:
-          (error as ApiError).response?.data?.error ??
-          (error as ApiError).message,
+          apiError.response?.data?.message ??
+          apiError.response?.data?.error ??
+          apiError.message,
       },
-      { status: (error as ApiError).status },
+      { status: apiError.response?.status ?? 500 },
     );
   }
 }

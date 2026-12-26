@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "modern-normalize/modern-normalize.css";
 import "./globals.css";
-
+import { Toaster } from "react-hot-toast";
 import { ReactNode } from "react";
 
 import Header from "@/components/Header/Header";
@@ -29,7 +29,7 @@ export default function RootLayout({
     <html lang="en" className={manrope.variable} data-scroll-behavior="smooth">
       <body>
         <Header />
-
+        <Toaster position="top-right" />
         {children}
         {modal}
       </body>
