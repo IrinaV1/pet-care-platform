@@ -48,6 +48,8 @@
   flex-direction: column;
   gap: 8px;
   font-style: normal;
+  width: 100%;
+  min-width: 0;
 }
 
 .link {
@@ -63,6 +65,15 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
+  width: 100%;
+}
+
+.linkText {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .link:hover {
   color: #f6b83d;
@@ -76,6 +87,9 @@
 }
 
 .workHours {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   position: absolute;
   top: 12px;
   right: 12px;

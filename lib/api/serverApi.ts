@@ -3,6 +3,7 @@
 import { User } from "@/types/user";
 import { cookies } from "next/headers";
 import { API } from "./api";
+import { Friend } from "@/types/friend";
 const API_URL = process.env.API_URL;
 
 if (!API_URL) {
@@ -38,5 +39,9 @@ export const getServerMe = async (): Promise<User> => {
       Cookie: cookieStore.toString(),
     },
   });
+  return res.data;
+};
+export const getFriends = async (): Promise<Friend[]> => {
+  const res = await API.get<Friend[]>("/friends");
   return res.data;
 };

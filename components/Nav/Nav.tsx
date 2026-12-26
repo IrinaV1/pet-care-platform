@@ -6,7 +6,7 @@ export default function Nav() {
       <AuthLink href="/news" variant="outline">
         News
       </AuthLink>
-      <AuthLink href="/pet" variant="outline">
+      <AuthLink href="/notices" variant="outline">
         Find pet
       </AuthLink>
       <AuthLink href="/friends" variant="outline">

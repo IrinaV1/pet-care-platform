@@ -1,5 +1,6 @@
 import { User } from "@/types/user";
 import { API, LoginRequest } from "./api";
+import { Friend } from "@/types/friend";
 
 export type RegisterRequest = {
   name: string;
@@ -13,5 +14,9 @@ export const registerUser = async (data: RegisterRequest): Promise<User> => {
 };
 export const getCurrentUser = async (): Promise<User> => {
   const res = await API.get<User>("/users/me");
+  return res.data;
+};
+export const getFriends = async (): Promise<Friend[]> => {
+  const res = await API.get<Friend[]>("/friends");
   return res.data;
 };

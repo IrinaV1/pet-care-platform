@@ -12,7 +12,13 @@ export default function Loader({
     <div className={`${css.loader} ${css[variant]}`}>
       <div className={css.wrapper}>
         <svg className={css.circle} aria-hidden="true">
-          <use href="/icons.svg#icon-ellipse" />
+          <use
+            href={
+              variant === "home"
+                ? "/icons.svg#icon-ellipse"
+                : "/icons.svg#icon-ellipse-yellow"
+            }
+          />
         </svg>
 
         {progress !== undefined && (

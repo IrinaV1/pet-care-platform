@@ -6,6 +6,7 @@ import { Toaster } from "react-hot-toast";
 import { ReactNode } from "react";
 
 import Header from "@/components/Header/Header";
+import QueryProvider from "@/components/QueryProvider/QueryProvider";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -28,10 +29,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={manrope.variable} data-scroll-behavior="smooth">
       <body>
-        <Header />
-        <Toaster position="top-right" />
-        {children}
-        {modal}
+        <QueryProvider>
+          <Header />
+          <Toaster position="top-right" />
+          {children}
+          {modal}
+        </QueryProvider>
       </body>
     </html>
   );
