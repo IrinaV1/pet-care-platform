@@ -9,12 +9,15 @@
   line-height: 1.29;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: #f6b83d;
+  color: #fff;
 
-  background-color: #fff4df;
+  background-color: #f6b83d;
 }
 .aside {
   width: 100%;
+  color: #f6b83d;
+
+  background-color: #fff4df;
 }
 @media screen and (min-width: 768px) {
   .logOutBtn {

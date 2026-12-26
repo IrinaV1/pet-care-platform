@@ -1,5 +1,6 @@
 "use client";
 import Button from "../Button/Button";
+import LogOutBtn from "../LogOutBtn/LogOutBtn";
 // import { User } from "@/types/user";
 import css from "./UserNav.module.css";
 // import { useAuthStore } from "@/lib/store/authStore";
@@ -29,14 +30,15 @@ export default function UserNav() {
   return (
     <div className={css.userNavigation}>
       <div className={css.userContainer}>
-        <Button
+        {/* <Button
           className={css.userBtn}
           type="button"
           //   onClick={handleLogout}
           variant="primary"
         >
           Log out
-        </Button>
+        </Button> */}
+        <LogOutBtn />
         <div className={css.userWrapper}>
           <svg className={css.userIcon} width="24" height="24">
             <use href="/icons.svg#icon-user" />
