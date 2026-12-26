@@ -15,8 +15,11 @@ import { InferType } from "yup";
 import toast from "react-hot-toast";
 
 type RegistrationFormData = InferType<typeof registrationSchema>;
+
 export default function RegistrationForm() {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] =
+    useState(false);
 
   const router = useRouter();
 
@@ -37,9 +40,14 @@ export default function RegistrationForm() {
       trigger("confirmPassword");
     }
   }, [password, dirtyFields.confirmPassword, trigger]);
+
   const onSubmit = async (data: RegistrationFormData) => {
     try {
-      const { confirmPassword, ...registerData } = data;
+      const registerData = {
+        name: data.name,
+        email: data.email,
+        password: data.password,
+      };
       const res = await registerUser(registerData);
       if (res) {
         router.push("/profile");
@@ -69,7 +77,7 @@ export default function RegistrationForm() {
       </div>
 
       <div className={css.formBlock}>
-        <form className={css.form} onSubmit={handleSubmit(onSubmit)}>
+        <form className={css.form} onSubmit={handleSubmit(onSubmit)} noValidate>
           <div className={css.fields}>
             <div className={css.fieldGroup}>
               <label className={`${css.field} ${errors.name ? css.error : ""}`}>
@@ -79,11 +87,15 @@ export default function RegistrationForm() {
                   type="text"
                   placeholder="Name"
                   autoComplete="name"
-                  {...register("name", { required: "Name is required" })}
+                  aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? "name-error" : undefined}
+                  {...register("name")}
                 />
               </label>
               {errors.name && (
-                <p className={css.errorMessage}>{errors.name.message}</p>
+                <p id="name-error" className={css.errorMessage}>
+                  {errors.name.message}
+                </p>
               )}
             </div>
 
@@ -99,6 +111,8 @@ export default function RegistrationForm() {
                   type="email"
                   placeholder="Email"
                   autoComplete="email"
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? "email-error" : undefined}
                   {...register("email")}
                 />
                 {errors.email && (
@@ -113,7 +127,9 @@ export default function RegistrationForm() {
                 )}
               </label>
               {errors.email && (
-                <p className={css.errorMessage}>{errors.email.message}</p>
+                <p id="email-error" className={css.errorMessage}>
+                  {errors.email.message}
+                </p>
               )}
             </div>
 
@@ -129,6 +145,10 @@ export default function RegistrationForm() {
                   type={isPasswordVisible ? "text" : "password"}
                   placeholder="Password"
                   autoComplete="new-password"
+                  aria-invalid={!!errors.password}
+                  aria-describedby={
+                    errors.password ? "password-error" : undefined
+                  }
                   {...register("password")}
                 />
                 {dirtyFields.password && !errors.password && (
@@ -162,9 +182,12 @@ export default function RegistrationForm() {
                 <p className={css.successMessage}>Password is secure</p>
               )}
               {errors.password && (
-                <p className={css.errorMessage}>{errors.password.message}</p>
+                <p id="password-error" className={css.errorMessage}>
+                  {errors.password.message}
+                </p>
               )}
             </div>
+
             <div className={css.fieldGroup}>
               <label
                 className={`${css.field} ${css.passwordField} ${
@@ -176,9 +199,15 @@ export default function RegistrationForm() {
                 <span className={css.visuallyHidden}>Confirm password</span>
                 <input
                   className={css.input}
-                  type={isPasswordVisible ? "text" : "password"}
+                  type={isConfirmPasswordVisible ? "text" : "password"}
                   placeholder="Confirm password"
                   autoComplete="new-password"
+                  aria-invalid={!!errors.confirmPassword}
+                  aria-describedby={
+                    errors.confirmPassword
+                      ? "confirm-password-error"
+                      : undefined
+                  }
                   {...register("confirmPassword")}
                 />
                 {dirtyFields.confirmPassword && !errors.confirmPassword && (
@@ -190,11 +219,11 @@ export default function RegistrationForm() {
                   className={css.eyeButton}
                   type="button"
                   aria-label={
-                    isPasswordVisible ? "Hide password" : "Show password"
+                    isConfirmPasswordVisible ? "Hide password" : "Show password"
                   }
-                  aria-pressed={isPasswordVisible}
+                  aria-pressed={isConfirmPasswordVisible}
                   onClick={() =>
-                    setIsPasswordVisible((isVisible) => !isVisible)
+                    setIsConfirmPasswordVisible((isVisible) => !isVisible)
                   }
                 >
                   <svg aria-hidden="true">
@@ -209,21 +238,26 @@ export default function RegistrationForm() {
                 </button>
               </label>
               {errors.confirmPassword && (
-                <p className={css.errorMessage}>
+                <p id="confirm-password-error" className={css.errorMessage}>
                   {errors.confirmPassword.message}
                 </p>
               )}
             </div>
           </div>
 
-          <Button className={css.submitButton} type="submit" variant="primary">
-            Registration
+          <Button
+            className={css.submitButton}
+            type="submit"
+            variant="primary"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Registering..." : "Registration"}
           </Button>
         </form>
 
         <p className={css.registerPrompt}>
           Already have an account?{" "}
-          <Link className={css.registerLink} href="/register">
+          <Link className={css.registerLink} href="/login">
             Login
           </Link>
         </p>
