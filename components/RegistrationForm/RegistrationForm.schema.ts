@@ -6,6 +6,7 @@ export const registrationSchema = yup.object({
   email: yup
     .string()
     .required("Email is required")
+    .min(3)
     .matches(
       /^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$/,
       "Enter a valid Email",
@@ -19,9 +20,14 @@ export const registrationSchema = yup.object({
   confirmPassword: yup.string().when("password", {
     is: (password: string) => password?.length >= 7,
     then: (schema) =>
-      schema
-        .required("Please confirm your password")
-        .oneOf([yup.ref("password")], "Passwords do not match"),
+      schema.test(
+        "passwords-match",
+        "Passwords do not match",
+        function (value) {
+          if (!value) return true;
+          return value === this.parent.password;
+        },
+      ),
     otherwise: (schema) => schema.optional(),
   }),
 });

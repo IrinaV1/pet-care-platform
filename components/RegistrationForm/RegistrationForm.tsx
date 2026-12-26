@@ -28,10 +28,11 @@ export default function RegistrationForm() {
     handleSubmit,
     watch,
     trigger,
-    formState: { errors, isSubmitting, dirtyFields },
+    formState: { errors, isSubmitting, dirtyFields, isSubmitted },
   } = useForm<RegistrationFormData>({
     resolver: yupResolver(registrationSchema),
-    mode: "onChange",
+    mode: "onSubmit",
+    reValidateMode: "onChange",
   });
   const password = watch("password");
 
@@ -151,11 +152,13 @@ export default function RegistrationForm() {
                   }
                   {...register("password")}
                 />
-                {dirtyFields.password && !errors.password && (
-                  <svg className={css.passwordSuccess} aria-hidden="true">
-                    <use href="/icons.svg#icon-check" />
-                  </svg>
-                )}
+                {dirtyFields.password &&
+                  password?.length >= 7 &&
+                  !errors.password && (
+                    <svg className={css.passwordSuccess} aria-hidden="true">
+                      <use href="/icons.svg#icon-check" />
+                    </svg>
+                  )}
                 <button
                   className={css.eyeButton}
                   type="button"
@@ -178,9 +181,11 @@ export default function RegistrationForm() {
                   </svg>
                 </button>
               </label>
-              {dirtyFields.password && !errors.password && (
-                <p className={css.successMessage}>Password is secure</p>
-              )}
+              {password?.length >= 7 &&
+                dirtyFields.password &&
+                !errors.password && (
+                  <p className={css.successMessage}>Password is secure</p>
+                )}
               {errors.password && (
                 <p id="password-error" className={css.errorMessage}>
                   {errors.password.message}
@@ -191,7 +196,10 @@ export default function RegistrationForm() {
             <div className={css.fieldGroup}>
               <label
                 className={`${css.field} ${css.passwordField} ${
-                  dirtyFields.confirmPassword && !errors.confirmPassword
+                  dirtyFields.confirmPassword &&
+                  password?.length >= 7 &&
+                  watch("confirmPassword") === password &&
+                  !errors.confirmPassword
                     ? css.success
                     : ""
                 } ${errors.confirmPassword ? css.error : ""}`}
@@ -210,11 +218,14 @@ export default function RegistrationForm() {
                   }
                   {...register("confirmPassword")}
                 />
-                {dirtyFields.confirmPassword && !errors.confirmPassword && (
-                  <svg className={css.passwordSuccess} aria-hidden="true">
-                    <use href="/icons.svg#icon-check" />
-                  </svg>
-                )}
+                {dirtyFields.confirmPassword &&
+                  password?.length >= 7 &&
+                  !errors.confirmPassword &&
+                  watch("confirmPassword") === password && (
+                    <svg className={css.passwordSuccess} aria-hidden="true">
+                      <use href="/icons.svg#icon-check" />
+                    </svg>
+                  )}
                 <button
                   className={css.eyeButton}
                   type="button"
@@ -229,7 +240,7 @@ export default function RegistrationForm() {
                   <svg aria-hidden="true">
                     <use
                       href={
-                        isPasswordVisible
+                        isConfirmPasswordVisible
                           ? "/icons.svg#icon-eye"
                           : "/icons.svg#icon-eye-off"
                       }
@@ -237,11 +248,12 @@ export default function RegistrationForm() {
                   </svg>
                 </button>
               </label>
-              {errors.confirmPassword && (
-                <p id="confirm-password-error" className={css.errorMessage}>
-                  {errors.confirmPassword.message}
-                </p>
-              )}
+              {(dirtyFields.confirmPassword || isSubmitted) &&
+                errors.confirmPassword && (
+                  <p id="confirm-password-error" className={css.errorMessage}>
+                    {errors.confirmPassword.message}
+                  </p>
+                )}
             </div>
           </div>
 

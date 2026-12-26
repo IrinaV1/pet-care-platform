@@ -1,5 +1,5 @@
-import { AxiosError } from "axios";
-import { API } from "./api";
+import { User } from "@/types/user";
+import { API, LoginRequest } from "./api";
 
 export type RegisterRequest = {
   name: string;
@@ -7,7 +7,11 @@ export type RegisterRequest = {
   password: string;
 };
 
-export const registerUser = async (payload: RegisterRequest) => {
-  const { data } = await API.post("/auth/register", payload);
-  return data;
+export const registerUser = async (data: RegisterRequest): Promise<User> => {
+  const res = await API.post<User>("/auth/register", data);
+  return res.data;
+};
+export const getCurrentUser = async (): Promise<User> => {
+  const res = await API.get<User>("/users/me");
+  return res.data;
 };

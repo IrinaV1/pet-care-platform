@@ -5,10 +5,12 @@ import AuthNav from "../AuthNav/AuthNav";
 import Logo from "../Logo/Logo";
 
 import css from "./Header.module.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import MobileMenu from "./MobileMenu";
 import Nav from "../Nav/Nav";
 import UserNav from "../UserNav/UserNav";
+import { User } from "@/types/user";
+import { getCurrentUser } from "@/lib/api/clientApi";
 // type HeaderProps = {
 //   variant?: "main" | "default" | "home";
 // };
@@ -16,13 +18,26 @@ import UserNav from "../UserNav/UserNav";
 export default function Header() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const user = await getCurrentUser();
+        setUser(user);
+      } catch {
+        setUser(null);
+      }
+    };
 
+    checkAuth();
+  }, []);
+
+  const isAuthenticated = Boolean(user);
   if (pathname === "/") {
     return null;
   }
   const variant = pathname === "/home" ? "home" : "default";
 
-  const isAuthenticated = false;
   return (
     <header className={`${css.header} ${css[variant]}`}>
       <div className={`${css.containerHeader} container`}>
@@ -30,8 +45,7 @@ export default function Header() {
         <Nav />
         <div className={css.headerActions}>
           <div className={css.desktopAuth}>
-            <AuthNav />
-            {/* <UserNav /> */}
+            {isAuthenticated ? <UserNav /> : <AuthNav />}
           </div>
           <button
             className={css.burger}

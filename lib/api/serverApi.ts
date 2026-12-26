@@ -1,5 +1,8 @@
 // import "server-only";
 
+import { User } from "@/types/user";
+import { cookies } from "next/headers";
+import { API } from "./api";
 const API_URL = process.env.API_URL;
 
 if (!API_URL) {
@@ -28,3 +31,12 @@ export async function apiFetch<T>(
 
   return response.json();
 }
+export const getServerMe = async (): Promise<User> => {
+  const cookieStore = await cookies();
+  const res = await API.get<User>("/users/me", {
+    headers: {
+      Cookie: cookieStore.toString(),
+    },
+  });
+  return res.data;
+};

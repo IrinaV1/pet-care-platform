@@ -5,14 +5,17 @@ import css from "./LogOutBtn.module.css";
 import Modal from "../Modal/Modal";
 import ModalApproveAction from "../ModalApproveAction/ModalApproveAction";
 
-export default function LogOutBtn() {
+type LogOutBtnProps = {
+  variant?: "default" | "aside";
+};
+export default function LogOutBtn({ variant = "default" }: LogOutBtnProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <>
       <button
         type="button"
-        className={css.logOutBtn}
+        className={`${css.logOutBtn} ${css[variant]}`}
         onClick={() => setIsModalOpen(true)}
       >
         Log out

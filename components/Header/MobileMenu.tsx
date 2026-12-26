@@ -1,9 +1,11 @@
 "use client";
 
 import css from "./MobileMenu.module.css";
-import UserNavigation from "../UserNav/UserNav";
-import AuthNavigation from "../AuthNav/AuthNav";
+
 import Nav from "../Nav/Nav";
+import AuthNav from "../AuthNav/AuthNav";
+
+import LogOutBtn from "../LogOutBtn/LogOutBtn";
 
 type MobileMenuProps = {
   isOpen: boolean;
@@ -41,7 +43,7 @@ export default function MobileMenu({
           <Nav />
         </div>
         <div className={css.menuActions}>
-          {isAuthenticated ? <UserNavigation /> : <AuthNavigation />}
+          {isAuthenticated ? <LogOutBtn variant="aside" /> : <AuthNav />}
         </div>
       </aside>
     </div>
