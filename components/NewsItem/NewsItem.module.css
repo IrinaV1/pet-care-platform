@@ -1,11 +1,12 @@
 .card {
   display: flex;
-  justify-content: center;
+  justify-content: start;
   align-items: start;
   flex-direction: column;
   width: 100%;
   max-width: 335px;
   gap: 20px;
+  height: 379px;
 }
 .imageWrapper {
   width: 100%;
@@ -21,17 +22,18 @@
 }
 .wrapperText {
   width: 100%;
+  height: 132px;
 }
 .title {
   font-weight: 700;
   font-size: 16px;
   line-height: 1.25;
   letter-spacing: -0.03em;
-  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   color: #262626;
   margin-bottom: 15px;
+  max-height: 40px;
 }
 
 .text {
@@ -39,14 +41,11 @@
   font-size: 14px;
   line-height: 1.29;
   letter-spacing: -0.02em;
-
-  text-overflow: ellipsis;
   color: #262626;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
+
   overflow: hidden;
+  text-overflow: ellipsis;
+  height: 80px;
 }
 .wrapperMore {
   display: flex;
@@ -74,15 +73,19 @@
   .card {
     max-width: 340px;
     gap: 28px;
+    height: 476px;
   }
   .imageWrapper {
     height: 226px;
   }
-
+  .wrapperText {
+    height: 146px;
+  }
   .title {
     font-size: 20px;
     line-height: 1.3;
     margin-bottom: 14px;
+    max-height: 52px;
   }
 
   .text {

@@ -1,26 +1,28 @@
-import NewsList from "@/components/NewsList/NewsList";
+import type { Metadata } from "next";
+import {
+  HydrationBoundary,
+  QueryClient,
+  dehydrate,
+} from "@tanstack/react-query";
+import NewsPageClient from "./NewsPageClient";
+import { getNews } from "@/lib/api/serverApi";
 
-import css from "./page.module.css";
-import Title from "@/components/Title/Title";
-import Pagination from "@/components/Pagination/Pagination";
-import NewsSearch from "@/components/NewsSearch/NewsSearch";
+export const metadata: Metadata = {
+  title: "News",
+  description: "Latest news",
+};
+const limit = 6;
 
-export default function NewsPage() {
+export default async function NewsPage() {
+  const queryClient = new QueryClient();
+
+  await queryClient.prefetchQuery({
+    queryKey: ["news", 1, limit],
+    queryFn: () => getNews({ page: 1, limit }),
+  });
   return (
-    <main className={css.main}>
-      <section className={css.headerSection}>
-        <div className={`${css.headerContainer} container`}>
-          <Title>News</Title>
-          <NewsSearch />
-        </div>
-      </section>
-
-      <NewsList />
-      <section className={css.paginationSection}>
-        <div className={`${css.paginationContainer} container`}>
-          <Pagination />
-        </div>
-      </section>
-    </main>
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <NewsPageClient />
+    </HydrationBoundary>
   );
 }

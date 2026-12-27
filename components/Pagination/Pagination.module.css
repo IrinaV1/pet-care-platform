@@ -1,3 +1,6 @@
+.hidden {
+  display: none;
+}
 .pagination {
   display: flex;
   justify-content: space-between;
@@ -17,8 +20,21 @@
   flex-shrink: 0;
 }
 .arrowBtn {
-  flex-shrink: 0;
   position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+.arrowBtn:disabled .icon {
+  fill: #262626;
+  fill-opacity: 0.5;
+}
+.arrowBtn:disabled {
+  background-color: transparent;
+  border-color: rgba(38, 38, 38, 0.05);
 }
 .leftIcon1 {
   position: absolute;
@@ -46,33 +62,63 @@
 }
 .pagesList {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
+
   min-width: 0;
   flex-shrink: 1;
   width: 140px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 .pagesItem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   font-weight: 700;
   font-size: 18px;
   line-height: 1.22222;
   color: #262626;
+  list-style: none;
+  flex-shrink: 0;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
 }
 
 .dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(38, 38, 38, 0.05);
+  border-radius: 50%;
   font-weight: 500;
   font-size: 16px;
   line-height: 1.25;
   color: #262626;
+  cursor: default;
+  background-color: transparent;
 }
+
 .pageBtn {
-  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   font-weight: 700;
   font-size: 14px;
   line-height: 1.29;
   color: #262626;
+  cursor: pointer;
+  border: 1px solid rgba(38, 38, 38, 0.05);
 }
-.active {
+.pageBtn.active {
+  border-radius: 100%;
   color: #fff;
   background-color: #f6b83d;
   border: 1px solid #f6b83d;
@@ -87,7 +133,11 @@
 .left {
   transform: rotate(180deg);
 }
-
+@media (min-width: 352px) {
+  .pagesList {
+    gap: 10px;
+  }
+}
 @media (min-width: 768px) {
   .pagination {
     max-width: 446px;
@@ -110,7 +160,49 @@
     height: 24px;
   }
   .pageBtn {
+    width: 44px;
+    height: 44px;
     font-size: 18px;
     line-height: 1.22;
+  }
+  .arrowBtn {
+    width: 44px;
+    height: 44px;
+  }
+  .leftIcon1 {
+    position: absolute;
+    top: 10px;
+    left: 6px;
+    bottom: 10px;
+  }
+  .leftIcon2 {
+    position: absolute;
+    top: 10px;
+    left: 13px;
+    bottom: 10px;
+  }
+  .rightIcon1 {
+    position: absolute;
+    top: 10px;
+    right: 6px;
+    bottom: 10px;
+  }
+  .rightIcon2 {
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    bottom: 10px;
+  }
+  .pagesItem {
+    width: 44px;
+    height: 44px;
+  }
+
+  .dots {
+    width: 44px;
+    height: 44px;
+
+    font-size: 20px;
+    line-height: 1.1;
   }
 }
