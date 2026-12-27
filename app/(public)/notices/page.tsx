@@ -2,7 +2,7 @@ import Title from "@/components/Title/Title";
 import css from "./page.module.css";
 
 import NoticesList from "@/components/NoticesList/NoticesList";
-import Pagination from "@/components/Pagination/Pagination";
+// import Pagination from "@/components/Pagination/Pagination";
 import NoticesFilters from "@/components/NoticesFilters/NoticesFilters";
 
 export default function Notices() {
@@ -17,7 +17,11 @@ export default function Notices() {
       <NoticesList />
       <section className={css.paginationSection}>
         <div className={`${css.paginationContainer} container`}>
-          <Pagination />
+          {/* <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={setCurrentPage}
+          /> */}
         </div>
       </section>
     </main>
