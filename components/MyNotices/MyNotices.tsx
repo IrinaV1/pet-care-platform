@@ -3,13 +3,14 @@
 import { useState } from "react";
 import NoticesItem from "../NoticesItem/NoticesItem";
 import css from "./MyNotices.module.css";
+import { Notice } from "@/types/notices";
 
 type NoticesTab = "favorites" | "viewed";
 
 export default function MyNotices() {
   const [activeTab, setActiveTab] = useState<NoticesTab>("favorites");
-  const favoriteNotices = [1];
-  const viewedNotices = [1];
+  const favoriteNotices: Notice[] = [];
+  const viewedNotices: Notice[] = [];
   return (
     <section className={`${css.myNotices} myNoticesSection`}>
       <div className={css.tabs}>
@@ -32,28 +33,15 @@ export default function MyNotices() {
       <div className={css.noticesList}>
         {activeTab === "favorites" ? (
           favoriteNotices.length > 0 ? (
-            <>
+            favoriteNotices.map((notice) => (
               <NoticesItem
+                key={notice._id}
+                notice={notice}
                 variant="profile"
                 isFavorite
                 onDelete={() => console.log("Delete favorite")}
               />
-              <NoticesItem
-                variant="profile"
-                isFavorite
-                onDelete={() => console.log("Delete favorite 2")}
-              />
-              <NoticesItem
-                variant="profile"
-                isFavorite
-                onDelete={() => console.log("Delete favorite 3")}
-              />
-              <NoticesItem
-                variant="profile"
-                isFavorite
-                onDelete={() => console.log("Delete favorite 4")}
-              />
-            </>
+            ))
           ) : (
             <p className={css.emptyMessage}>
               Oops, looks like there aren&apos;t any furries on our adorable
@@ -62,12 +50,14 @@ export default function MyNotices() {
             </p>
           )
         ) : viewedNotices.length > 0 ? (
-          <>
-            <NoticesItem isViewed variant="profile" />
-            <NoticesItem isViewed variant="profile" />
-            <NoticesItem isViewed variant="profile" />
-            <NoticesItem isViewed variant="profile" />
-          </>
+          viewedNotices.map((notice) => (
+            <NoticesItem
+              key={notice._id}
+              notice={notice}
+              isViewed
+              variant="profile"
+            />
+          ))
         ) : (
           <p className={css.emptyMessage}>
             Oops, looks like there aren&apos;t any furries on our adorable page
