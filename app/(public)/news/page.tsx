@@ -17,7 +17,7 @@ export default async function NewsPage() {
   const queryClient = new QueryClient();
 
   await queryClient.prefetchQuery({
-    queryKey: ["news", 1, limit],
+    queryKey: ["news", 1, limit, ""],
     queryFn: () => getNews({ page: 1, limit }),
   });
   return (

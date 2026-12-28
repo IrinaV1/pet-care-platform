@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect } from "react";
 import Button from "../Button/Button";
 import css from "./SearchField.module.css";
+import { useForm } from "react-hook-form";
 
 interface SearchFieldProps {
   placeholder?: string;
@@ -13,49 +14,50 @@ interface SearchFieldProps {
   containerClassName?: string;
   className?: string;
 }
-
+interface SearchFormValues {
+  search: string;
+}
 export default function SearchField({
   placeholder = "Search",
-  name = "search",
   value: controlledValue,
   onChange,
   onSearch,
   containerClassName = "",
   className = "",
 }: SearchFieldProps) {
-  const [localValue, setLocalValue] = useState("");
+  const { register, handleSubmit, setValue, watch } = useForm<SearchFormValues>(
+    {
+      defaultValues: {
+        search: controlledValue ?? "",
+      },
+    },
+  );
 
-  const value = controlledValue ?? localValue;
+  const value = watch("search");
 
-  const handleChange = (newValue: string) => {
-    if (onChange) {
-      onChange(newValue);
-    } else {
-      setLocalValue(newValue);
-    }
+  useEffect(() => {
+    setValue("search", controlledValue ?? "");
+  }, [controlledValue, setValue]);
+
+  const handleSearch = (data: SearchFormValues) => {
+    onSearch?.(data.search.trim());
   };
 
   const handleClear = () => {
-    handleChange("");
+    setValue("search", "");
+    onChange?.("");
   };
-
-  const handleSearch = () => {
-    onSearch?.(value.trim());
-  };
-
   return (
-    <div className={`${css.form} ${containerClassName}`}>
+    <form
+      className={`${css.form} ${containerClassName}`}
+      onSubmit={handleSubmit(handleSearch)}
+    >
       <input
         type="text"
-        name={name}
-        value={value}
-        onChange={(e) => handleChange(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            handleSearch();
-          }
-        }}
+        {...(register("search"),
+        {
+          onChange: (e) => onChange?.(e.target.value),
+        })}
         placeholder={placeholder}
         className={`${css.input} ${className}`}
       />
@@ -67,11 +69,11 @@ export default function SearchField({
         </Button>
       )}
 
-      <Button type="submit" className={css.searchBtn} onClick={handleSearch}>
+      <Button type="submit" className={css.searchBtn}>
         <svg className={css.searchIcon} width={18} height={18}>
           <use href="/icons.svg#icon-search" />
         </svg>
       </Button>
-    </div>
+    </form>
   );
 }
