@@ -5,6 +5,11 @@ import { cookies } from "next/headers";
 import { API } from "./api";
 import { Friend } from "@/types/friend";
 import { NewsParams, NewsResponse } from "@/types/new";
+import {
+  GetLocationsResponse,
+  GetNoticesParams,
+  NoticesResponse,
+} from "@/types/notices";
 
 const API_URL = process.env.API_URL;
 
@@ -64,5 +69,22 @@ export const getNews = async ({
       keyword,
     },
   });
+  return res.data;
+};
+export const getNotices = async (
+  params: GetNoticesParams,
+): Promise<NoticesResponse> => {
+  const res = await API.get<NoticesResponse>("/notices", {
+    params,
+  });
+  return res.data;
+};
+export const getLocations = async (
+  keyword: string,
+): Promise<GetLocationsResponse> => {
+  const res = await API.get<GetLocationsResponse>("/cities/", {
+    params: { keyword },
+  });
+
   return res.data;
 };

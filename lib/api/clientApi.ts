@@ -2,6 +2,12 @@ import { User } from "@/types/user";
 import { API } from "./api";
 import { Friend } from "@/types/friend";
 import { NewsParams, NewsResponse } from "@/types/new";
+import {
+  GetLocationsResponse,
+  GetNoticesParams,
+  NoticeCategoriesResponse,
+  NoticesResponse,
+} from "@/types/notices";
 
 export type RegisterRequest = {
   name: string;
@@ -33,5 +39,27 @@ export const getNews = async ({
       keyword,
     },
   });
+  return res.data;
+};
+export const getNotices = async (
+  params: GetNoticesParams,
+): Promise<NoticesResponse> => {
+  const res = await API.get<NoticesResponse>("/notices", {
+    params,
+  });
+  return res.data;
+};
+export const getNoticeCategories =
+  async (): Promise<NoticeCategoriesResponse> => {
+    const res = await API.get<NoticeCategoriesResponse>("/notices/categories");
+    return res.data;
+  };
+export const getLocations = async (
+  keyword: string,
+): Promise<GetLocationsResponse> => {
+  const res = await API.get<GetLocationsResponse>("/cities/", {
+    params: { keyword },
+  });
+  console.log("GET NOTICES RESPONSE:", res.data);
   return res.data;
 };

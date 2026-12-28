@@ -57,6 +57,7 @@
   display: flex;
   justify-content: flex-start;
   align-items: flex-start;
+  flex-wrap: nowrap;
   gap: 4px;
   margin-bottom: 16px;
 }
@@ -80,6 +81,10 @@
   letter-spacing: -0.02em;
   color: #262626;
 }
+.infoLabel,
+.infoValue {
+  white-space: nowrap;
+}
 .comment {
   font-weight: 500;
   font-size: 14px;
@@ -91,6 +96,7 @@
   -webkit-line-clamp: 2;
   color: #2b2b2a;
   margin-bottom: 16px;
+  height: 36px;
 }
 .price {
   font-weight: 700;

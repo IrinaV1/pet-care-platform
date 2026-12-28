@@ -48,14 +48,10 @@ export default function SearchField({
     onChange?.("");
   };
   return (
-    <form
-      className={`${css.form} ${containerClassName}`}
-      onSubmit={handleSubmit(handleSearch)}
-    >
+    <div className={`${css.form} ${containerClassName}`}>
       <input
         type="text"
-        {...(register("search"),
-        {
+        {...register("search", {
           onChange: (e) => onChange?.(e.target.value),
         })}
         placeholder={placeholder}
@@ -69,11 +65,15 @@ export default function SearchField({
         </Button>
       )}
 
-      <Button type="submit" className={css.searchBtn}>
+      <Button
+        type="button"
+        className={css.searchBtn}
+        onClick={handleSubmit(handleSearch)}
+      >
         <svg className={css.searchIcon} width={18} height={18}>
           <use href="/icons.svg#icon-search" />
         </svg>
       </Button>
-    </form>
+    </div>
   );
 }

@@ -1,0 +1,69 @@
+export type NoticeCategory = "found" | "free" | "lost" | "sell";
+
+export type PetSpecies =
+  | "dog"
+  | "cat"
+  | "monkey"
+  | "bird"
+  | "snake"
+  | "turtle"
+  | "lizard"
+  | "frog"
+  | "fish"
+  | "ants"
+  | "bees"
+  | "butterfly"
+  | "spider"
+  | "scorpion";
+
+export type NoticeSex = "unknown" | "female" | "male" | "multiple";
+
+export interface Notice {
+  _id: string;
+  species: PetSpecies;
+  category: NoticeCategory;
+  price?: number;
+  title: string;
+  name: string;
+  birthday: string;
+  comment: string;
+  sex: NoticeSex;
+  location: string;
+  imgURL: string;
+  popularity: number;
+  user: string;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export interface GetNoticesParams {
+  keyword?: string;
+  category?: NoticeCategory;
+  species?: PetSpecies;
+  locationId?: string;
+  byDate?: boolean;
+  byPrice?: boolean;
+  byPopularity?: boolean;
+  page?: number;
+  limit?: number;
+  sex?: NoticeSex;
+}
+export interface NoticesResponse {
+  results: Notice[];
+  totalPages: number;
+  page: number;
+  perPage: number;
+}
+export type NoticeCategoriesResponse = NoticeCategory[];
+export type NoticeSexResponse = NoticeSex[];
+export type NoticeSpeciesResponse = PetSpecies[];
+
+export interface Location {
+  _id: string;
+  useCounty: string;
+  stateEn: string;
+  cityEn: string;
+  countyEn: string;
+}
+
+export type GetLocationsResponse = Location[];

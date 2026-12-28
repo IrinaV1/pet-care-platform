@@ -8,14 +8,17 @@ import { useState } from "react";
 import Modal from "../Modal/Modal";
 import ModalAttention from "../ModalAttention/ModalAttention";
 import ModalNotice from "../ModalNotice/ModalNotice";
+import { Notice } from "@/types/notices";
 
 type NoticesItemProps = {
+  notice: Notice;
   isFavorite?: boolean;
   isViewed?: boolean;
   onDelete?: () => void;
   variant?: "default" | "profile";
 };
 export default function NoticesItem({
+  notice,
   isFavorite = false,
   isViewed = false,
   onDelete,
@@ -33,6 +36,7 @@ export default function NoticesItem({
 
     // Здесь будет добавление объявления в избранное
   };
+  console.log(notice);
   return (
     <>
       <article
@@ -41,54 +45,54 @@ export default function NoticesItem({
         }`}
       >
         <div className={css.imageWrapper}>
-          <Image
-            className={css.images}
-            src="/images/notices.jpg"
-            alt="Pet"
-            width={287}
-            height={178}
-            loading="eager"
-          />
+          {notice.imgURL?.trim() ? (
+            <Image
+              className={css.images}
+              src={notice.imgURL}
+              alt={notice.name || "Pet"}
+              width={287}
+              height={178}
+              loading="eager"
+            />
+          ) : null}
         </div>
 
         <div className={css.containerNotices}>
           <div className={css.headerWrapper}>
-            <h2 className={css.title}>Lost Gecko</h2>
+            <h2 className={css.title}>{notice.name}</h2>
             <span className={css.popularity}>
               <svg className={css.ratingIcon} width={16} height={16}>
                 <use href="/icons.svg#icon-star" />
               </svg>
-              12
+              {notice.popularity}
             </span>
           </div>
 
           <ul className={css.infoList}>
             <li className={css.infoItem}>
               <span className={css.infoLabel}>Name</span>
-              <span className={css.infoValue}>Gizmo</span>
+              <span className={css.infoValue}>{notice.name}</span>
             </li>
             <li className={css.infoItem}>
               <span className={css.infoLabel}>Birthday</span>
-              <span className={css.infoValue}>09.15.2020</span>
+              <span className={css.infoValue}>{notice.birthday}</span>
             </li>
             <li className={css.infoItem}>
               <span className={css.infoLabel}>Sex</span>
-              <span className={css.infoValue}>Unknown</span>
+              <span className={css.infoValue}>{notice.sex}</span>
             </li>
             <li className={css.infoItem}>
               <span className={css.infoLabel}>Species</span>
-              <span className={css.infoValue}>Lizard</span>
+              <span className={css.infoValue}>{notice.species}</span>
             </li>
             <li className={css.infoItem}>
               <span className={css.infoLabel}>Category</span>
-              <span className={css.infoValue}>Lost</span>
+              <span className={css.infoValue}>{notice.category}</span>
             </li>
           </ul>
 
-          <p className={css.comment}>
-            Friendly gecko lost around the park. Reward offered.
-          </p>
-          <p className={css.price}>$81.99</p>
+          <p className={css.comment}>{notice.comment}</p>
+          <p className={css.price}>${notice.price}</p>
           <div className={css.actions}>
             <Button
               onClick={() => setIsModalOpen(true)}

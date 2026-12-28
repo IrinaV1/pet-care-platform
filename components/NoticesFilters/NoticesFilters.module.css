@@ -24,7 +24,9 @@
   width: 100%;
   gap: 8px;
 }
-
+.showAllOption {
+  word-spacing: 8px;
+}
 .select {
   width: 100%;
 }
@@ -43,7 +45,7 @@
   box-shadow: none;
 }
 .select :global(.filter__value-container) {
-  padding: 0 12px;
+  padding: 12px;
 }
 
 .select :global(.filter__placeholder),
@@ -77,22 +79,25 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   overflow: hidden;
   z-index: 10;
+  height: 146px;
+  padding: 4px 12px;
 }
 
 .select :global(.filter__menu-list) {
-  max-height: 200px;
-  padding: 8px;
+  max-height: 146px;
+  margin: 0 !important;
 }
 .select :global(.filter__option) {
-  padding: 10px 12px;
-  border-radius: 8px;
+  padding: 4px;
+  font-weight: 500;
   font-size: 14px;
   line-height: 1.29;
   letter-spacing: -0.03em;
-  color: #262626;
+  color: rgba(38, 38, 38, 0.6);
   background-color: #fff;
   cursor: pointer;
 }
+
 .select
   :global(.filter__menu-list:not(:has(.filter__option--is-selected)))
   :global(.filter__option:first-child) {
@@ -314,7 +319,9 @@
 .sortItem:has(input:checked) .sortIcon {
   display: block;
 }
-
+.resetButton {
+  padding: 12px 15px;
+}
 @media (min-width: 768px) {
   .form {
     flex-direction: row;
@@ -345,6 +352,20 @@
   .select {
     height: 48px;
   }
+
+  .select :global(.filter__menu) {
+    height: 160px;
+    padding: 4px 14px;
+  }
+
+  .select :global(.filter__menu-list) {
+    max-height: 160px;
+  }
+  .select :global(.filter__option) {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
   .select :global(.filter__control) {
     min-height: 48px;
     height: 48px;

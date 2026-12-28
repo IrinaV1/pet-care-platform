@@ -1,6 +1,6 @@
 "use client";
 
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import SearchField from "../SearchField/SearchField";
 import css from "./NoticesFilters.module.css";
 
@@ -9,28 +9,29 @@ import {
   noticesFiltersSchema,
   NoticesFiltersValues,
 } from "./NoticesFilters.schema";
-import LocationIndicators from "./LocationIndicators";
+
 import Select from "react-select";
-import type { LocationOption } from "./LocationIndicators";
+import LocationIndicators from "./LocationIndicators";
 import LocationOptionComponent from "./LocationOption";
+import Button from "../Button/Button";
+import { getNoticeCategories } from "@/lib/api/clientApi";
+import {
+  GetNoticesParams,
+  NoticeCategoriesResponse,
+  NoticeCategory,
+} from "@/types/notices";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 
-const categoryOptions = [
-  { value: "dog", label: "Dog" },
-  { value: "cat", label: "Cat" },
-];
-
-const sexOptions = [
-  { value: "male", label: "Male" },
-  { value: "female", label: "Female" },
-];
-const speciesOptions = [
-  { value: "dog", label: "Dog" },
-  { value: "cat", label: "Cat" },
-];
-const locationOptions: LocationOption[] = [];
-
-export default function NoticesFilters() {
-  const { control, register, handleSubmit } = useForm<NoticesFiltersValues>({
+type NoticesFiltersProps = {
+  setFilters: (filters: GetNoticesParams) => void;
+  setCurrentPage: (page: number) => void;
+};
+export default function NoticesFilters({
+  setFilters,
+  setCurrentPage,
+}: NoticesFiltersProps) {
+  const { control, register, reset } = useForm<NoticesFiltersValues>({
     resolver: yupResolver(noticesFiltersSchema),
     defaultValues: {
       search: "",
@@ -41,15 +42,78 @@ export default function NoticesFilters() {
       sortBy: "popular",
     },
   });
+  const search = useWatch({ control, name: "search" });
+  const category = useWatch({ control, name: "category" });
+  const sex = useWatch({ control, name: "sex" });
+  const species = useWatch({ control, name: "species" });
+  const location = useWatch({ control, name: "location" });
+  const sortBy = useWatch({ control, name: "sortBy" });
+  const { data: categories = [] } = useQuery<NoticeCategoriesResponse>({
+    queryKey: ["noticeCategories"],
+    queryFn: getNoticeCategories,
+  });
 
-  const onSubmit = (data: NoticesFiltersValues) => {
-    console.log(data);
+  const categoryOptions = [
+    { value: "", label: "Show all" },
+    ...categories.map((category) => ({
+      value: category,
+      label: category.charAt(0).toUpperCase() + category.slice(1),
+    })),
+  ];
+  const sexOptions = [
+    { value: "male", label: "Male" },
+    { value: "female", label: "Female" },
+  ];
+  const speciesOptions = [
+    { value: "dog", label: "Dog" },
+    { value: "cat", label: "Cat" },
+  ];
+  type LocationOption = {
+    value: string;
+    label: string;
   };
+  const locationOptions: LocationOption[] = [];
 
+  useEffect(() => {
+    const params: GetNoticesParams = {
+      keyword: search || undefined,
+      category: (category || undefined) as GetNoticesParams["category"],
+      sex: (sex || undefined) as GetNoticesParams["sex"],
+      species: (species || undefined) as GetNoticesParams["species"],
+      locationId: location || undefined,
+    };
+
+    switch (sortBy) {
+      case "popular":
+        params.byPopularity = true;
+        break;
+      case "unpopular":
+        params.byPopularity = false;
+        break;
+      case "cheap":
+        params.byPrice = true;
+        break;
+      case "expensive":
+        params.byPrice = false;
+        break;
+    }
+
+    setCurrentPage(1);
+    setFilters(params);
+  }, [
+    search,
+    category,
+    sex,
+    species,
+    location,
+    sortBy,
+    setFilters,
+    setCurrentPage,
+  ]);
   return (
     <section>
       <div className="container">
-        <form onSubmit={handleSubmit(onSubmit)} className={css.form}>
+        <form onSubmit={(event) => event.preventDefault()} className={css.form}>
           <Controller
             name="search"
             control={control}
@@ -78,12 +142,20 @@ export default function NoticesFilters() {
                   options={categoryOptions}
                   value={
                     categoryOptions.find(
-                      (option) => option.value === field.value,
+                      (option) =>
+                        option.value !== "" && option.value === field.value,
                     ) ?? null
                   }
                   onChange={(option) => field.onChange(option?.value ?? "")}
                   onBlur={field.onBlur}
                   isSearchable={false}
+                  formatOptionLabel={(option) =>
+                    option.value === "" ? (
+                      <span className={css.showAllOption}>{option.label}</span>
+                    ) : (
+                      option.label
+                    )
+                  }
                 />
               )}
             />
@@ -196,6 +268,14 @@ export default function NoticesFilters() {
                 <use href="/icons.svg#icon-cross-small" />
               </svg>
             </label>
+            <Button
+              type="button"
+              variant="primary"
+              className={css.resetButton}
+              onClick={() => reset()}
+            >
+              Reset
+            </Button>
           </div>
         </form>
       </div>

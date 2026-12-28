@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
-    unoptimized: true, // <-- Добавьте эту строку
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
