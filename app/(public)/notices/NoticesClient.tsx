@@ -5,11 +5,17 @@ import css from "./page.module.css";
 import { useQuery } from "@tanstack/react-query";
 import NoticesList from "@/components/NoticesList/NoticesList";
 import Pagination from "@/components/Pagination/Pagination";
-import NoticesFilters from "@/components/NoticesFilters/NoticesFilters";
+
 import { useState } from "react";
 import Loader from "@/components/Loader/Loader";
 import { getNotices } from "@/lib/api/clientApi";
 import { GetNoticesParams } from "@/types/notices";
+import dynamic from "next/dynamic";
+
+const NoticesFilters = dynamic(
+  () => import("@/components/NoticesFilters/NoticesFilters"),
+  { ssr: false },
+);
 
 const limit = 6;
 export default function NoticesClient() {
@@ -32,8 +38,7 @@ export default function NoticesClient() {
   });
 
   const totalPages = data?.totalPages ?? 1;
-  if (isLoading) return <Loader />;
-  if (isError) return <p>Something went wrong. Please try again.</p>;
+
   return (
     <main className={css.maim}>
       <section className={css.headerSection}>
@@ -42,7 +47,13 @@ export default function NoticesClient() {
         </div>
       </section>
       <NoticesFilters setFilters={setFilters} setCurrentPage={setCurrentPage} />
-      <NoticesList notices={data?.results ?? []} />
+      {isLoading ? (
+        <Loader />
+      ) : isError ? (
+        <p>Something went wrong. Please try again.</p>
+      ) : (
+        <NoticesList notices={data?.results ?? []} />
+      )}
       <section className={css.paginationSection}>
         <div className={`${css.paginationContainer} container`}>
           <Pagination

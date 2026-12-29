@@ -13,8 +13,7 @@ interface AuthLinkProps {
 
 export default function AuthLink({ href, children, variant }: AuthLinkProps) {
   const pathname = usePathname();
-  console.log("pathname:", pathname);
-  console.log("href:", href);
+
   const isActive = pathname === href;
 
   return (

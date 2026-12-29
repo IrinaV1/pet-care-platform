@@ -34,7 +34,7 @@ export default function NoticesItem({
       return;
     }
   };
-  console.log(notice);
+
   return (
     <>
       <article

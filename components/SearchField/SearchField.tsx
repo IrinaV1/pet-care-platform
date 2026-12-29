@@ -14,46 +14,25 @@ interface SearchFieldProps {
   containerClassName?: string;
   className?: string;
 }
-interface SearchFormValues {
-  search: string;
-}
+
 export default function SearchField({
   placeholder = "Search",
-  value: controlledValue,
+  value = "",
   onChange,
   onSearch,
   containerClassName = "",
   className = "",
 }: SearchFieldProps) {
-  const { register, handleSubmit, setValue, watch } = useForm<SearchFormValues>(
-    {
-      defaultValues: {
-        search: controlledValue ?? "",
-      },
-    },
-  );
-
-  const value = watch("search");
-
-  useEffect(() => {
-    setValue("search", controlledValue ?? "");
-  }, [controlledValue, setValue]);
-
-  const handleSearch = (data: SearchFormValues) => {
-    onSearch?.(data.search.trim());
-  };
-
   const handleClear = () => {
-    setValue("search", "");
     onChange?.("");
   };
+
   return (
     <div className={`${css.form} ${containerClassName}`}>
       <input
         type="text"
-        {...register("search", {
-          onChange: (e) => onChange?.(e.target.value),
-        })}
+        value={value}
+        onChange={(e) => onChange?.(e.target.value)}
         placeholder={placeholder}
         className={`${css.input} ${className}`}
       />
@@ -68,7 +47,7 @@ export default function SearchField({
       <Button
         type="button"
         className={css.searchBtn}
-        onClick={handleSubmit(handleSearch)}
+        onClick={() => onSearch?.(value.trim())}
       >
         <svg className={css.searchIcon} width={18} height={18}>
           <use href="/icons.svg#icon-search" />

@@ -11,13 +11,13 @@
 }
 
 .filterInput {
-  border-color: #fff;
+  border-color: #fff !important;
 }
 .filterInput::placeholder {
   font-size: 14px;
   line-height: 1.29;
   letter-spacing: -0.03em;
-  color: #262626;
+  color: #262626 !important;
 }
 .selectsRow {
   display: flex;

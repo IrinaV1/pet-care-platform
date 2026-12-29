@@ -23,7 +23,6 @@ import {
 import {
   GetNoticesParams,
   NoticeCategoriesResponse,
-  NoticeCategory,
   NoticeSexResponse,
   NoticeSpeciesResponse,
 } from "@/types/notices";
@@ -43,23 +42,26 @@ export default function NoticesFilters({
   setFilters,
   setCurrentPage,
 }: NoticesFiltersProps) {
-  const { control, register, reset } = useForm<NoticesFiltersValues>({
-    resolver: yupResolver(noticesFiltersSchema),
-    defaultValues: {
-      search: "",
-      category: "",
-      sex: "",
-      species: "",
-      location: "",
-      sortBy: "popular",
-    },
-  });
+  const { control, register, reset, getValues, watch } =
+    useForm<NoticesFiltersValues>({
+      resolver: yupResolver(noticesFiltersSchema),
+      defaultValues: {
+        search: "",
+        category: "",
+        sex: "",
+        species: "",
+        location: "",
+        sortBy: "popular",
+      },
+    });
+  const sortByValue = watch("sortBy");
   const search = useWatch({ control, name: "search" });
   const category = useWatch({ control, name: "category" });
   const sex = useWatch({ control, name: "sex" });
   const species = useWatch({ control, name: "species" });
   const location = useWatch({ control, name: "location" });
   const sortBy = useWatch({ control, name: "sortBy" });
+
   const { data: categories = [] } = useQuery<NoticeCategoriesResponse>({
     queryKey: ["noticeCategories"],
     queryFn: getNoticeCategories,
@@ -75,6 +77,7 @@ export default function NoticesFilters({
   });
 
   const [locationInput, setLocationInput] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState(search);
 
   const { data: cities = [] } = useQuery({
     queryKey: ["cities", locationInput],
@@ -82,10 +85,19 @@ export default function NoticesFilters({
     enabled: locationInput.trim().length >= 3,
   });
 
-  const locationOptions: LocationOption[] = cities.map((city) => ({
-    value: city._id,
-    label: `${city.cityEn}, ${city.stateEn}`,
-  }));
+  const locationOptions: LocationOption[] = [...cities]
+    .sort((a, b) => {
+      const search = locationInput.trim().toLowerCase();
+
+      const aStartsWith = a.cityEn.toLowerCase().startsWith(search);
+      const bStartsWith = b.cityEn.toLowerCase().startsWith(search);
+
+      return Number(bStartsWith) - Number(aStartsWith);
+    })
+    .map((city) => ({
+      value: city._id,
+      label: `${city.cityEn}, ${city.stateEn}`,
+    }));
 
   const categoryOptions = [
     { value: "", label: "Show all" },
@@ -102,6 +114,7 @@ export default function NoticesFilters({
       label: type.charAt(0).toUpperCase() + type.slice(1),
     })),
   ];
+
   const sexOptions = [
     { value: "", label: "Show all" },
     ...gender.map((type) => ({
@@ -112,7 +125,7 @@ export default function NoticesFilters({
 
   useEffect(() => {
     const params: GetNoticesParams = {
-      keyword: search || undefined,
+      keyword: debouncedSearch || undefined,
       category: (category || undefined) as GetNoticesParams["category"],
       sex: (sex || undefined) as GetNoticesParams["sex"],
       species: (species || undefined) as GetNoticesParams["species"],
@@ -121,10 +134,10 @@ export default function NoticesFilters({
 
     switch (sortBy) {
       case "popular":
-        params.byPopularity = true;
+        params.byPopularity = false;
         break;
       case "unpopular":
-        params.byPopularity = false;
+        params.byPopularity = true;
         break;
       case "cheap":
         params.byPrice = true;
@@ -137,7 +150,7 @@ export default function NoticesFilters({
     setCurrentPage(1);
     setFilters(params);
   }, [
-    search,
+    debouncedSearch,
     category,
     sex,
     species,
@@ -146,6 +159,13 @@ export default function NoticesFilters({
     setFilters,
     setCurrentPage,
   ]);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [search]);
   return (
     <section>
       <div className="container">
@@ -169,31 +189,38 @@ export default function NoticesFilters({
             <Controller
               name="category"
               control={control}
-              render={({ field }) => (
-                <Select
-                  instanceId="category-select"
-                  className={css.select}
-                  classNamePrefix="filter"
-                  placeholder="Category"
-                  options={categoryOptions}
-                  value={
-                    categoryOptions.find(
-                      (option) =>
-                        option.value !== "" && option.value === field.value,
-                    ) ?? null
-                  }
-                  onChange={(option) => field.onChange(option?.value ?? "")}
-                  onBlur={field.onBlur}
-                  isSearchable={false}
-                  formatOptionLabel={(option) =>
-                    option.value === "" ? (
-                      <span className={css.showAllOption}>{option.label}</span>
-                    ) : (
-                      option.label
-                    )
-                  }
-                />
-              )}
+              render={({ field }) => {
+                return (
+                  <Select
+                    instanceId="category-select"
+                    className={css.select}
+                    classNamePrefix="filter"
+                    placeholder="Category"
+                    options={categoryOptions}
+                    value={
+                      field.value
+                        ? (categoryOptions.find(
+                            (option) => option.value === field.value,
+                          ) ?? null)
+                        : null
+                    }
+                    onChange={(option) => {
+                      field.onChange(option?.value ?? "");
+                    }}
+                    onBlur={field.onBlur}
+                    isSearchable={false}
+                    formatOptionLabel={(option) =>
+                      option.value === "" ? (
+                        <span className={css.showAllOption}>
+                          {option.label}
+                        </span>
+                      ) : (
+                        option.label
+                      )
+                    }
+                  />
+                );
+              }}
             />
 
             <Controller
@@ -207,10 +234,11 @@ export default function NoticesFilters({
                   placeholder="By gender"
                   options={sexOptions}
                   value={
-                    sexOptions.find(
-                      (option) =>
-                        option.value !== "" && option.value === field.value,
-                    ) ?? null
+                    field.value
+                      ? (sexOptions.find(
+                          (option) => option.value === field.value,
+                        ) ?? null)
+                      : null
                   }
                   onChange={(option) => field.onChange(option?.value ?? "")}
                   onBlur={field.onBlur}
@@ -232,10 +260,11 @@ export default function NoticesFilters({
                 placeholder="By type"
                 options={speciesOptions}
                 value={
-                  speciesOptions.find(
-                    (option) =>
-                      option.value !== "" && option.value === field.value,
-                  ) ?? null
+                  field.value
+                    ? (sexOptions.find(
+                        (option) => option.value === field.value,
+                      ) ?? null)
+                    : null
                 }
                 onChange={(option) => field.onChange(option?.value ?? "")}
                 onBlur={field.onBlur}
@@ -315,11 +344,24 @@ export default function NoticesFilters({
                 <use href="/icons.svg#icon-cross-small" />
               </svg>
             </label>
+
             <Button
               type="button"
               variant="primary"
               className={css.resetButton}
-              onClick={() => reset()}
+              onClick={() => {
+                reset({
+                  search: "",
+                  category: "",
+                  sex: "",
+                  species: "",
+                  location: "",
+                  sortBy: "popular",
+                });
+
+                setLocationInput("");
+                setDebouncedSearch("");
+              }}
             >
               Reset
             </Button>

@@ -7,7 +7,6 @@ type NoticesListProps = {
 };
 
 export default function NoticesList({ notices }: NoticesListProps) {
-  console.log("notices:", notices);
   return (
     <section className={css.noticesListSection}>
       <div className={`${css.containerNoticesList} container`}>
