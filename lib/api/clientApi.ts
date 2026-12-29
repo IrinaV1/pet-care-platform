@@ -3,7 +3,6 @@ import { API } from "./api";
 import { Friend } from "@/types/friend";
 import { NewsParams, NewsResponse } from "@/types/new";
 import {
-  GetLocationsResponse,
   GetNoticesParams,
   Location,
   NoticeCategoriesResponse,

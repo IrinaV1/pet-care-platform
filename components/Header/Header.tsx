@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import MobileMenu from "./MobileMenu";
 import Nav from "../Nav/Nav";
 import UserNav from "../UserNav/UserNav";
-import { User } from "@/types/user";
+import { useAuthStore } from "@/lib/store/authStore";
 import { getCurrentUser } from "@/lib/api/clientApi";
 // type HeaderProps = {
 //   variant?: "main" | "default" | "home";
@@ -18,7 +18,9 @@ import { getCurrentUser } from "@/lib/api/clientApi";
 export default function Header() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
+
+  const { user, setUser } = useAuthStore();
+
   useEffect(() => {
     const checkAuth = async () => {
       try {
@@ -30,7 +32,7 @@ export default function Header() {
     };
 
     checkAuth();
-  }, []);
+  }, [setUser]);
 
   const isAuthenticated = Boolean(user);
   if (pathname === "/") {

@@ -9,6 +9,7 @@ import Modal from "../Modal/Modal";
 import ModalAttention from "../ModalAttention/ModalAttention";
 import ModalNotice from "../ModalNotice/ModalNotice";
 import { Notice } from "@/types/notices";
+import { useAuthStore } from "@/lib/store/authStore";
 
 type NoticesItemProps = {
   notice: Notice;
@@ -27,7 +28,15 @@ export default function NoticesItem({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAttentionOpen, setIsAttentionOpen] = useState(false);
 
-  const isAuthenticated = false;
+  const { isAuthenticated } = useAuthStore();
+  const handleLearnMore = () => {
+    if (!isAuthenticated) {
+      setIsAttentionOpen(true);
+      return;
+    }
+
+    setIsModalOpen(true);
+  };
   const handleFavoriteClick = () => {
     if (!isAuthenticated) {
       setIsAttentionOpen(true);
@@ -93,7 +102,7 @@ export default function NoticesItem({
           <p className={css.price}>${notice.price}</p>
           <div className={css.actions}>
             <Button
-              onClick={() => setIsModalOpen(true)}
+              onClick={handleLearnMore}
               type="button"
               variant="primary"
               className={`${css.learnMoreBtn} ${
@@ -109,7 +118,7 @@ export default function NoticesItem({
                 aria-label={
                   isFavorite ? "Remove from favorites" : "Add to favorites"
                 }
-                onClick={isFavorite ? onDelete : () => setIsAttentionOpen(true)}
+                onClick={handleFavoriteClick}
               >
                 <svg className={css.favoriteIcon} width={18} height={18}>
                   <use

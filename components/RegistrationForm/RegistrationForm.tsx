@@ -13,6 +13,7 @@ import { registerUser } from "@/lib/api/clientApi";
 import { ApiError } from "@/lib/api/api";
 import { InferType } from "yup";
 import toast from "react-hot-toast";
+import { useAuthStore } from "@/lib/store/authStore";
 
 type RegistrationFormData = InferType<typeof registrationSchema>;
 
@@ -20,6 +21,8 @@ export default function RegistrationForm() {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] =
     useState(false);
+
+  const setUser = useAuthStore((state) => state.setUser);
 
   const router = useRouter();
 
@@ -50,9 +53,8 @@ export default function RegistrationForm() {
         password: data.password,
       };
       const res = await registerUser(registerData);
-      if (res) {
-        router.push("/profile");
-      }
+      setUser(res);
+      router.push("/profile");
     } catch (error) {
       const apiError = error as ApiError;
 
