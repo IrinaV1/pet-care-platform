@@ -33,8 +33,6 @@ export default function NoticesItem({
       setIsAttentionOpen(true);
       return;
     }
-
-    // Здесь будет добавление объявления в избранное
   };
   console.log(notice);
   return (

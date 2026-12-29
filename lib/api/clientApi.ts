@@ -5,7 +5,10 @@ import { NewsParams, NewsResponse } from "@/types/new";
 import {
   GetLocationsResponse,
   GetNoticesParams,
+  Location,
   NoticeCategoriesResponse,
+  NoticeSexResponse,
+  NoticeSpeciesResponse,
   NoticesResponse,
 } from "@/types/notices";
 
@@ -54,12 +57,27 @@ export const getNoticeCategories =
     const res = await API.get<NoticeCategoriesResponse>("/notices/categories");
     return res.data;
   };
-export const getLocations = async (
-  keyword: string,
-): Promise<GetLocationsResponse> => {
-  const res = await API.get<GetLocationsResponse>("/cities/", {
-    params: { keyword },
-  });
-  console.log("GET NOTICES RESPONSE:", res.data);
+
+export const getNoticeSpecies = async (): Promise<NoticeSpeciesResponse> => {
+  const res = await API.get<NoticeSpeciesResponse>("/notices/species");
   return res.data;
 };
+export const getNoticeSex = async (): Promise<NoticeSexResponse> => {
+  const res = await API.get<NoticeSexResponse>("/notices/sex");
+  return res.data;
+};
+export const getCities = async (keyword: string): Promise<Location[]> => {
+  const res = await API.get<Location[]>("/cities", {
+    params: { keyword },
+  });
+  return res.data;
+};
+// export const getLocations = async (
+//   keyword: string,
+// ): Promise<GetLocationsResponse> => {
+//   const res = await API.get<GetLocationsResponse>("/cities/", {
+//     params: { keyword },
+//   });
+//   console.log("GET NOTICES RESPONSE:", res.data);
+//   return res.data;
+// };

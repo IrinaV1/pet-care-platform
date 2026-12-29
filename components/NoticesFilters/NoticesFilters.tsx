@@ -14,19 +14,31 @@ import Select from "react-select";
 import LocationIndicators from "./LocationIndicators";
 import LocationOptionComponent from "./LocationOption";
 import Button from "../Button/Button";
-import { getNoticeCategories } from "@/lib/api/clientApi";
+import {
+  getCities,
+  getNoticeCategories,
+  getNoticeSex,
+  getNoticeSpecies,
+} from "@/lib/api/clientApi";
 import {
   GetNoticesParams,
   NoticeCategoriesResponse,
   NoticeCategory,
+  NoticeSexResponse,
+  NoticeSpeciesResponse,
 } from "@/types/notices";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 type NoticesFiltersProps = {
   setFilters: (filters: GetNoticesParams) => void;
   setCurrentPage: (page: number) => void;
 };
+type LocationOption = {
+  value: string;
+  label: string;
+};
+
 export default function NoticesFilters({
   setFilters,
   setCurrentPage,
@@ -52,6 +64,28 @@ export default function NoticesFilters({
     queryKey: ["noticeCategories"],
     queryFn: getNoticeCategories,
   });
+  const { data: types = [] } = useQuery<NoticeSpeciesResponse>({
+    queryKey: ["noticeSpecies"],
+    queryFn: getNoticeSpecies,
+  });
+
+  const { data: gender = [] } = useQuery<NoticeSexResponse>({
+    queryKey: ["noticeSex"],
+    queryFn: getNoticeSex,
+  });
+
+  const [locationInput, setLocationInput] = useState("");
+
+  const { data: cities = [] } = useQuery({
+    queryKey: ["cities", locationInput],
+    queryFn: () => getCities(locationInput),
+    enabled: locationInput.trim().length >= 3,
+  });
+
+  const locationOptions: LocationOption[] = cities.map((city) => ({
+    value: city._id,
+    label: `${city.cityEn}, ${city.stateEn}`,
+  }));
 
   const categoryOptions = [
     { value: "", label: "Show all" },
@@ -60,19 +94,21 @@ export default function NoticesFilters({
       label: category.charAt(0).toUpperCase() + category.slice(1),
     })),
   ];
-  const sexOptions = [
-    { value: "male", label: "Male" },
-    { value: "female", label: "Female" },
-  ];
+
   const speciesOptions = [
-    { value: "dog", label: "Dog" },
-    { value: "cat", label: "Cat" },
+    { value: "", label: "Show all" },
+    ...types.map((type) => ({
+      value: type,
+      label: type.charAt(0).toUpperCase() + type.slice(1),
+    })),
   ];
-  type LocationOption = {
-    value: string;
-    label: string;
-  };
-  const locationOptions: LocationOption[] = [];
+  const sexOptions = [
+    { value: "", label: "Show all" },
+    ...gender.map((type) => ({
+      value: type,
+      label: type.charAt(0).toUpperCase() + type.slice(1),
+    })),
+  ];
 
   useEffect(() => {
     const params: GetNoticesParams = {
@@ -171,8 +207,10 @@ export default function NoticesFilters({
                   placeholder="By gender"
                   options={sexOptions}
                   value={
-                    sexOptions.find((option) => option.value === field.value) ??
-                    null
+                    sexOptions.find(
+                      (option) =>
+                        option.value !== "" && option.value === field.value,
+                    ) ?? null
                   }
                   onChange={(option) => field.onChange(option?.value ?? "")}
                   onBlur={field.onBlur}
@@ -195,7 +233,8 @@ export default function NoticesFilters({
                 options={speciesOptions}
                 value={
                   speciesOptions.find(
-                    (option) => option.value === field.value,
+                    (option) =>
+                      option.value !== "" && option.value === field.value,
                   ) ?? null
                 }
                 onChange={(option) => field.onChange(option?.value ?? "")}
@@ -221,9 +260,17 @@ export default function NoticesFilters({
                     (option) => option.value === field.value,
                   ) ?? null
                 }
+                onInputChange={(value) => setLocationInput(value)}
                 onChange={(option) => field.onChange(option?.value ?? "")}
+                onBlur={field.onBlur}
+                inputValue={locationInput}
                 isClearable
                 isSearchable
+                noOptionsMessage={() =>
+                  locationInput.length < 3
+                    ? "Enter at least 3 characters"
+                    : "No cities found"
+                }
                 components={{
                   IndicatorsContainer: LocationIndicators,
                   Option: LocationOptionComponent,

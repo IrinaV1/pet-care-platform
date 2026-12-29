@@ -8,6 +8,8 @@ import { NewsParams, NewsResponse } from "@/types/new";
 import {
   GetLocationsResponse,
   GetNoticesParams,
+  NoticeSexResponse,
+  NoticeSpeciesResponse,
   NoticesResponse,
 } from "@/types/notices";
 
@@ -77,6 +79,14 @@ export const getNotices = async (
   const res = await API.get<NoticesResponse>("/notices", {
     params,
   });
+  return res.data;
+};
+export const getNoticeSpecies = async (): Promise<NoticeSpeciesResponse> => {
+  const res = await API.get<NoticeSpeciesResponse>("/notices/species");
+  return res.data;
+};
+export const getNoticeSex = async (): Promise<NoticeSexResponse> => {
+  const res = await API.get<NoticeSexResponse>("/notices/sex");
   return res.data;
 };
 export const getLocations = async (

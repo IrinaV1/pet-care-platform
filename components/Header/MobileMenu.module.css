@@ -6,18 +6,23 @@
   height: 100%;
   background-color: transparent;
 }
-
+.overlay > :global(.container) {
+  position: relative;
+  height: 100%;
+}
 .menu {
-  position: fixed;
+  position: absolute;
   top: 0;
   right: 0;
   width: 218px;
   height: 100vh;
+
   padding: 40px 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 }
 
 .guest {

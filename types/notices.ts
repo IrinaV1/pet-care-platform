@@ -1,4 +1,4 @@
-export type NoticeCategory = "found" | "free" | "lost" | "sell";
+export type NoticeCategory = "sell" | "found" | "free" | "lost";
 
 export type PetSpecies =
   | "dog"
@@ -16,7 +16,7 @@ export type PetSpecies =
   | "spider"
   | "scorpion";
 
-export type NoticeSex = "unknown" | "female" | "male" | "multiple";
+export type NoticeSex = "female" | "male" | "multiple" | "unknown";
 
 export interface Notice {
   _id: string;
