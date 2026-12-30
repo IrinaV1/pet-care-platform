@@ -1,5 +1,5 @@
-import { User } from "@/types/user";
-import { API, LoginRequest } from "./api";
+import { EditUserRequest, User } from "@/types/user";
+import { API, LoginRequest, RegisterRequest } from "./api";
 import { Friend } from "@/types/friend";
 import { NewsParams, NewsResponse } from "@/types/new";
 import {
@@ -10,12 +10,6 @@ import {
   NoticeSpeciesResponse,
   NoticesResponse,
 } from "@/types/notices";
-
-export type RegisterRequest = {
-  name: string;
-  email: string;
-  password: string;
-};
 
 export const registerUser = async (data: RegisterRequest): Promise<User> => {
   const res = await API.post<User>("/auth/register", data);
@@ -87,3 +81,8 @@ export const getCities = async (keyword: string): Promise<Location[]> => {
 //   console.log("GET NOTICES RESPONSE:", res.data);
 //   return res.data;
 // };
+
+export const editUser = async (data: EditUserRequest): Promise<User> => {
+  const res = await API.patch<User>("/users/current/edit", data);
+  return res.data;
+};

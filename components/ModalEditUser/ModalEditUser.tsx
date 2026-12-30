@@ -3,13 +3,11 @@ import css from "./ModalEditUser.module.css";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { editUserSchema } from "./ModalEditUser.schema";
-
-type UserData = {
-  name: string;
-  email: string;
-  avatar: string | null;
-  phone: string;
-};
+import { User } from "@/types/user";
+import { useAuthStore } from "@/lib/store/authStore";
+import { editUser } from "@/lib/api/clientApi";
+import toast from "react-hot-toast";
+import { isAxiosError } from "axios";
 
 type EditUserFormValues = {
   name: string;
@@ -19,25 +17,45 @@ type EditUserFormValues = {
 };
 
 type ModalEditUserProps = {
-  user: UserData;
+  user: User;
+  onClose: () => void;
 };
-export default function ModalEditUser({ user }: ModalEditUserProps) {
+export default function ModalEditUser({ user, onClose }: ModalEditUserProps) {
+  const setUser = useAuthStore((state) => state.setUser);
+
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<EditUserFormValues>({
     resolver: yupResolver(editUserSchema),
     defaultValues: {
       name: user.name,
       email: user.email,
       avatar: user.avatar ?? "",
-      phone: user.phone,
+      phone: user.phone ?? "",
     },
   });
 
-  const onSubmit = (data: EditUserFormValues) => {
-    console.log(data);
+  const onSubmit = async (data: EditUserFormValues) => {
+    try {
+      const updatedUser = await editUser(data);
+
+      setUser(updatedUser);
+      toast.success("Profile updated successfully");
+      onClose();
+    } catch (error) {
+      let message = "Something went wrong. Please try again.";
+
+      if (isAxiosError(error)) {
+        message =
+          error.response?.data?.error ??
+          error.response?.data?.message ??
+          message;
+      }
+
+      toast.error(message);
+    }
   };
 
   return (
