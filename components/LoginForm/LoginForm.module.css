@@ -84,13 +84,6 @@
   fill: #ef2447;
 }
 
-.passwordSuccess {
-  position: absolute;
-  right: 48px;
-  width: 16px;
-  height: 16px;
-  fill: #08aa83;
-}
 .field {
   position: relative;
   display: flex;
@@ -99,10 +92,6 @@
   height: 42px;
   border: 1px solid rgba(38, 38, 38, 0.15);
   border-radius: 30px;
-}
-
-.passwordField {
-  padding-right: 48px;
 }
 
 .input {
@@ -123,7 +112,13 @@
   color: rgba(38, 38, 38, 0.5);
   opacity: 1;
 }
+.passwordSuccess {
+  position: absolute;
+  right: 38px;
 
+  fill: none;
+  stroke: #08aa83;
+}
 .eyeButton {
   position: absolute;
   top: 50%;
@@ -234,7 +229,11 @@
     line-height: 20px;
     letter-spacing: -0.03em;
   }
-
+  .passwordSuccess {
+    width: 22px;
+    height: 22px;
+    right: 50px;
+  }
   .eyeButton {
     right: 16px;
     width: 22px;

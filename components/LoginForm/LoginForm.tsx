@@ -4,12 +4,49 @@ import Link from "next/link";
 import Button from "../Button/Button";
 import css from "./LoginForm.module.css";
 import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useAuthStore } from "@/lib/store/authStore";
+import { useForm } from "react-hook-form";
+import { LoginRequest } from "@/lib/api/api";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { loginSchema } from "./LoginFormSchema";
+import { loginUser } from "@/lib/api/clientApi";
+import { isAxiosError } from "axios";
+import toast from "react-hot-toast";
 
 export default function LoginForm() {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const router = useRouter();
+  const setUser = useAuthStore((state) => state.setUser);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors, isSubmitting, dirtyFields },
+  } = useForm<LoginRequest>({
+    resolver: yupResolver(loginSchema),
+    mode: "onBlur",
+  });
+  const password = watch("password");
+  const onSubmit = async (data: LoginRequest) => {
+    try {
+      const user = await loginUser(data);
+
+      setUser(user);
+      router.push("/profile");
+    } catch (error) {
+      let message = "Something went wrong. Please try again.";
+
+      if (isAxiosError(error)) {
+        message =
+          error.response?.data?.error ??
+          error.response?.data?.message ??
+          message;
+      }
+
+      toast.error(message);
+    }
   };
 
   return (
@@ -22,44 +59,62 @@ export default function LoginForm() {
       </div>
 
       <div className={css.formBlock}>
-        <form className={css.form} onSubmit={handleSubmit}>
+        <form className={css.form} onSubmit={handleSubmit(onSubmit)}>
           <div className={css.fields}>
             <div className={css.fieldGroup}>
-              <label className={`${css.field} ${css.error}`}>
+              <label
+                className={`${css.field} ${errors.email ? css.error : ""}`}
+              >
                 <span className={css.visuallyHidden}>Email</span>
                 <input
                   className={css.input}
                   type="email"
-                  name="email"
                   placeholder="Email"
                   autoComplete="email"
+                  {...register("email")}
                 />
+
                 <svg
                   className={css.statusIcon}
                   aria-hidden="true"
                   width={18}
-                  hanging={18}
+                  height={18}
                 >
-                  <use href="/icons.svg#icon-cross-small" />
+                  <use
+                    href={errors.email ? "/icons.svg#icon-cross-small" : ""}
+                  />
                 </svg>
               </label>
-              <p className={css.errorMessage}>Enter a valid Email</p>
+              {errors.email && (
+                <p className={css.errorMessage}>{errors.email.message}</p>
+              )}
             </div>
             <div className={css.fieldGroup}>
               <label
-                className={`${css.field} ${css.passwordField} ${css.success}`}
+                className={`${css.field} ${css.passwordField} ${
+                  errors.password ? css.error : ""
+                }`}
               >
                 <span className={css.visuallyHidden}>Password</span>
                 <input
                   className={css.input}
                   type={isPasswordVisible ? "text" : "password"}
-                  name="password"
                   placeholder="Password"
                   autoComplete="current-password"
+                  {...register("password")}
                 />
-                <svg className={css.passwordSuccess} aria-hidden="true">
-                  <use href="/icons.svg#icon-check" />
-                </svg>
+                {dirtyFields.password &&
+                  password?.length >= 7 &&
+                  !errors.password && (
+                    <svg
+                      className={css.passwordSuccess}
+                      aria-hidden="true"
+                      width={18}
+                      height={18}
+                    >
+                      <use href="/icons.svg#icon-check" />
+                    </svg>
+                  )}
                 <button
                   className={css.eyeButton}
                   type="button"
@@ -81,6 +136,9 @@ export default function LoginForm() {
                     />
                   </svg>
                 </button>
+                {errors.password && (
+                  <p className={css.errorMessage}>{errors.password.message}</p>
+                )}
               </label>
             </div>
           </div>
@@ -91,7 +149,7 @@ export default function LoginForm() {
         </form>
 
         <p className={css.registerPrompt}>
-          DonU+2019t have an account?{" "}
+          DonU+2019t have an account?
           <Link className={css.registerLink} href="/register">
             Register
           </Link>

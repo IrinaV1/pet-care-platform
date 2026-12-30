@@ -1,5 +1,5 @@
 import { User } from "@/types/user";
-import { API } from "./api";
+import { API, LoginRequest } from "./api";
 import { Friend } from "@/types/friend";
 import { NewsParams, NewsResponse } from "@/types/new";
 import {
@@ -21,6 +21,13 @@ export const registerUser = async (data: RegisterRequest): Promise<User> => {
   const res = await API.post<User>("/auth/register", data);
   return res.data;
 };
+export const loginUser = async (data: LoginRequest): Promise<User> => {
+  const res = await API.post<User>("/auth/login", data);
+  return res.data;
+};
+export async function logoutUser(): Promise<void> {
+  await API.post("/auth/logout");
+}
 export const getCurrentUser = async (): Promise<User> => {
   const res = await API.get<User>("/users/me");
   return res.data;
