@@ -23,12 +23,15 @@ export default function LoginForm() {
     register,
     handleSubmit,
     watch,
-    formState: { errors, isSubmitting, dirtyFields },
+    formState: { errors, isSubmitting, dirtyFields, touchedFields },
   } = useForm<LoginRequest>({
     resolver: yupResolver(loginSchema),
     mode: "onBlur",
+    reValidateMode: "onChange",
   });
   const password = watch("password");
+  const email = watch("email");
+
   const onSubmit = async (data: LoginRequest) => {
     try {
       const user = await loginUser(data);
@@ -63,7 +66,13 @@ export default function LoginForm() {
           <div className={css.fields}>
             <div className={css.fieldGroup}>
               <label
-                className={`${css.field} ${errors.email ? css.error : ""}`}
+                className={`${css.field} ${
+                  errors.email
+                    ? css.error
+                    : touchedFields.email && email
+                      ? css.success
+                      : ""
+                }`}
               >
                 <span className={css.visuallyHidden}>Email</span>
                 <input
@@ -80,9 +89,7 @@ export default function LoginForm() {
                   width={18}
                   height={18}
                 >
-                  <use
-                    href={errors.email ? "/icons.svg#icon-cross-small" : ""}
-                  />
+                  <use href="/icons.svg#icon-cross-small" />
                 </svg>
               </label>
               {errors.email && (
@@ -92,7 +99,13 @@ export default function LoginForm() {
             <div className={css.fieldGroup}>
               <label
                 className={`${css.field} ${css.passwordField} ${
-                  errors.password ? css.error : ""
+                  errors.password
+                    ? css.error
+                    : touchedFields.password &&
+                        password?.length >= 7 &&
+                        !errors.password
+                      ? css.success
+                      : ""
                 }`}
               >
                 <span className={css.visuallyHidden}>Password</span>

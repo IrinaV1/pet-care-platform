@@ -113,7 +113,9 @@
   border-radius: 30px;
   padding: 0;
 }
-
+.field.success {
+  border-color: #08aa83;
+}
 .passwordField {
   padding-right: 48px;
 }
@@ -132,7 +134,24 @@
   padding: 12px;
   height: 100%;
 }
+.field:focus-within:not(.error):not(.success) {
+  border: 1px solid #f6b83d;
+}
 
+.field.error {
+  border: 1px solid #ef2447;
+}
+.field.active .input,
+.field.success .input {
+  color: #262626;
+}
+.field.success {
+  border: 1px solid #08aa83;
+}
+
+.field.error .input {
+  color: rgba(38, 38, 38, 0.8);
+}
 .input::placeholder {
   color: rgba(38, 38, 38, 0.5);
   opacity: 1;

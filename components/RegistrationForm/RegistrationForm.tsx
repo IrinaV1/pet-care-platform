@@ -31,13 +31,20 @@ export default function RegistrationForm() {
     handleSubmit,
     watch,
     trigger,
-    formState: { errors, isSubmitting, dirtyFields, isSubmitted },
+    formState: {
+      errors,
+      isSubmitting,
+      touchedFields,
+      dirtyFields,
+      isSubmitted,
+    },
   } = useForm<RegistrationFormData>({
     resolver: yupResolver(registrationSchema),
-    mode: "onSubmit",
+    mode: "onBlur",
     reValidateMode: "onChange",
   });
   const password = watch("password");
+  const confirmPassword = watch("confirmPassword");
 
   useEffect(() => {
     if (dirtyFields.confirmPassword) {
@@ -105,8 +112,12 @@ export default function RegistrationForm() {
             <div className={css.fieldGroup}>
               <label
                 className={`${css.field} ${
-                  errors.email && dirtyFields.email ? css.error : ""
-                } ${dirtyFields.email && !errors.email ? css.success : ""}`}
+                  errors.email
+                    ? css.error
+                    : touchedFields.email && !errors.email
+                      ? css.success
+                      : ""
+                }`}
               >
                 <span className={css.visuallyHidden}>Email</span>
                 <input
@@ -139,8 +150,12 @@ export default function RegistrationForm() {
             <div className={css.fieldGroup}>
               <label
                 className={`${css.field} ${css.passwordField} ${
-                  dirtyFields.password && !errors.password ? css.success : ""
-                } ${errors.password ? css.error : ""}`}
+                  errors.password
+                    ? css.error
+                    : dirtyFields.password && password?.length >= 7
+                      ? css.success
+                      : ""
+                }`}
               >
                 <span className={css.visuallyHidden}>Password</span>
                 <input
@@ -198,13 +213,14 @@ export default function RegistrationForm() {
             <div className={css.fieldGroup}>
               <label
                 className={`${css.field} ${css.passwordField} ${
-                  dirtyFields.confirmPassword &&
-                  password?.length >= 7 &&
-                  watch("confirmPassword") === password &&
-                  !errors.confirmPassword
-                    ? css.success
-                    : ""
-                } ${errors.confirmPassword ? css.error : ""}`}
+                  errors.confirmPassword
+                    ? css.error
+                    : dirtyFields.confirmPassword &&
+                        password?.length >= 7 &&
+                        confirmPassword === password
+                      ? css.success
+                      : ""
+                }`}
               >
                 <span className={css.visuallyHidden}>Confirm password</span>
                 <input
