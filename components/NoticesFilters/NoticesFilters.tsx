@@ -261,7 +261,7 @@ export default function NoticesFilters({
                 options={speciesOptions}
                 value={
                   field.value
-                    ? (sexOptions.find(
+                    ? (speciesOptions.find(
                         (option) => option.value === field.value,
                       ) ?? null)
                     : null

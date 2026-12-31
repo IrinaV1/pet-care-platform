@@ -6,6 +6,7 @@ import {
   GetNoticesParams,
   Location,
   NoticeCategoriesResponse,
+  NoticeDetails,
   NoticeSexResponse,
   NoticeSpeciesResponse,
   NoticesResponse,
@@ -50,6 +51,22 @@ export const getNotices = async (
   const res = await API.get<NoticesResponse>("/notices", {
     params,
   });
+  return res.data;
+};
+
+export const getNoticeById = async (id: string): Promise<NoticeDetails> => {
+  const res = await API.get<NoticeDetails>(`/notices/${id}`);
+  return res.data;
+};
+
+export const addNoticeToFavorites = async (id: string): Promise<string[]> => {
+  const res = await API.post<string[]>(`/notices/favorites/add/${id}`);
+  return res.data;
+};
+export const removeNoticeFromFavorites = async (
+  id: string,
+): Promise<string[]> => {
+  const res = await API.delete<string[]>(`/notices/favorites/remove/${id}`);
   return res.data;
 };
 export const getNoticeCategories =

@@ -67,3 +67,16 @@ export interface Location {
 }
 
 export type GetLocationsResponse = Location[];
+
+export interface NoticeDetails extends Omit<Notice, "location" | "user"> {
+  location: {
+    _id: string;
+    stateEn: string;
+    cityEn: string;
+  };
+  user: {
+    _id: string;
+    email: string;
+    phone: string;
+  };
+}

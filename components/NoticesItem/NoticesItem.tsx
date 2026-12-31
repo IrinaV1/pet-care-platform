@@ -8,8 +8,9 @@ import { useState } from "react";
 import Modal from "../Modal/Modal";
 import ModalAttention from "../ModalAttention/ModalAttention";
 import ModalNotice from "../ModalNotice/ModalNotice";
-import { Notice } from "@/types/notices";
+import { Notice, NoticeDetails } from "@/types/notices";
 import { useAuthStore } from "@/lib/store/authStore";
+import { getNoticeById } from "@/lib/api/clientApi";
 
 type NoticesItemProps = {
   notice: Notice;
@@ -27,15 +28,24 @@ export default function NoticesItem({
 }: NoticesItemProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAttentionOpen, setIsAttentionOpen] = useState(false);
+  const [selectedNotice, setSelectedNotice] = useState<NoticeDetails | null>(
+    null,
+  );
 
   const { isAuthenticated } = useAuthStore();
-  const handleLearnMore = () => {
+  const handleLearnMore = async () => {
     if (!isAuthenticated) {
       setIsAttentionOpen(true);
       return;
     }
+    try {
+      const data = await getNoticeById(notice._id);
 
-    setIsModalOpen(true);
+      setSelectedNotice(data);
+      setIsModalOpen(true);
+    } catch (error) {
+      console.error("Failed to get notice details:", error);
+    }
   };
   const handleFavoriteClick = () => {
     if (!isAuthenticated) {
@@ -43,7 +53,7 @@ export default function NoticesItem({
       return;
     }
   };
-
+  const rating = Math.min(5, Math.max(1, Math.ceil(notice.popularity / 2600)));
   return (
     <>
       <article
@@ -67,11 +77,15 @@ export default function NoticesItem({
         <div className={css.containerNotices}>
           <div className={css.headerWrapper}>
             <h2 className={css.title}>{notice.name}</h2>
-            <span className={css.popularity}>
+            <span
+              className={css.popularity}
+              role="img"
+              aria-label={`Rating: ${rating} out of 5`}
+            >
               <svg className={css.ratingIcon} width={16} height={16}>
                 <use href="/icons.svg#icon-star" />
               </svg>
-              {notice.popularity}
+              {rating}
             </span>
           </div>
 
@@ -140,9 +154,9 @@ export default function NoticesItem({
           <ModalAttention />
         </Modal>
       )}
-      {isModalOpen && (
+      {isModalOpen && selectedNotice && (
         <Modal onClose={() => setIsModalOpen(false)} size="notice">
-          <ModalNotice />
+          <ModalNotice notice={selectedNotice} />
         </Modal>
       )}
     </>

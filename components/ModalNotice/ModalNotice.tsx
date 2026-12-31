@@ -2,35 +2,39 @@ import Image from "next/image";
 import css from "./ModalNotice.module.css";
 import Button from "../Button/Button";
 import LinkButton from "../LinkButton/LinkButton";
-// interface ModalNoticeProps {
-//   notice: Notice;
-// }
-export default function ModalNotice() {
-  const rating = 3;
+import { NoticeDetails } from "@/types/notices";
+
+interface ModalNoticeProps {
+  notice: NoticeDetails;
+}
+export default function ModalNotice({ notice }: ModalNoticeProps) {
+  const rating = Math.min(5, Math.max(1, Math.ceil(notice.popularity / 2600)));
   return (
     <div className={css.containerModal}>
       <div className={css.noticeContainer}>
         <Image
-          alt="Golden Retriever puppies"
-          src="/images/noticeModal.jpg"
+          alt={notice.name}
+          src={notice.imgURL}
           width={120}
           height={120}
           className={css.image}
         />
-        <span className={css.categoryLabel}>Sell</span>
+        <span className={css.categoryLabel}>{notice.category}</span>
       </div>
 
-      <h2 className={css.title}>Golden Retriever Puppies</h2>
+      <h2 className={css.title}>{notice.name}</h2>
       <div className={css.popularity}>
         <div
           role="img"
-          aria-label="Rating: 5 out of 5"
+          aria-label={`Rating: ${rating} out of 5`}
           className={css.wrapperRating}
         >
-          {[1, 2, 3, 4, 5].map((star) => (
+          {Array.from({ length: 5 }, (_, index) => (
             <svg
-              key={star}
-              className={`${css.ratingIcon} ${star > rating ? css.inactive : ""}`}
+              key={index}
+              className={`${css.ratingIcon} ${
+                index >= rating ? css.inactive : ""
+              }`}
               width={16}
               height={16}
               aria-hidden="true"
@@ -39,34 +43,34 @@ export default function ModalNotice() {
             </svg>
           ))}
         </div>
-        <span>1</span>
+        <span>{rating}</span>
       </div>
 
       <ul className={css.infoList}>
         <li className={css.infoItem}>
           <span className={css.infoLabel}>Name</span>
-          <span className={css.infoValue}>Gizmo</span>
+          <span className={css.infoValue}>{notice.name}</span>
         </li>
         <li className={css.infoItem}>
           <span className={css.infoLabel}>Birthday</span>
-          <span className={css.infoValue}>09.15.2020</span>
+          <span className={css.infoValue}>{notice.birthday}</span>
         </li>
         <li className={css.infoItem}>
           <span className={css.infoLabel}>Sex</span>
-          <span className={css.infoValue}>Unknown</span>
+          <span className={css.infoValue}>{notice.sex}</span>
         </li>
         <li className={css.infoItem}>
           <span className={css.infoLabel}>Species</span>
-          <span className={css.infoValue}>Lizard</span>
+          <span className={css.infoValue}>{notice.species}</span>
         </li>
         <li className={css.infoItem}>
           <span className={css.infoLabel}>Category</span>
-          <span className={css.infoValue}>Lost</span>
+          <span className={css.infoValue}>{notice.category}</span>
         </li>
       </ul>
 
-      <p className={css.comment}>Adorable puppy looking for a loving home.</p>
-      <p className={css.price}>$81.99</p>
+      <p className={css.comment}>{notice.comment}</p>
+      <p className={css.price}>${notice.price}</p>
       <div className={css.actions}>
         <Button type="button" variant="primary" className={css.addToBtn}>
           Add to
