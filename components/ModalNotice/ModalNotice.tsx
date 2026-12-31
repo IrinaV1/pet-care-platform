@@ -6,8 +6,14 @@ import { NoticeDetails } from "@/types/notices";
 
 interface ModalNoticeProps {
   notice: NoticeDetails;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
 }
-export default function ModalNotice({ notice }: ModalNoticeProps) {
+export default function ModalNotice({
+  notice,
+  isFavorite,
+  onToggleFavorite,
+}: ModalNoticeProps) {
   const rating = Math.min(5, Math.max(1, Math.ceil(notice.popularity / 2600)));
   return (
     <div className={css.containerModal}>
@@ -72,10 +78,19 @@ export default function ModalNotice({ notice }: ModalNoticeProps) {
       <p className={css.comment}>{notice.comment}</p>
       <p className={css.price}>${notice.price}</p>
       <div className={css.actions}>
-        <Button type="button" variant="primary" className={css.addToBtn}>
-          Add to
+        <Button
+          type="button"
+          variant="primary"
+          className={css.addToBtn}
+          onClick={onToggleFavorite}
+        >
+          {isFavorite ? "Remove from" : "Add to"}
           <svg className={css.addToIcon} width={18} height={18}>
-            <use href="/icons.svg#icon-heart" />
+            <use
+              href={
+                isFavorite ? "/icons.svg#icon-trash" : "/icons.svg#icon-heart"
+              }
+            />
           </svg>
         </Button>
         <LinkButton

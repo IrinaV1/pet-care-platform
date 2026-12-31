@@ -10,7 +10,12 @@ import ModalAttention from "../ModalAttention/ModalAttention";
 import ModalNotice from "../ModalNotice/ModalNotice";
 import { Notice, NoticeDetails } from "@/types/notices";
 import { useAuthStore } from "@/lib/store/authStore";
-import { getNoticeById } from "@/lib/api/clientApi";
+import {
+  addNoticeToFavorites,
+  getNoticeById,
+  removeNoticeFromFavorites,
+} from "@/lib/api/clientApi";
+import { isAxiosError } from "axios";
 
 type NoticesItemProps = {
   notice: Notice;
@@ -31,6 +36,8 @@ export default function NoticesItem({
   const [selectedNotice, setSelectedNotice] = useState<NoticeDetails | null>(
     null,
   );
+  const [isFavoriteState, setIsFavoriteState] = useState(isFavorite);
+  const [isFavoriteLoading, setIsFavoriteLoading] = useState(false);
 
   const { isAuthenticated } = useAuthStore();
   const handleLearnMore = async () => {
@@ -44,13 +51,34 @@ export default function NoticesItem({
       setSelectedNotice(data);
       setIsModalOpen(true);
     } catch (error) {
-      console.error("Failed to get notice details:", error);
+      if (isAxiosError(error) && error.response?.status === 409) {
+        setIsFavoriteState(true);
+        return;
+      }
+
+      console.error("Failed to update favorites:", error);
     }
   };
-  const handleFavoriteClick = () => {
+  const handleFavoriteClick = async () => {
     if (!isAuthenticated) {
       setIsAttentionOpen(true);
       return;
+    }
+
+    if (isFavoriteLoading) return;
+
+    try {
+      setIsFavoriteLoading(true);
+
+      const favorites = isFavoriteState
+        ? await removeNoticeFromFavorites(notice._id)
+        : await addNoticeToFavorites(notice._id);
+
+      setIsFavoriteState(favorites.includes(notice._id));
+    } catch (error) {
+      console.error("Failed to update favorites:", error);
+    } finally {
+      setIsFavoriteLoading(false);
     }
   };
   const rating = Math.min(5, Math.max(1, Math.ceil(notice.popularity / 2600)));
@@ -130,14 +158,14 @@ export default function NoticesItem({
                 className={css.favoriteBtn}
                 type="button"
                 aria-label={
-                  isFavorite ? "Remove from favorites" : "Add to favorites"
+                  isFavoriteState ? "Remove from favorites" : "Add to favorites"
                 }
                 onClick={handleFavoriteClick}
               >
                 <svg className={css.favoriteIcon} width={18} height={18}>
                   <use
                     href={
-                      isFavorite
+                      isFavoriteState
                         ? "/icons.svg#icon-trash"
                         : "/icons.svg#icon-heart"
                     }
@@ -156,7 +184,11 @@ export default function NoticesItem({
       )}
       {isModalOpen && selectedNotice && (
         <Modal onClose={() => setIsModalOpen(false)} size="notice">
-          <ModalNotice notice={selectedNotice} />
+          <ModalNotice
+            notice={selectedNotice}
+            isFavorite={isFavoriteState}
+            onToggleFavorite={handleFavoriteClick}
+          />
         </Modal>
       )}
     </>
