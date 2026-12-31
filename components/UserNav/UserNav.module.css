@@ -19,6 +19,12 @@
   border-radius: 50%;
   background-color: #fff4df;
 }
+.userAvatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
 .userIcon {
   fill: #f6b83d;
 }
@@ -31,4 +37,11 @@
 }
 .userBtn {
   padding: 15px 35px;
+}
+.home .userName {
+  color: #fff;
+}
+.home .logoutWrapper :global(button) {
+  background-color: #fff4df;
+  color: #f6b83d;
 }

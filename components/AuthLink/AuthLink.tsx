@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 interface AuthLinkProps {
   href: string;
   children: ReactNode;
-  variant: "dark" | "light" | "outline";
+  variant: "dark" | "light" | "outline" | "whiteOutline";
 }
 
 export default function AuthLink({ href, children, variant }: AuthLinkProps) {

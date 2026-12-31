@@ -6,6 +6,7 @@ import Nav from "../Nav/Nav";
 import AuthNav from "../AuthNav/AuthNav";
 
 import LogOutBtn from "../LogOutBtn/LogOutBtn";
+import { usePathname } from "next/navigation";
 
 type MobileMenuProps = {
   isOpen: boolean;
@@ -18,15 +19,16 @@ export default function MobileMenu({
   isAuthenticated,
   onClose,
 }: MobileMenuProps) {
+  const pathname = usePathname();
+  const isAuthPage = pathname === "/login" || pathname === "/register";
+
   if (!isOpen) return null;
 
   return (
     <div className={css.overlay} onClick={onClose}>
       <div className="container">
         <aside
-          className={`${css.menu} ${
-            isAuthenticated ? css.authenticated : css.guest
-          }`}
+          className={`${css.menu} ${isAuthPage ? css.authPage : css.defaultPage}`}
           onClick={(event) => event.stopPropagation()}
         >
           <button
@@ -41,9 +43,13 @@ export default function MobileMenu({
           </button>
 
           <div className={css.navigation}>
-            <Nav />
+            <Nav variant={isAuthPage ? "aside" : "default"} />
           </div>
-          <div className={css.menuActions}>
+          <div
+            className={`${css.menuActions} ${
+              isAuthPage ? css.authPageActions : css.defaultPageActions
+            }`}
+          >
             {isAuthenticated ? <LogOutBtn variant="aside" /> : <AuthNav />}
           </div>
         </aside>

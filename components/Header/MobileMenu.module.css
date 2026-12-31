@@ -25,14 +25,38 @@
   overflow: hidden;
 }
 
-.guest {
+.defaultPage {
   background-color: #fff;
 }
-
-.authenticated {
+.defaultPageActions :global(button) {
+  color: #fff;
+  background-color: #f6b83d;
+  border-color: #f6b83d;
+}
+.authPage {
   background-color: #f6b83d;
 }
+.authPageActions :global(button) {
+  color: #f6b83d;
+  border-color: #fff4df;
+  background-color: #fff4df;
+}
+.authPage .navigation nav a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 120px;
+  height: 50px;
+  padding: 15px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
 
+  border-radius: 30px;
+
+  color: #fff;
+}
+.authPage .navigation nav a:hover {
+  border: 1px solid #fff;
+}
 .closeButton {
   position: absolute;
   top: 28px;
@@ -50,7 +74,13 @@
 .closeButton svg {
   stroke: #262626;
 }
+.defaultPage .closeButton svg {
+  stroke: #262626;
+}
 
+.authPage .closeButton svg {
+  stroke: #fff;
+}
 .navigation {
   position: absolute;
   top: 50%;

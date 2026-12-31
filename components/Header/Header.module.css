@@ -1,7 +1,7 @@
 .header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   height: 80px;
   padding-top: 28px;
   padding-bottom: 20px;
@@ -41,6 +41,12 @@
 .desktopAuth {
   display: none;
 }
+.mobileActions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
 
 @media (min-width: 768px) {
   .header {
@@ -64,9 +70,15 @@
     padding-left: 64px;
     padding-right: 64px;
   }
+  .mobileAvatar {
+    display: none;
+  }
 }
 
 @media (min-width: 1280px) {
+  .mobileActions {
+    display: none;
+  }
   .containerHeader {
     padding-left: 64px;
     padding-right: 64px;

@@ -11,9 +11,7 @@ import Nav from "../Nav/Nav";
 import UserNav from "../UserNav/UserNav";
 import { useAuthStore } from "@/lib/store/authStore";
 import { getCurrentUser } from "@/lib/api/clientApi";
-// type HeaderProps = {
-//   variant?: "main" | "default" | "home";
-// };
+import UserAvatar from "../UserAvatar/UserAvatar";
 
 export default function Header() {
   const pathname = usePathname();
@@ -44,22 +42,30 @@ export default function Header() {
     <header className={`${css.header} ${css[variant]}`}>
       <div className={`${css.containerHeader} container`}>
         <Logo variant={variant} />
-        <Nav />
+        <Nav variant={variant === "home" ? "home" : "default"} />
         <div className={css.headerActions}>
           <div className={css.desktopAuth}>
-            {isAuthenticated ? <UserNav /> : <AuthNav />}
+            {isAuthenticated ? <UserNav variant={variant} /> : <AuthNav />}
           </div>
-          <button
-            className={css.burger}
-            type="button"
-            aria-label="Open menu"
-            aria-expanded={isMenuOpen}
-            onClick={() => setIsMenuOpen(true)}
-          >
-            <svg width="32" height="32" aria-hidden="true">
-              <use href="/icons.svg#icon-menu" />
-            </svg>
-          </button>
+          <div className={css.mobileActions}>
+            {user && (
+              <div className={css.mobileAvatar}>
+                <UserAvatar />
+              </div>
+            )}
+
+            <button
+              className={css.burger}
+              type="button"
+              aria-label="Open menu"
+              aria-expanded={isMenuOpen}
+              onClick={() => setIsMenuOpen(true)}
+            >
+              <svg width="32" height="32" aria-hidden="true">
+                <use href="/icons.svg#icon-menu" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
       <MobileMenu
