@@ -25,6 +25,7 @@
 
 .avatarField {
   display: flex;
+  flex-direction: column;
 
   width: 100%;
 }
@@ -130,6 +131,13 @@
   letter-spacing: -0.03em;
   color: #fff;
   margin-top: 11px;
+}
+.error {
+  color: #ef2447;
+  font-size: 12px;
+  line-height: 1.33;
+  margin-top: 4px;
+  margin-left: 12px;
 }
 @media (min-width: 768px) {
   .title {

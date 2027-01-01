@@ -3,13 +3,10 @@ import { useState } from "react";
 import css from "./EditUserBtn.module.css";
 import Modal from "../Modal/Modal";
 import ModalEditUser from "../ModalEditUser/ModalEditUser";
+import { User } from "@/types/user";
+
 type EditUserBtnProps = {
-  user: {
-    name: string;
-    email: string;
-    avatar: string | null;
-    phone: string;
-  };
+  user: User;
   variant?: "upload" | "edit";
 };
 export default function EditUserBtn({
@@ -22,7 +19,11 @@ export default function EditUserBtn({
       <button
         type="button"
         className={`${css.editUserBtn} ${css[variant]}`}
-        onClick={() => setIsModalOpen(true)}
+        onClick={() => {
+          if (variant === "edit") {
+            setIsModalOpen(true);
+          }
+        }}
       >
         {variant === "upload" ? (
           "Upload photo"
@@ -42,7 +43,7 @@ export default function EditUserBtn({
 
       {isModalOpen && (
         <Modal onClose={() => setIsModalOpen(false)} size="edit">
-          <ModalEditUser user={user} />
+          <ModalEditUser user={user} onClose={() => setIsModalOpen(false)} />
         </Modal>
       )}
     </>

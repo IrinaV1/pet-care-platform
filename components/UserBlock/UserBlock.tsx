@@ -3,14 +3,10 @@
 import Image from "next/image";
 import css from "./UserBlock.module.css";
 import EditUserBtn from "../EditUserBtn/EditUserBtn";
+import { User } from "@/types/user";
 
 type UserBlockProps = {
-  user: {
-    avatar: string | null;
-    name: string;
-    email: string;
-    phone: string;
-  };
+  user: User;
 };
 export default function UserBlock({ user }: UserBlockProps) {
   return (
@@ -23,13 +19,14 @@ export default function UserBlock({ user }: UserBlockProps) {
       </div>
       <div className={css.avatarWrapper}>
         <div className={css.avatarContainer}>
-          {user.avatar && user.avatar.trim() !== "" ? (
+          {user.avatar?.trim() ? (
             <Image
               src={user.avatar}
               alt="User avatar"
               width={94}
               height={94}
               className={css.avatar}
+              unoptimized
             />
           ) : (
             <svg className={css.avatarIcon} width="40" height="40">
@@ -51,7 +48,7 @@ export default function UserBlock({ user }: UserBlockProps) {
         </div>
 
         <div className={css.userField}>
-          <p className={css.userPhone}>{user.phone}</p>
+          <p className={css.userPhone}>{user.phone || "Not provided"}</p>
         </div>
       </div>
     </div>

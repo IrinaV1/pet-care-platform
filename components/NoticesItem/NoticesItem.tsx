@@ -16,6 +16,7 @@ import {
   removeNoticeFromFavorites,
 } from "@/lib/api/clientApi";
 import { isAxiosError } from "axios";
+import { useFavoritesStore } from "@/lib/store/favoritesStore";
 
 type NoticesItemProps = {
   notice: Notice;
@@ -26,9 +27,9 @@ type NoticesItemProps = {
 };
 export default function NoticesItem({
   notice,
-  isFavorite = false,
+
   isViewed = false,
-  onDelete,
+
   variant = "default",
 }: NoticesItemProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -36,10 +37,15 @@ export default function NoticesItem({
   const [selectedNotice, setSelectedNotice] = useState<NoticeDetails | null>(
     null,
   );
-  const [isFavoriteState, setIsFavoriteState] = useState(isFavorite);
   const [isFavoriteLoading, setIsFavoriteLoading] = useState(false);
-
   const { isAuthenticated } = useAuthStore();
+
+  const isFavoriteState = useFavoritesStore((state) =>
+    state.favoriteNotices.includes(notice._id),
+  );
+  const setFavorites = useFavoritesStore((state) => state.setFavorites);
+  const addFavorite = useFavoritesStore((state) => state.addFavorite);
+
   const handleLearnMore = async () => {
     if (!isAuthenticated) {
       setIsAttentionOpen(true);
@@ -51,11 +57,6 @@ export default function NoticesItem({
       setSelectedNotice(data);
       setIsModalOpen(true);
     } catch (error) {
-      if (isAxiosError(error) && error.response?.status === 409) {
-        setIsFavoriteState(true);
-        return;
-      }
-
       console.error("Failed to update favorites:", error);
     }
   };
@@ -64,7 +65,10 @@ export default function NoticesItem({
       setIsAttentionOpen(true);
       return;
     }
-
+    console.log({
+      clickedNoticeId: notice._id,
+      isFavoriteState,
+    });
     if (isFavoriteLoading) return;
 
     try {
@@ -74,8 +78,14 @@ export default function NoticesItem({
         ? await removeNoticeFromFavorites(notice._id)
         : await addNoticeToFavorites(notice._id);
 
-      setIsFavoriteState(favorites.includes(notice._id));
+      setFavorites(favorites);
+      console.log("Favorites from server:", favorites);
     } catch (error) {
+      if (isAxiosError(error) && error.response?.status === 409) {
+        addFavorite(notice._id);
+        return;
+      }
+
       console.error("Failed to update favorites:", error);
     } finally {
       setIsFavoriteLoading(false);
@@ -148,7 +158,7 @@ export default function NoticesItem({
               type="button"
               variant="primary"
               className={`${css.learnMoreBtn} ${
-                !isFavorite ? css.fullWidthBtn : ""
+                !isFavoriteState ? css.fullWidthBtn : ""
               }`}
             >
               Learn more

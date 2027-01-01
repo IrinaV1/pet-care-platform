@@ -1,4 +1,9 @@
-import { EditUserRequest, User } from "@/types/user";
+import {
+  CurrentUserResponse,
+  EditUserRequest,
+  User,
+  UserFull,
+} from "@/types/user";
 import { API, LoginRequest, RegisterRequest } from "./api";
 import { Friend } from "@/types/friend";
 import { NewsParams, NewsResponse } from "@/types/new";
@@ -23,10 +28,10 @@ export const loginUser = async (data: LoginRequest): Promise<User> => {
 export async function logoutUser(): Promise<void> {
   await API.post("/auth/logout");
 }
-export const getCurrentUser = async (): Promise<User> => {
-  const res = await API.get<User>("/users/me");
-  return res.data;
-};
+// export const getCurrentUser = async (): Promise<User> => {
+//   const res = await API.get<User>("/users/me");
+//   return res.data;
+// };
 export const getFriends = async (): Promise<Friend[]> => {
   const res = await API.get<Friend[]>("/friends");
   return res.data;
@@ -101,5 +106,13 @@ export const getCities = async (keyword: string): Promise<Location[]> => {
 
 export const editUser = async (data: EditUserRequest): Promise<User> => {
   const res = await API.patch<User>("/users/current/edit", data);
+  return res.data;
+};
+export const getCurrentUserFull = async (): Promise<UserFull> => {
+  const res = await API.get<UserFull>("/users/current/full");
+  return res.data;
+};
+export const getCurrentUser = async (): Promise<CurrentUserResponse> => {
+  const res = await API.get<CurrentUserResponse>("/users/current");
   return res.data;
 };

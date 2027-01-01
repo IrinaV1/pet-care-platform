@@ -10,27 +10,35 @@ import MobileMenu from "./MobileMenu";
 import Nav from "../Nav/Nav";
 import UserNav from "../UserNav/UserNav";
 import { useAuthStore } from "@/lib/store/authStore";
-import { getCurrentUser } from "@/lib/api/clientApi";
+import { getCurrentUserFull } from "@/lib/api/clientApi";
 import UserAvatar from "../UserAvatar/UserAvatar";
-
+import { useFavoritesStore } from "@/lib/store/favoritesStore";
 export default function Header() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const { user, setUser } = useAuthStore();
+  const user = useAuthStore((state) => state.user);
+  const setUser = useAuthStore((state) => state.setUser);
+  const setFavorites = useFavoritesStore((state) => state.setFavorites);
 
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const user = await getCurrentUser();
+        const user = await getCurrentUserFull();
+
+        console.log("Current user:", user);
+        console.log("Current avatar:", user.avatar);
         setUser(user);
+
+        setFavorites(user.noticesFavorites.map((notice) => notice._id));
       } catch {
         setUser(null);
+        setFavorites([]);
       }
     };
 
     checkAuth();
-  }, [setUser]);
+  }, [setUser, setFavorites]);
 
   const isAuthenticated = Boolean(user);
   if (pathname === "/") {

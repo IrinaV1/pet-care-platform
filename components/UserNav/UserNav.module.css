@@ -22,10 +22,14 @@
 .userAvatar {
   width: 24px;
   height: 24px;
+
   border-radius: 50%;
+  object-fit: cover;
   object-fit: cover;
 }
 .userIcon {
+  width: 24px;
+  height: 24px;
   fill: #f6b83d;
 }
 .userName {

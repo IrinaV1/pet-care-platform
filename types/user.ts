@@ -1,3 +1,5 @@
+import { Notice } from "./notices";
+
 export interface User {
   name: string;
   _id: string;
@@ -20,3 +22,14 @@ export type EditUserRequest = {
   avatar?: string;
   phone?: string;
 };
+export interface UserFull extends User {
+  noticesFavorites: Notice[];
+  noticesViewed: Notice[];
+}
+export interface CurrentUserResponse extends User {
+  _id: string;
+  name: string;
+  email: string;
+  token: string;
+  noticesFavorites: { _id: string }[];
+}

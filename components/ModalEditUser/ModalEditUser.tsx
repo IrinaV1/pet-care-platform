@@ -1,13 +1,14 @@
 import { yupResolver } from "@hookform/resolvers/yup";
 import css from "./ModalEditUser.module.css";
 import Image from "next/image";
-import { useForm } from "react-hook-form";
+import { SubmitHandler, useForm } from "react-hook-form";
 import { editUserSchema } from "./ModalEditUser.schema";
-import { User } from "@/types/user";
+import { EditUserRequest, User } from "@/types/user";
 import { useAuthStore } from "@/lib/store/authStore";
 import { editUser } from "@/lib/api/clientApi";
 import toast from "react-hot-toast";
 import { isAxiosError } from "axios";
+import { useState } from "react";
 
 type EditUserFormValues = {
   name: string;
@@ -15,42 +16,122 @@ type EditUserFormValues = {
   avatar: string;
   phone: string;
 };
-
+type CloudinaryResponse = {
+  secure_url: string;
+};
 type ModalEditUserProps = {
   user: User;
   onClose: () => void;
 };
 export default function ModalEditUser({ user, onClose }: ModalEditUserProps) {
   const setUser = useAuthStore((state) => state.setUser);
+  const [isUploading, setIsUploading] = useState(false);
 
   const {
     register,
     handleSubmit,
+    setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<EditUserFormValues>({
     resolver: yupResolver(editUserSchema),
     defaultValues: {
-      name: user.name,
-      email: user.email,
+      name: user.name ?? "",
+      email: user.email ?? "",
       avatar: user.avatar ?? "",
       phone: user.phone ?? "",
     },
   });
+  const avatar = watch("avatar");
 
-  const onSubmit = async (data: EditUserFormValues) => {
+  const handleAvatarChange = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = event.target.files?.[0];
+
+    event.target.value = "";
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please select an image");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Image size must not exceed 5MB");
+      return;
+    }
+
+    const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+    const uploadPreset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
+
+    if (!cloudName || !uploadPreset) {
+      toast.error("Cloudinary is not configured");
+      return;
+    }
+
+    try {
+      setIsUploading(true);
+
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", uploadPreset);
+
+      const response = await fetch(
+        `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+        {
+          method: "POST",
+          body: formData,
+        },
+      );
+
+      const result = (await response.json()) as CloudinaryResponse & {
+        error?: { message: string };
+      };
+
+      if (!response.ok) {
+        throw new Error(result.error?.message ?? "Image upload failed");
+      }
+
+      setValue("avatar", result.secure_url, {
+        shouldValidate: true,
+        shouldDirty: true,
+      });
+
+      toast.success("Photo uploaded successfully");
+    } catch (error) {
+      console.error("Avatar upload failed:", error);
+
+      toast.error(
+        error instanceof Error ? error.message : "Failed to upload photo",
+      );
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const onSubmit: SubmitHandler<EditUserFormValues> = async (data) => {
     try {
       const updatedUser = await editUser(data);
-
-      setUser(updatedUser);
+      console.log("PATCH response:", updatedUser);
+      console.log("Avatar from form:", data.avatar);
+      setUser({
+        ...user,
+        ...updatedUser,
+        avatar: updatedUser.avatar ?? data.avatar,
+      });
       toast.success("Profile updated successfully");
       onClose();
     } catch (error) {
       let message = "Something went wrong. Please try again.";
 
       if (isAxiosError(error)) {
+        console.error("Backend response:", error.response?.data);
+
         message =
-          error.response?.data?.error ??
           error.response?.data?.message ??
+          error.response?.data?.error ??
           message;
       }
 
@@ -65,10 +146,11 @@ export default function ModalEditUser({ user, onClose }: ModalEditUserProps) {
         <div className={css.noticeContainer}>
           <Image
             alt="user"
-            src="/images/noticeModal.jpg"
+            src={avatar || "/images/friends.jpg"}
             width={80}
             height={80}
             className={css.image}
+            unoptimized
           />
         </div>
 
@@ -96,8 +178,9 @@ export default function ModalEditUser({ user, onClose }: ModalEditUserProps) {
             <input
               id="avatarUpload"
               type="file"
-              accept="image/*"
+              accept="image/png,image/jpeg,image/webp,image/gif,image/bmp"
               className={css.fileInput}
+              onChange={handleAvatarChange}
             />
           </div>
 
@@ -148,8 +231,12 @@ export default function ModalEditUser({ user, onClose }: ModalEditUserProps) {
           {errors.phone && <p className={css.error}>{errors.phone.message}</p>}
         </div>
 
-        <button className={css.submitBtn} type="submit">
-          Go to profile
+        <button
+          className={css.submitBtn}
+          type="submit"
+          disabled={isSubmitting || isUploading}
+        >
+          Save
         </button>
       </form>
     </div>

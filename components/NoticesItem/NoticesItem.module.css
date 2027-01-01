@@ -161,10 +161,30 @@
   background-color: #fff4df;
   border-radius: 30px;
   flex-shrink: 0;
+  transition:
+    background-color 250ms ease,
+    transform 250ms ease;
 }
 .favoriteIcon {
   stroke: #f6b83d;
   fill: none;
+  transition: stroke 250ms ease;
+}
+.favoriteBtn:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.favoriteBtn:hover,
+.favoriteBtn:active,
+.favoriteBtn:focus-visible {
+  background-color: #f6b83d;
+  transform: scale(1.05);
+}
+
+.favoriteBtn:hover .favoriteIcon,
+.favoriteBtn:active .favoriteIcon,
+.favoriteBtn:focus-visible .favoriteIcon {
+  stroke: #fff;
 }
 @media (min-width: 375px) {
   .infoList {
