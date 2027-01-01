@@ -90,7 +90,15 @@ export default function RegistrationForm() {
         <form className={css.form} onSubmit={handleSubmit(onSubmit)} noValidate>
           <div className={css.fields}>
             <div className={css.fieldGroup}>
-              <label className={`${css.field} ${errors.name ? css.error : ""}`}>
+              <label
+                className={`${css.field} ${
+                  errors.name
+                    ? css.error
+                    : touchedFields.name && !errors.name
+                      ? css.success
+                      : ""
+                }`}
+              >
                 <span className={css.visuallyHidden}>Name</span>
                 <input
                   className={css.input}
@@ -152,7 +160,7 @@ export default function RegistrationForm() {
                 className={`${css.field} ${css.passwordField} ${
                   errors.password
                     ? css.error
-                    : dirtyFields.password && password?.length >= 7
+                    : touchedFields.password && password?.length >= 7
                       ? css.success
                       : ""
                 }`}
@@ -169,7 +177,7 @@ export default function RegistrationForm() {
                   }
                   {...register("password")}
                 />
-                {dirtyFields.password &&
+                {touchedFields.password &&
                   password?.length >= 7 &&
                   !errors.password && (
                     <svg className={css.passwordSuccess} aria-hidden="true">
@@ -215,7 +223,7 @@ export default function RegistrationForm() {
                 className={`${css.field} ${css.passwordField} ${
                   errors.confirmPassword
                     ? css.error
-                    : dirtyFields.confirmPassword &&
+                    : touchedFields.confirmPassword &&
                         password?.length >= 7 &&
                         confirmPassword === password
                       ? css.success
@@ -236,7 +244,7 @@ export default function RegistrationForm() {
                   }
                   {...register("confirmPassword")}
                 />
-                {dirtyFields.confirmPassword &&
+                {touchedFields.confirmPassword &&
                   password?.length >= 7 &&
                   !errors.confirmPassword &&
                   watch("confirmPassword") === password && (
