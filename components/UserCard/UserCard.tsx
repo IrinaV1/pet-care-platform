@@ -17,7 +17,7 @@ export default function UserCard() {
       </div>
       <UserBlock user={user} />
       <PetsBlock />
-      <LogOutBtn />
+      <LogOutBtn variant="profile" />
     </div>
   );
 }

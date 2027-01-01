@@ -2,15 +2,7 @@
 
 import Image from "next/image";
 import css from "./PetsItem.module.css";
-
-export type Pet = {
-  id: string;
-  imgURL: string;
-  name: string;
-  birthday: string;
-  sex: string;
-  species: string;
-};
+import { Pet } from "@/types/pet";
 
 type PetsItemProps = {
   pet: Pet;
@@ -52,11 +44,6 @@ export default function PetsItem({ pet, onDelete }: PetsItemProps) {
             <span className={css.infoLabel}>Species</span>
             <span className={css.infoValue}>{pet.species}</span>
           </li>
-
-          {/* <li className={css.infoItem}>
-            <span className={css.infoLabel}>Category</span>
-            <span className={css.infoValue}>{pet.category}</span>
-          </li> */}
         </ul>
       </div>
 
@@ -64,7 +51,7 @@ export default function PetsItem({ pet, onDelete }: PetsItemProps) {
         type="button"
         className={css.deleteBtn}
         aria-label={`Delete ${pet.name}`}
-        onClick={() => onDelete(pet.id)}
+        onClick={() => onDelete(pet._id)}
       >
         <svg className={css.iconDel} width="16" height="16" aria-hidden="true">
           <use href="/icons.svg#icon-trash" />

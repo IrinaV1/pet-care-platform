@@ -1,4 +1,5 @@
 import { Notice } from "./notices";
+import { Pet } from "./pet";
 
 export interface User {
   name: string;
@@ -8,6 +9,7 @@ export interface User {
   phone: string | null;
   noticesFavorites?: Notice[];
   noticesViewed?: Notice[];
+  pets?: Pet[];
 }
 export type RegisterRequest = {
   name: string;
@@ -27,6 +29,7 @@ export type EditUserRequest = {
 export interface UserFull extends User {
   noticesFavorites: Notice[];
   noticesViewed: Notice[];
+  pets: Pet[];
 }
 export interface CurrentUserResponse {
   _id: string;

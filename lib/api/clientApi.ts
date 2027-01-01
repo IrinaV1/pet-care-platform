@@ -116,3 +116,6 @@ export const getCurrentUser = async (): Promise<CurrentUserResponse> => {
   const res = await API.get<CurrentUserResponse>("/users/current");
   return res.data;
 };
+export const removePet = async (id: string): Promise<void> => {
+  await API.delete(`/users/current/pets/remove/${id}`);
+};

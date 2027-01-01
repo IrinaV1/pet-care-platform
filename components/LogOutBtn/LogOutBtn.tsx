@@ -10,7 +10,7 @@ import { logoutUser } from "@/lib/api/clientApi";
 import toast from "react-hot-toast";
 
 type LogOutBtnProps = {
-  variant?: "default" | "aside";
+  variant?: "default" | "aside" | "profile";
 };
 export default function LogOutBtn({ variant = "default" }: LogOutBtnProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);

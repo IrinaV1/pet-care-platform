@@ -1,33 +1,45 @@
 "use client";
-import PetsItem, { type Pet } from "../PetsItem/PetsItem";
+
+import PetsItem from "../PetsItem/PetsItem";
 import css from "./PetsList.module.css";
-const pets: Pet[] = [
-  {
-    id: "1",
-    imgURL: "https://ftp.goit.study/img/pets/5.webp",
-    name: "Fluffy",
-    birthday: "12.05.2022",
-    sex: "Female",
-    species: "Dog",
-  },
-  {
-    id: "2",
-    imgURL: "https://ftp.goit.study/img/pets/6.webp",
-    name: "Barsik",
-    birthday: "10.03.2021",
-    sex: "Male",
-    species: "Cat",
-  },
-];
+import { useAuthStore } from "@/lib/store/authStore";
+import { removePet } from "@/lib/api/clientApi";
+import toast from "react-hot-toast";
+import { isAxiosError } from "axios";
 
 export default function PetsList() {
-  const handleDelete = (id: string) => {
-    console.log("Delete pet:", id);
+  const user = useAuthStore((state) => state.user);
+  const setUser = useAuthStore((state) => state.setUser);
+
+  const pets = user?.pets ?? [];
+  const handleDelete = async (id: string) => {
+    try {
+      await removePet(id);
+
+      if (user) {
+        setUser({
+          ...user,
+          pets: user.pets?.filter((pet) => pet._id !== id) ?? [],
+        });
+      }
+
+      toast.success("Pet removed successfully");
+    } catch (error) {
+      if (isAxiosError(error)) {
+        toast.error(error.response?.data?.message ?? "Failed to remove pet");
+      } else {
+        toast.error("Something went wrong");
+      }
+    }
   };
+
+  if (pets.length === 0) {
+    return <p className={css.emptyMessage}>You don&#39;t have any pets yet.</p>;
+  }
   return (
     <ul className={css.petsList}>
       {pets.map((pet) => (
-        <PetsItem key={pet.id} pet={pet} onDelete={handleDelete} />
+        <PetsItem key={pet._id} pet={pet} onDelete={handleDelete} />
       ))}
     </ul>
   );
