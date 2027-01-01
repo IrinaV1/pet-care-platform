@@ -41,6 +41,11 @@
   border-color: #fff4df;
   background-color: #fff4df;
 }
+.authPageActions :global(a:first-child) {
+  color: #fff;
+  background-color: #f6b83d;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
 .authPage .navigation nav a {
   display: flex;
   justify-content: center;

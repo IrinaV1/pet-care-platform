@@ -15,11 +15,19 @@ export default function ModalNotice({
   onToggleFavorite,
 }: ModalNoticeProps) {
   const rating = Math.min(5, Math.max(1, Math.ceil(notice.popularity / 2600)));
+
+  const contactHref = notice.user.email
+    ? `mailto:${notice.user.email}`
+    : notice.user.phone
+      ? `tel:${notice.user.phone}`
+      : null;
+
+  console.log("Notice:", notice._id, notice.user.email);
   return (
     <div className={css.containerModal}>
       <div className={css.noticeContainer}>
         <Image
-          alt={notice.name}
+          alt={notice.title}
           src={notice.imgURL}
           width={120}
           height={120}
@@ -28,7 +36,7 @@ export default function ModalNotice({
         <span className={css.categoryLabel}>{notice.category}</span>
       </div>
 
-      <h2 className={css.title}>{notice.name}</h2>
+      <h2 className={css.title}>{notice.title}</h2>
       <div className={css.popularity}>
         <div
           role="img"
@@ -93,13 +101,16 @@ export default function ModalNotice({
             />
           </svg>
         </Button>
-        <LinkButton
-          className={css.contactBtn}
-          href="mailto:example@email.com"
-          variant="primary"
-        >
-          Contact
-        </LinkButton>
+        {contactHref && (
+          <LinkButton
+            className={css.contactBtn}
+            href={contactHref}
+            variant="primary"
+            target="_blank"
+          >
+            Contact
+          </LinkButton>
+        )}
       </div>
     </div>
   );
