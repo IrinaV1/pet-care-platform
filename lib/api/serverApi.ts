@@ -1,6 +1,6 @@
 // import "server-only";
 
-import { User } from "@/types/user";
+import { User, UserFull } from "@/types/user";
 import { cookies } from "next/headers";
 import { API } from "./api";
 import { Friend } from "@/types/friend";
@@ -12,6 +12,7 @@ import {
   NoticeSpeciesResponse,
   NoticesResponse,
 } from "@/types/notices";
+import { AddPetFormValues } from "@/components/AddPetForm/AddPetForm.schema";
 
 const API_URL = process.env.API_URL;
 
@@ -97,4 +98,35 @@ export const getLocations = async (
   });
 
   return res.data;
+};
+export const addPetServer = async (
+  data: AddPetFormValues,
+): Promise<UserFull> => {
+  const { imgUrl, ...petData } = data;
+
+  const cookieStore = await cookies();
+
+  const res = await API.post<UserFull>(
+    "/users/current/pets/add",
+    {
+      ...petData,
+      imgURL: imgUrl,
+    },
+    {
+      headers: {
+        Cookie: cookieStore.toString(),
+      },
+    },
+  );
+
+  return res.data;
+};
+export const removePetServer = async (id: string): Promise<void> => {
+  const cookieStore = await cookies();
+
+  await API.delete(`/users/current/pets/remove/${id}`, {
+    headers: {
+      Cookie: cookieStore.toString(),
+    },
+  });
 };

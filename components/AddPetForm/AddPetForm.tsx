@@ -1,5 +1,6 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { Controller, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useRouter } from "next/navigation";
@@ -9,21 +10,33 @@ import css from "./AddPetForm.module.css";
 import { addPetFormSchema, type AddPetFormValues } from "./AddPetForm.schema";
 import Button from "../Button/Button";
 import Image from "next/image";
-export default function AddPetForm() {
-  const router = useRouter();
+import { useAuthStore } from "@/lib/store/authStore";
+import { addPet, getNoticeSpecies } from "@/lib/api/clientApi";
+import toast from "react-hot-toast";
+import { isAxiosError } from "axios";
+import { ChangeEvent, useState } from "react";
+import { NoticeSpeciesResponse } from "@/types/notices";
 
-  const speciesOptions = [
-    { value: "dog", label: "Dog" },
-    { value: "cat", label: "Cat" },
-    { value: "bird", label: "Bird" },
-    { value: "fish", label: "Fish" },
-    { value: "other", label: "Other" },
-  ];
+export default function AddPetForm() {
+  const [isUploading, setIsUploading] = useState(false);
+  const router = useRouter();
+  const setUser = useAuthStore((state) => state.setUser);
+
+  const { data: types = [] } = useQuery<NoticeSpeciesResponse>({
+    queryKey: ["noticeSpecies"],
+    queryFn: getNoticeSpecies,
+  });
+
+  const speciesOptions = types.map((type) => ({
+    value: type,
+    label: type.charAt(0).toUpperCase() + type.slice(1),
+  }));
   const {
     register,
     control,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors },
   } = useForm<AddPetFormValues>({
     resolver: yupResolver(addPetFormSchema),
@@ -36,12 +49,69 @@ export default function AddPetForm() {
       sex: "",
     },
   });
+  const handlePhotoUpload = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
 
-  const onSubmit = (data: AddPetFormValues) => {
-    console.log(data);
-    // Здесь позже подключим отправку данных на backend.
+    if (!file) return;
+
+    const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+    const uploadPreset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
+
+    if (!cloudName || !uploadPreset) {
+      toast.error("Cloudinary configuration is missing");
+      return;
+    }
+
+    try {
+      setIsUploading(true);
+
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", uploadPreset);
+
+      const response = await fetch(
+        `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+        {
+          method: "POST",
+          body: formData,
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error("Photo upload failed");
+      }
+
+      const result: { secure_url: string } = await response.json();
+
+      setValue("imgUrl", result.secure_url, {
+        shouldValidate: true,
+        shouldDirty: true,
+      });
+
+      toast.success("Photo uploaded successfully");
+    } catch {
+      toast.error("Failed to upload photo");
+    } finally {
+      setIsUploading(false);
+      event.target.value = "";
+    }
   };
-  const hasPhoto = true;
+  const onSubmit = async (data: AddPetFormValues) => {
+    try {
+      const updatedUser = await addPet(data);
+
+      setUser(updatedUser);
+      toast.success("Pet added successfully");
+      router.push("/profile");
+    } catch (error) {
+      if (isAxiosError(error)) {
+        toast.error(error.response?.data?.message ?? "Failed to add pet");
+      } else {
+        toast.error("Something went wrong");
+      }
+    }
+  };
+  const imageUrl = watch("imgUrl");
   const handleBack = () => {
     router.push("/profile");
   };
@@ -54,40 +124,65 @@ export default function AddPetForm() {
       </div>
       <ul className={css.listIcons}>
         <li className={`${css.item} ${css.itemFemale}`}>
-          <svg
-            className={`${css.statusIcon} ${css.iconFemale}`}
-            aria-hidden="true"
-            width={20}
-            hanging={20}
-          >
-            <use href="/icons.svg#icon-female" />
-          </svg>
+          <label>
+            <input
+              type="radio"
+              value="female"
+              className={css.visuallyHidden}
+              {...register("sex")}
+            />
+            <svg
+              className={`${css.statusIcon} ${css.iconFemale}`}
+              width="20"
+              height="20"
+              aria-hidden="true"
+            >
+              <use href="/icons.svg#icon-female" />
+            </svg>
+          </label>
         </li>
         <li className={`${css.item} ${css.itemMale}`}>
-          <svg
-            className={`${css.statusIcon} ${css.iconMale}`}
-            aria-hidden="true"
-            width={20}
-            hanging={20}
-          >
-            <use href="/icons.svg#icon-male" />
-          </svg>
+          <label>
+            <input
+              type="radio"
+              value="male"
+              className={css.visuallyHidden}
+              {...register("sex")}
+            />
+            <svg
+              className={`${css.statusIcon} ${css.iconMale}`}
+              width="20"
+              height="20"
+              aria-hidden="true"
+            >
+              <use href="/icons.svg#icon-male" />
+            </svg>
+          </label>
         </li>
         <li className={`${css.item} ${css.itemOther}`}>
-          <svg
-            className={`${css.statusIcon} ${css.iconOther}`}
-            aria-hidden="true"
-            width={20}
-            hanging={20}
-          >
-            <use href="/icons.svg#icon-healthicons" />
-          </svg>
+          <label>
+            <input
+              type="radio"
+              value="unknown"
+              className={css.visuallyHidden}
+              {...register("sex")}
+            />
+            <svg
+              className={`${css.statusIcon} ${css.iconOther}`}
+              width="20"
+              height="20"
+              aria-hidden="true"
+            >
+              <use href="/icons.svg#icon-healthicons" />
+            </svg>
+          </label>
         </li>
       </ul>
+      {errors.sex && <p className={css.error}>{errors.sex.message}</p>}
       <div className={css.wrapperPetPhoto}>
-        {hasPhoto ? (
+        {imageUrl ? (
           <Image
-            src="/images/notices.jpg"
+            src={imageUrl}
             alt="Pet photo preview"
             width={86}
             height={86}
@@ -132,12 +227,14 @@ export default function AddPetForm() {
               type="file"
               accept="image/*"
               className={css.fileInput}
+              onChange={handlePhotoUpload}
+              disabled={isUploading}
             />
           </div>
 
-          {/* {errors.avatar && (
-            <p className={css.error}>{errors.avatar.message}</p>
-          )} */}
+          {errors.imgUrl && (
+            <p className={css.error}>{errors.imgUrl.message}</p>
+          )}
         </div>
 
         <div className={css.fieldGroup}>
@@ -151,7 +248,7 @@ export default function AddPetForm() {
             placeholder="Title"
             {...register("title")}
           />
-          {errors.title && <p>{errors.title.message}</p>}
+          {errors.title && <p className={css.error}>{errors.title.message}</p>}
         </div>
 
         <div className={css.fieldGroup}>
@@ -165,7 +262,7 @@ export default function AddPetForm() {
             placeholder="Pet's Name"
             {...register("name")}
           />
-          {errors.name && <p>{errors.name.message}</p>}
+          {errors.name && <p className={css.error}>{errors.name.message}</p>}
         </div>
 
         <div className={css.rowFields}>
@@ -198,7 +295,9 @@ export default function AddPetForm() {
                 <use href="/icons.svg#icon-calendar" />
               </svg>
             </div>
-            {errors.birthday && <p>{errors.birthday.message}</p>}
+            {errors.birthday && (
+              <p className={css.error}>{errors.birthday.message}</p>
+            )}
           </div>
 
           <div className={css.fieldGroup}>
@@ -229,7 +328,9 @@ export default function AddPetForm() {
               )}
             />
 
-            {errors.species && <p>{errors.species.message}</p>}
+            {errors.species && (
+              <p className={css.error}>{errors.species.message}</p>
+            )}
           </div>
         </div>
 

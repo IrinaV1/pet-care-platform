@@ -14,7 +14,9 @@ export const addPetFormSchema = yup.object({
     .string()
     .required("Birthday is required")
     .matches(/^\d{4}-\d{2}-\d{2}$/, "Use the YYYY-MM-DD format"),
+
   species: yup.string().required("Species is required"),
+
   sex: yup.string().required("Please select the pet's sex"),
 });
 

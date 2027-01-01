@@ -1,6 +1,8 @@
 .addPetFormCard {
   width: 100%;
-  height: 489px;
+  min-height: 489px;
+  height: auto;
+  flex-shrink: 0;
   background-color: #fff;
   border-radius: 30px;
   padding: 28px 20px 20px 20px;
@@ -45,6 +47,15 @@
   cursor: pointer;
   transition: background-color 250ms ease;
 }
+.item label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  cursor: pointer;
+}
 .itemFemale {
   background-color: rgba(244, 63, 94, 0.1);
 }
@@ -65,35 +76,29 @@
   stroke: #f43f5e;
   fill: none;
 }
-.itemFemale:focus,
 .itemFemale:hover,
-.itemFemale:active {
+.itemFemale:focus-within,
+.itemFemale:has(input:checked) {
   background-color: #f43f5e;
 }
 .itemMale:hover,
-.itemMale:focus,
-.itemMale:active {
+.itemMale:focus-within,
+.itemMale:has(input:checked) {
   background-color: #54adff;
 }
 .itemOther:hover,
-.itemOther:focus,
-.itemOther:active {
+.itemOther:focus-within,
+.itemOther:has(input:checked) {
   background-color: #f6b83d;
 }
-.iconFemale:hover,
-.iconFemale:focus,
-.iconFemale:active,
-.iconMale:hover,
-.iconMale:focus,
-.iconMale:active,
-.iconOther:hover,
-.iconOther:focus,
-.iconOther:active {
+.item:hover .statusIcon,
+.item:focus-within .statusIcon,
+.item:has(input:checked) .statusIcon {
   stroke: #fff;
 }
-.iconOther:hover,
-.iconOther:focus,
-.iconOther:active {
+.itemOther:hover .statusIcon,
+.itemOther:focus-within .statusIcon,
+.itemOther:has(input:checked) .statusIcon {
   fill: #fff;
 }
 .iconMale {
@@ -103,10 +108,13 @@
 .iconOther {
   fill: #f6b83d;
 }
+
 .form {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  width: 100%;
+  flex-shrink: 0;
 }
 .wrapperPetPhoto {
   display: flex;
@@ -138,7 +146,7 @@
   color: #262626;
   width: 100%;
   max-width: 170px;
-  font-size: 14px;
+  font-size: clamp(12px, 3.5vw, 14px);
   line-height: 1.29;
   white-space: nowrap;
   overflow: hidden;
@@ -155,7 +163,7 @@
   outline: none;
 }
 .inputAvatar::placeholder {
-  font-size: 14px;
+  font-size: clamp(12px, 3.5vw, 14px);
   line-height: 1.29;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -183,7 +191,7 @@
   height: 36px;
   background-color: #fff4df;
   font-weight: 500;
-  font-size: 12px;
+  font-size: clamp(12px, 3.5vw, 14px);
   line-height: 1.33;
   letter-spacing: -0.02em;
   color: #262626;
@@ -216,7 +224,7 @@
   border: 1px solid rgba(38, 38, 38, 0.15);
   border-radius: 30px;
   font-weight: 500;
-  font-size: 14px;
+  font-size: clamp(12px, 3.5vw, 14px);
   line-height: 1.28571;
   letter-spacing: -0.03em;
   color: #262626;
@@ -227,7 +235,7 @@
 }
 .input::placeholder {
   font-weight: 500;
-  font-size: 14px;
+  font-size: clamp(12px, 3.5vw, 14px);
   line-height: 1.29;
   letter-spacing: -0.03em;
   color: rgba(38, 38, 38, 0.5);
@@ -254,7 +262,7 @@
   color: transparent;
   cursor: pointer;
   font-weight: 500;
-  font-size: 16px;
+  font-size: clamp(12px, 3.5vw, 14px);
   line-height: 1.25;
   letter-spacing: -0.03em;
 }
@@ -291,7 +299,7 @@
   left: 12px;
   transform: translateY(-50%);
   color: rgba(38, 38, 38, 0.5);
-  font-size: 14px;
+  font-size: clamp(12px, 3.5vw, 14px);
   font-weight: 500;
   line-height: 1.29;
   letter-spacing: -0.03em;
@@ -305,7 +313,7 @@
   transform: translateY(-50%);
   pointer-events: none;
   font-weight: 500;
-  font-size: 16px;
+  font-size: clamp(12px, 3.5vw, 14px);
   line-height: 1.25;
   letter-spacing: -0.03em;
   color: #262626;
@@ -365,13 +373,13 @@
 .select :global(.filter__single-value) {
   color: #262626;
   font-weight: 500;
-  font-size: 14px;
+  font-size: clamp(12px, 3.5vw, 14px);
   line-height: 1.29;
   letter-spacing: -0.03em;
 }
 .select :global(.filter__placeholder) {
   margin: 0;
-  font-size: 14px;
+  font-size: clamp(12px, 3.5vw, 14px);
   font-weight: 500;
   line-height: 1.29;
   letter-spacing: -0.03em;
@@ -438,7 +446,7 @@
   padding: 6px 8px;
   border-radius: 8px;
   font-weight: 500;
-  font-size: 14px;
+  font-size: clamp(12px, 3.5vw, 14px);
   line-height: 1.29;
   letter-spacing: -0.03em;
   color: rgba(38, 38, 38, 0.6);
@@ -478,7 +486,12 @@
   letter-spacing: -0.03em;
   color: #262626 !important;
 }
-
+.error {
+  color: #ef2447;
+  font-size: 12px;
+  line-height: 1.3;
+  margin-top: 4px;
+}
 @media (min-width: 768px) {
   .addPetFormCard {
     position: relative;

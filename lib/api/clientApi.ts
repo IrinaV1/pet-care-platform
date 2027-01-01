@@ -16,6 +16,7 @@ import {
   NoticeSpeciesResponse,
   NoticesResponse,
 } from "@/types/notices";
+import { AddPetFormValues } from "@/components/AddPetForm/AddPetForm.schema";
 
 export const registerUser = async (data: RegisterRequest): Promise<User> => {
   const res = await API.post<User>("/auth/register", data);
@@ -118,4 +119,14 @@ export const getCurrentUser = async (): Promise<CurrentUserResponse> => {
 };
 export const removePet = async (id: string): Promise<void> => {
   await API.delete(`/users/current/pets/remove/${id}`);
+};
+export const addPet = async (data: AddPetFormValues): Promise<UserFull> => {
+  const { imgUrl, ...petData } = data;
+
+  const res = await API.post<UserFull>("/users/current/pets/add", {
+    ...petData,
+    imgURL: imgUrl,
+  });
+
+  return res.data;
 };
