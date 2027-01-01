@@ -6,6 +6,8 @@ export interface User {
   email: string;
   avatar: string | null;
   phone: string | null;
+  noticesFavorites?: Notice[];
+  noticesViewed?: Notice[];
 }
 export type RegisterRequest = {
   name: string;
@@ -26,7 +28,7 @@ export interface UserFull extends User {
   noticesFavorites: Notice[];
   noticesViewed: Notice[];
 }
-export interface CurrentUserResponse extends User {
+export interface CurrentUserResponse {
   _id: string;
   name: string;
   email: string;

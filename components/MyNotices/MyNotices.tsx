@@ -3,16 +3,54 @@
 import { useState } from "react";
 import NoticesItem from "../NoticesItem/NoticesItem";
 import css from "./MyNotices.module.css";
-import { Notice } from "@/types/notices";
+import { useAuthStore } from "@/lib/store/authStore";
+import { useFavoritesStore } from "@/lib/store/favoritesStore";
+import { removeNoticeFromFavorites } from "@/lib/api/clientApi";
+import toast from "react-hot-toast";
+import { isAxiosError } from "axios";
+import NoticesList from "../NoticesList/NoticesList";
 
 type NoticesTab = "favorites" | "viewed";
 
 export default function MyNotices() {
   const [activeTab, setActiveTab] = useState<NoticesTab>("favorites");
-  const favoriteNotices: Notice[] = [];
-  const viewedNotices: Notice[] = [];
+
+  const user = useAuthStore((state) => state.user);
+  const setUser = useAuthStore((state) => state.setUser);
+  const removeFavorite = useFavoritesStore((state) => state.removeFavorite);
+
+  const favoriteNotices = user?.noticesFavorites ?? [];
+  const viewedNotices = user?.noticesViewed ?? [];
+
+  const handleDelete = async (noticeId: string) => {
+    try {
+      await removeNoticeFromFavorites(noticeId);
+
+      if (!user) return;
+
+      setUser({
+        ...user,
+        noticesFavorites: favoriteNotices.filter(
+          (notice) => notice._id !== noticeId,
+        ),
+      });
+
+      removeFavorite(noticeId);
+      toast.success("Notice removed from favorites");
+    } catch (error) {
+      if (isAxiosError(error)) {
+        toast.error(
+          error.response?.data?.message ??
+            "Failed to remove notice from favorites",
+        );
+      } else {
+        toast.error("Something went wrong");
+      }
+    }
+  };
+  const notices = activeTab === "favorites" ? favoriteNotices : viewedNotices;
   return (
-    <section className={`${css.myNotices} myNoticesSection`}>
+    <section className={css.myNotices}>
       <div className={css.tabs}>
         <button
           type="button"
@@ -30,42 +68,27 @@ export default function MyNotices() {
           Viewed
         </button>
       </div>
-      <div className={css.noticesList}>
-        {activeTab === "favorites" ? (
-          favoriteNotices.length > 0 ? (
-            favoriteNotices.map((notice) => (
+      {notices.length > 0 ? (
+        <ul className={css.noticesList}>
+          {notices.map((notice) => (
+            <li className={css.noticesItem} key={notice._id}>
               <NoticesItem
-                key={notice._id}
                 notice={notice}
                 variant="profile"
-                isFavorite
-                onDelete={() => console.log("Delete favorite")}
+                isFavorite={activeTab === "favorites"}
+                isViewed={activeTab === "viewed"}
+                onDelete={() => handleDelete(notice._id)}
               />
-            ))
-          ) : (
-            <p className={css.emptyMessage}>
-              Oops, looks like there aren&apos;t any furries on our adorable
-              page yet. Do not worry! View your pets on the &quot;find your
-              favorite pet&quot; page and add them to your favorites.
-            </p>
-          )
-        ) : viewedNotices.length > 0 ? (
-          viewedNotices.map((notice) => (
-            <NoticesItem
-              key={notice._id}
-              notice={notice}
-              isViewed
-              variant="profile"
-            />
-          ))
-        ) : (
-          <p className={css.emptyMessage}>
-            Oops, looks like there aren&apos;t any furries on our adorable page
-            yet. Do not worry! View your pets on the &quot;find your favorite
-            pet&quot; page and add them to your favorites.
-          </p>
-        )}
-      </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className={css.emptyMessage}>
+          {activeTab === "favorites"
+            ? "You don't have any favorite pets yet."
+            : "You haven't viewed any pets yet."}
+        </p>
+      )}
     </section>
   );
 }

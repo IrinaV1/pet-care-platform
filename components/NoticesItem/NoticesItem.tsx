@@ -27,9 +27,9 @@ type NoticesItemProps = {
 };
 export default function NoticesItem({
   notice,
-
+  isFavorite = false,
   isViewed = false,
-
+  onDelete,
   variant = "default",
 }: NoticesItemProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -170,14 +170,20 @@ export default function NoticesItem({
                 aria-label={
                   isFavoriteState ? "Remove from favorites" : "Add to favorites"
                 }
-                onClick={handleFavoriteClick}
+                onClick={
+                  variant === "profile" && isFavorite
+                    ? onDelete
+                    : handleFavoriteClick
+                }
               >
                 <svg className={css.favoriteIcon} width={18} height={18}>
                   <use
                     href={
-                      isFavoriteState
+                      variant === "profile" && isFavorite
                         ? "/icons.svg#icon-trash"
-                        : "/icons.svg#icon-heart"
+                        : isFavoriteState
+                          ? "/icons.svg#icon-trash"
+                          : "/icons.svg#icon-heart"
                     }
                   />
                 </svg>

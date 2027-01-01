@@ -58,7 +58,7 @@
   justify-content: flex-start;
   align-items: flex-start;
   flex-wrap: nowrap;
-  gap: 14px;
+  gap: 6px;
 
   margin-bottom: 16px;
   width: 100%;
@@ -71,8 +71,8 @@
   flex: 0 1 auto;
 }
 .infoItem:nth-child(1) {
-  flex: 0 0 37px;
-  width: 60px;
+  flex: 0 0 30px;
+  width: 35px;
 }
 .infoItem:nth-child(2) {
   flex: 0 0 60px;
@@ -189,6 +189,14 @@
 @media (min-width: 375px) {
   .infoList {
     gap: 14px;
+  }
+
+  .infoItem:nth-child(1) {
+    flex: 0 0 37px;
+    width: 60px;
+  }
+  .infoItem:nth-child(2) {
+    flex: 0 0 60px;
   }
 }
 @media (min-width: 768px) {
