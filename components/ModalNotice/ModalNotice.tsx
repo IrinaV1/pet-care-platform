@@ -92,7 +92,7 @@ export default function ModalNotice({
           className={css.addToBtn}
           onClick={onToggleFavorite}
         >
-          {isFavorite ? "Remove from" : "Add to"}
+          {isFavorite ? "Remove" : "Add to"}
           <svg className={css.addToIcon} width={18} height={18}>
             <use
               href={

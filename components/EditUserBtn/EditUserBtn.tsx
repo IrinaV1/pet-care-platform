@@ -20,9 +20,7 @@ export default function EditUserBtn({
         type="button"
         className={`${css.editUserBtn} ${css[variant]}`}
         onClick={() => {
-          if (variant === "edit") {
-            setIsModalOpen(true);
-          }
+          setIsModalOpen(true);
         }}
       >
         {variant === "upload" ? (
