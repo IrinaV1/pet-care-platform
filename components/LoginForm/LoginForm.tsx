@@ -3,14 +3,14 @@
 import Link from "next/link";
 import Button from "../Button/Button";
 import css from "./LoginForm.module.css";
-import { FormEvent, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/lib/store/authStore";
 import { useForm } from "react-hook-form";
 import { LoginRequest } from "@/lib/api/api";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { loginSchema } from "./LoginFormSchema";
-import { loginUser } from "@/lib/api/clientApi";
+import { getCurrentUserFull, loginUser } from "@/lib/api/clientApi";
 import { isAxiosError } from "axios";
 import toast from "react-hot-toast";
 
@@ -23,7 +23,7 @@ export default function LoginForm() {
     register,
     handleSubmit,
     watch,
-    formState: { errors, isSubmitting, dirtyFields, touchedFields },
+    formState: { errors, dirtyFields, touchedFields },
   } = useForm<LoginRequest>({
     resolver: yupResolver(loginSchema),
     mode: "onBlur",
@@ -34,8 +34,12 @@ export default function LoginForm() {
 
   const onSubmit = async (data: LoginRequest) => {
     try {
-      const user = await loginUser(data);
+      await loginUser(data);
 
+      const user = await getCurrentUserFull();
+      console.log("FULL USER AFTER LOGIN:", user);
+      console.log("PETS AFTER LOGIN:", user.pets);
+      console.log("AVATAR AFTER LOGIN:", user.avatar);
       setUser(user);
       router.push("/profile");
     } catch (error) {

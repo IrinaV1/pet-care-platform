@@ -5,15 +5,7 @@ import { Friend } from "@/types/friend";
 type FriendsItemProps = {
   friend: Friend;
 };
-const weekDays = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-  "Sunday",
-];
+
 export default function FriendsItem({ friend }: FriendsItemProps) {
   const workingDay = friend.workDays?.find((day) => day.isOpen);
   return (

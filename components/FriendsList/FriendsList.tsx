@@ -5,9 +5,7 @@ import css from "./FriendsList.module.css";
 import { getFriends } from "@/lib/api/serverApi";
 export default async function FriendsList() {
   const friends = await getFriends();
-  // if (isLoading) return <Loader />;
 
-  // if (isError) return <Toaster />;
   return (
     <section className={css.friendsListSection}>
       <div className={`${css.containerFriendsList} container`}>

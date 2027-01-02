@@ -12,6 +12,7 @@ import { Notice, NoticeDetails } from "@/types/notices";
 import { useAuthStore } from "@/lib/store/authStore";
 import {
   addNoticeToFavorites,
+  getCurrentUserFull,
   getNoticeById,
   removeNoticeFromFavorites,
 } from "@/lib/api/clientApi";
@@ -39,7 +40,7 @@ export default function NoticesItem({
   );
   const [isFavoriteLoading, setIsFavoriteLoading] = useState(false);
   const { isAuthenticated } = useAuthStore();
-
+  const setUser = useAuthStore((state) => state.setUser);
   const isFavoriteState = useFavoritesStore((state) =>
     state.favoriteNotices.includes(notice._id),
   );
@@ -56,6 +57,8 @@ export default function NoticesItem({
 
       setSelectedNotice(data);
       setIsModalOpen(true);
+      const currentUser = await getCurrentUserFull();
+      setUser(currentUser);
     } catch (error) {
       console.error("Failed to update favorites:", error);
     }
@@ -79,6 +82,10 @@ export default function NoticesItem({
         : await addNoticeToFavorites(notice._id);
 
       setFavorites(favorites);
+      const currentUser = await getCurrentUserFull();
+      setUser(currentUser);
+      console.log("UPDATED FAVORITES:", currentUser.noticesFavorites);
+      console.log("UPDATED VIEWED:", currentUser.noticesViewed);
       console.log("Favorites from server:", favorites);
     } catch (error) {
       if (isAxiosError(error) && error.response?.status === 409) {

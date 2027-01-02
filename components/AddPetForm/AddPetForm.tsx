@@ -99,6 +99,8 @@ export default function AddPetForm() {
   const onSubmit = async (data: AddPetFormValues) => {
     try {
       const updatedUser = await addPet(data);
+      console.log("ADDED PET:", updatedUser);
+      console.log("PETS:", updatedUser.pets);
 
       setUser(updatedUser);
       toast.success("Pet added successfully");

@@ -24,16 +24,16 @@ export default function Header() {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const user = await getCurrentUserFull();
+        const currentUser = await getCurrentUserFull();
 
-        console.log("Current user:", user);
-        console.log("Current avatar:", user.avatar);
-        setUser(user);
+        console.log("FAVORITES FROM API:", currentUser.noticesFavorites);
+        console.log("VIEWED FROM API:", currentUser.noticesViewed);
 
-        setFavorites(user.noticesFavorites.map((notice) => notice._id));
-      } catch {
-        setUser(null);
-        setFavorites([]);
+        setUser(currentUser);
+
+        setFavorites(currentUser.noticesFavorites.map((notice) => notice._id));
+      } catch (error) {
+        console.error("Failed to load current user:", error);
       }
     };
 

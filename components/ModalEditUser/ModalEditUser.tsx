@@ -3,7 +3,7 @@ import css from "./ModalEditUser.module.css";
 import Image from "next/image";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { editUserSchema } from "./ModalEditUser.schema";
-import { EditUserRequest, User } from "@/types/user";
+import { User } from "@/types/user";
 import { useAuthStore } from "@/lib/store/authStore";
 import { editUser } from "@/lib/api/clientApi";
 import toast from "react-hot-toast";

@@ -8,7 +8,6 @@ import { useFavoritesStore } from "@/lib/store/favoritesStore";
 import { removeNoticeFromFavorites } from "@/lib/api/clientApi";
 import toast from "react-hot-toast";
 import { isAxiosError } from "axios";
-import NoticesList from "../NoticesList/NoticesList";
 
 type NoticesTab = "favorites" | "viewed";
 
